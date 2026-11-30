@@ -1,87 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796059198;
-	b=Ni9V2IFX41XX9w/JcgvlJ+VkbgBmX6JLJvlbb8ihhr9WM9ZozH/BF+1/0Ok8MCeDNC/W
-	 0ZwU3Z6dgBSicapJHjr2EVem0VmMNWipStmd/TzajSR57Mpax4VZkO0LIFLis2Dz4QNwB
-	 804F7cnsVmsfBNaARDrPCf2V+BF8CJ+PLnlvYxIzXgbOq/Nd+4yGZKQ7iBE+lH5vakXSj
-	 SQCDekv4wwNSJ1zCpSK6RMVgxO7ePPl+CntC2zdh8cmJOOMHolT10jOUImW+JIetooO+O
-	 mzC26Hnpsr/j3MhG4uFzaagrWbzQS1tmzoG6BdZFerqtv7KfNxNpjTIfUcGHoswmcwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059198;
-	h=Received:Delivered-To:Received:DMARC-Filter:Received:Received:
-	 Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:From:Subject:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=BHf7XSkYvgRP/Q/7AB5wrk/UlES6Uhm6cUKXlo+ts38=;
-	b=fFN7y3S1U8QEfLnfMZzPE9Du1CkQxk3PGxg4gbGnskN7UPWSXifVz9Wzn8RT6niz6OQD
-	 A0CJ8uhDvR1W2JqNn9sfZBbhqlzVFDRDmRUxamXsSirqUJuBj2FoWLkp0dqclZU+xwaCS
-	 4VrMlRqbZIKr5J6k+LDqfftLnOue79nFLlpeEld27Q1jBf0fBdOjEYyaCiQIUuHnTxBKp
-	 NiaOUl20PatdrGIH0npOQ+d5QggwaTqzsej4leD40TOBbVTwTKZc1qnUh5dYu/0oCPLpx
-	 cuL8aSBwAzlClf/LaeL1RP0BCyLp9tGPk1sAbv5GzHs3LsqLGpSVU3KNZHEHKgk94GQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SqgdbjVK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796067296;
+	b=gajB9PALxGl0RtbTQ9+41y1ROfIrhuT+Vm5IEu/0rg8O4XZW8WlYP9dAv4aOwM4ZpOpg
+	 S977yf7Hsx7inqKH/hUrCTl+vjzQdN4wSv5t5wAGOiZce7e9j0HgW0Z9rsMIGKPG5sWbr
+	 e/InkOKaYzIs4AB3WhLkdhpuLSuq/cSCa2Owek0/vH8hYHLd2edBau23h68lBcxXi1lig
+	 ctViKjpfBYrrFlasV/hW3XS+TCEZbz16s69pCgB/c5Z7AKtS1wNlsNbzTjv03z/DUUq4h
+	 qElXaSvHFScbno9zSOEQGIm3AvOM+z+7OJVirD6iFrlAKJ8s0MSUjjWotgVWMcM7z0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067296;
+	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-Cookie;
+	bh=zstvaPSuo7BbTt/9wADrjU34FKTq779LuC/CPJwTGUU=;
+	b=T8+HuEGDOOw/5h7BDJvE/eSykxwq0MgNAx+NHTPZwTT6jel2hC2NXi0YuZn0R2D5w+Ne
+	 LZ/zmmYGBKECAGLK9S0z4FXvqH8Re3DpYIu9xuuZsZQeTyaIL2/VrbV7H7sie8r+q7vuZ
+	 ljAzwMMNfRUDutXG54LbdJCcaRKMUolAQTbeJJ0LVOG+bg1IjzbBKcjQSaPjwqm0qP1CN
+	 MS+XZS85Hek/kBmlplU8gjJWZDtnZLpYOVC6Km4ZzT6sNIFgdU7TzUUhtgZ4N0JJt4JOk
+	 lImNC398iXFweehguC9QgF1fLVOLlTdYyjjXAGti2WLEacSIAdnwktySWilmKv7J4ww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbTrSAcO;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC477606A33D
-	for <tools@linux.kernel.org>; Mon, 30 Nov 2026 17:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A1F606A327
+	for <tools@linux.kernel.org>; Mon, 30 Nov 2026 19:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SqgdbjVK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbTrSAcO
 Received: by smtp.kernel.org (Postfix)
-	id 407D51F00896; Mon, 30 Nov 2026 17:19:58 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796059197;
-	b=PcPg01B4HF3bQutOBd4Kf+to4Vz43TzXbODOIm0dwtwXoGv3haKl4DJUbNleLhzFFbib
-	 eX3yIUCh4KLfFK/wPa2/iFgaIVGNCLRap95jAOQ2x68TziS9H7oz9MOEh2YZaBwMFLrpC
-	 Jb4TQaEny/AelP3PsQIsUjPiyHl3fnVX9FAUW51veMS/PXXMM5Ih9Ara0ZG/9TKF6HUe1
-	 PnTdJUnbmiUBoFdQNLhZk2v6OG5DXeBUz5TUOlx6N15y2DkVqVzAdF0hkYBl+sYa/PxeY
-	 HTDqcXf0Wt68jjUG1Z3mssd05VdSOclbHvmAmXyCQCR7Nuz5FdlOVDl0g9sMn2c8EVQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796059197;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:From:
-	 Subject:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=BHf7XSkYvgRP/Q/7AB5wrk/UlES6Uhm6cUKXlo+ts38=;
-	b=iBUR5sZ8ctcpwE/Cmy1vvy1vsMWWX5rQuAxREAl3Og6gCIm1ZhsPDLcru2473PmDFPRA
-	 VNofl5nfLwait39ojnf8JlNXCEod0u9vWDv6VPzIRWqcMJEg6yh2g8a3JJR2b+GXRp+hq
-	 e7ZymS+aUvQb0V3n85pn1GGzWhjlpOkarv+W/Ey/xMlzo/pPzQ2A+oDy6iefseGIkDo48
-	 B6ZqJfm00ULClPCSIeKt0otYcqSdOH5QYaX3eBs/rKXQxfoLaqKMrJ6mGHAz0EBMXdctE
-	 9MTgg/Do02vPXwK6plOAY8XlhntLAopJZiSEu5Y221afuzwmbEMadIyeTI/eJhRQezg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SqgdbjVK;
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CAFC31F00929
-	for <tools@kernel.org>; Mon, 30 Nov 2026 17:19:46 +0000 (UTC)
-Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SqgdbjVK
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org CAFC31F00929
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 51CE6C2AC6A
-	for <tools@kernel.org>; Mon, 30 Nov 2026 17:19:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1D0DF6007C;
-	Mon, 30 Nov 2026 17:19:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7CA0B11EA0562;
-	Mon, 30 Nov 2026 18:19:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796059178; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=BHf7XSkYvgRP/Q/7AB5wrk/UlES6Uhm6cUKXlo+ts38=;
-	b=SqgdbjVKxyYd1AxaINXzZag4ge7yv3OfPZj0Tcc/VIgURL+1wGBiURd36U8NgMcK2zzO/R
-	JBI5XUdEg5hZEBJWDqdc+IIKgBnqqg33LHmVW6WfTR/rbT0D9DWf2EWdlLJxI8mejf8ZQL
-	hFkZXwQGVYIOJEfkjSEFrE01DIbh2NoaBzSbdWO0AlbJTNqEUm8IlQexDRYRH8akGU9oMa
-	3GvkbeJlp4NDfxfqQYcJqHegTosLzZXOeawldVADLmK6PmbHaDNUWcY2xECHKXkHf7tPQw
-	fH29lFtD8bigrDnydGxuNUHF+UwsssXeZ8tARuzi7K3fV9MbUyB3KsaH7h+oNg==
+	id 9B8301F000C1; Mon, 30 Nov 2026 19:34:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6F4D1F00896;
+	Mon, 30 Nov 2026 19:34:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796067295;
+	bh=zstvaPSuo7BbTt/9wADrjU34FKTq779LuC/CPJwTGUU=;
+	h=Date:From:To:Cc:Subject;
+	b=RbTrSAcOQr5Z+HjCUo5e2VqJOXgg1MS8xHhtyc+r+YobEF2c45L0VIUaMqU4aexWV
+	 S7Mzy4XEnkZoPmjdRjGpKAmLtpwcBK/JJotPRe1KiRah22yJARvlUDUqaokOpr+Q8s
+	 hddS4bsZEkfsM7eh37zs/4wSk+kwm1pghuYqRKr2rhPj8Q61se1tw/DIzYAMZdqWFC
+	 DRO/poZkIw0IoJEU0n2R6eWCYLP0YI+rBq6QbdzNiNN6B3UnlnYZzix67thy0RZpNt
+	 Q567wrFZNsAKyP8aXr6Av4Bvqp539IhA75xCdt71tjGAnEgC+HE8msOn4FJA+Ziw6a
+	 9L4mb0nvifLCg==
+Date: Mon, 30 Nov 2026 19:34:51 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+Cc: tools@kernel.org
+Subject: b4 review crashes
+Message-ID: <4aa17bbe-5bbd-4f48-affb-2645e4c01cf5@sirena.org.uk>
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -90,49 +56,195 @@ List-Subscribe: <mailto:tools+subscribe@linux.kernel.org>
 List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vLURE7Y7qrjdL92Z"
+Content-Disposition: inline
+X-Cookie: The Moral Majority is neither.
+
+
+--vLURE7Y7qrjdL92Z
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 18:19:36 +0100
-Message-Id: <DN8PUAYHJDG8.20XTSW00A2PIN@bootlin.com>
-To: <tools@kernel.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: b4 review tui bug: per-patch trailers to patch 1 are promoted to
- per-series trailers for coverless series
-Cc: "Konstantin Ryabitsev" <konstantin@linuxfoundation.org>, "Tamir
- Duberstein" <tamird@kernel.org>, "Kory Maincent"
- <kory.maincent@bootlin.com>
-X-Mailer: aerc 0.22.0
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hello,
+Hi Konstantin,
 
-I've been quite happily using b4 review tui for a while, thanks!
+Attempting to open a series while b4 review cron is running in the
+background I can repeatably get a backtrace on current git:
 
-I think there is a bug for a coverless series, seen in [0]: for a coverless
-series, a Reviewed-by to patch 1 is shown in 'b4 review tui' as applicable
-to all the patches in the series. It should instead be applied only to the
-specific patch.
+=E2=95=AD=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80 Traceback (most recent =
+call last) =E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=95=AE
+=E2=94=82 /home/broonie/git/b4/.venv/lib/python3.13/site-packages/textual/a=
+pp.py:4082 in on_event                        =E2=94=82
+=E2=94=82                                                                  =
+                                              =E2=94=82
+=E2=94=82   4079 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82 =
+  =E2=94=82   # Shouldn't occur, since at the very least this will find the=
+ Sc                =E2=94=82
+=E2=94=82   4080 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82 =
+  =E2=94=82   self._mouse_down_widget =3D None                             =
+                     =E2=94=82
+=E2=94=82   4081 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82             =
+                                                                           =
+   =E2=94=82
+=E2=94=82 =E2=9D=B1 4082 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   se=
+lf.screen._forward_event(event)                                            =
+           =E2=94=82
+=E2=94=82   4083 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82             =
+                                                                           =
+   =E2=94=82
+=E2=94=82   4084 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   # If a Mou=
+seUp occurs at the same widget as a MouseDown, then we should              =
+   =E2=94=82
+=E2=94=82   4085 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   # consider=
+ it a click, and produce a Click event.                                    =
+   =E2=94=82
+=E2=94=82                                                                  =
+                                              =E2=94=82
+=E2=94=82 =E2=95=AD=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80 locals =E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=95=AE           =E2=94=82
+=E2=94=82 =E2=94=82     _ =3D Region(x=3D0, y=3D24, width=3D128, height=3D1=
+)                                                   =E2=94=82           =E2=
+=94=82
+=E2=94=82 =E2=94=82 event =3D MouseDown(None, x=3D78, y=3D24, pointer_x=3D7=
+8.0, pointer_y=3D24.0, button=3D1)                    =E2=94=82           =
+=E2=94=82
+=E2=94=82 =E2=94=82  self =3D TrackingApp(title=3D'b4 review', classes=3D{'=
+-dark-mode'}, pseudo_classes=3D{'dark', 'focus'}) =E2=94=82           =E2=
+=94=82
+=E2=94=82 =E2=95=B0=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=95=AF           =E2=94=82
+=E2=94=82                                                                  =
+                                              =E2=94=82
+=E2=94=82 /home/broonie/git/b4/.venv/lib/python3.13/site-packages/textual/s=
+creen.py:1914 in _forward_event               =E2=94=82
+=E2=94=82                                                                  =
+                                              =E2=94=82
+=E2=94=82   1911 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82 =
+  =E2=94=82   event.screen_offset,                                         =
+                   =E2=94=82
+=E2=94=82   1912 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82 =
+  =E2=94=82   start=3DSelectStart(                                         =
+                     =E2=94=82
+=E2=94=82   1913 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82 =
+  =E2=94=82   =E2=94=82   container,                                       =
+                           =E2=94=82
+=E2=94=82 =E2=9D=B1 1914 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   =
+=E2=94=82   =E2=94=82   =E2=94=82   event.screen_offset - container.region.=
+offset,                              =E2=94=82
+=E2=94=82   1915 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82 =
+  =E2=94=82   =E2=94=82   container.region.offset,                         =
+                           =E2=94=82
+=E2=94=82   1916 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82 =
+  =E2=94=82   =E2=94=82   container.scroll_offset,                         =
+                           =E2=94=82
+=E2=94=82   1917 =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82   =E2=94=82 =
+  =E2=94=82   =E2=94=82   content_widget=3Dcontent_widget,                 =
+                             =E2=94=82
+=E2=94=82                                                                  =
+                                              =E2=94=82
+=E2=94=82 =E2=95=AD=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80 locals =E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=95=AE                     =E2=94=82
+=E2=94=82 =E2=94=82      container =3D None                                =
+                                  =E2=94=82                     =E2=94=82
+=E2=94=82 =E2=94=82 content_offset =3D Offset(x=3D0, y=3D0)                =
+                                      =E2=94=82                     =E2=94=
+=82
+=E2=94=82 =E2=94=82 content_widget =3D Label()                             =
+                                  =E2=94=82                     =E2=94=82
+=E2=94=82 =E2=94=82          event =3D MouseDown(None, x=3D78, y=3D24, poin=
+ter_x=3D78.0, pointer_y=3D24.0, button=3D1) =E2=94=82                     =
+=E2=94=82
+=E2=94=82 =E2=94=82  select_offset =3D Offset(x=3D0, y=3D0)                =
+                                      =E2=94=82                     =E2=94=
+=82
+=E2=94=82 =E2=94=82  select_widget =3D Label()                             =
+                                  =E2=94=82                     =E2=94=82
+=E2=94=82 =E2=94=82           self =3D Screen(id=3D'_default')             =
+                                    =E2=94=82                     =E2=94=82
+=E2=94=82 =E2=95=B0=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=95=AF   =
+                  =E2=94=82
+=E2=95=B0=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=95=AF
+AttributeError: 'NoneType' object has no attribute 'region'
 
-A patch by Tamir [1] looked like fixing this bug, at least from what I can
-understand from the commit message. But that patch is in v0.16.0, and I'm
-using 0.16.0 already:
+Thanks,
+Mark
 
-  $ b4 --version
-  0.16.0
-  $
+--vLURE7Y7qrjdL92Z
+Content-Type: application/pgp-signature; name="signature.asc"
 
-So either I misread the patch or the fix is incorrect, or whatever.
+-----BEGIN PGP SIGNATURE-----
 
-[0] https://lore.kernel.org/all/80f86f05-c12c-445d-a7ad-e75888562081@bootli=
-n.com/
-[1] https://git.kernel.org/pub/scm/utils/b4/b4.git/commit/?id=3D0fe1408d31e=
-05241d8fc5ba34d6e92becfd448f2
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNz9oACgkQJNaLcl1U
+h9DYXwf/bPozdNtyeamrKYVOOuET2Z626XYQoAn4o2nUFcOsmTM+SROZ1jUnEd8V
+Ek4DTtNXe0W2KKtSoHNc/c5TCKAClcsZqaecHat6uRhDJVszFpquTOZtyhsJ8UrS
++b+MJYY398wcN9DC6N/TRd7G6lE+63iuiU/MlCz2QipBiUg5t3sB4EkSyiS0G30Z
+mqY/jIBdk0UUHTcYKUF31smHe68rQdAzKUkHlKzv/uh3t2jd0V5/OLfsqngSpB6B
+qXN0zi8cUIqMFOg+XGFWck5F1vRbVg5apNolpqo57v93H7FSRVoePEEiJpaTsO3N
+voN868J5dWK4iuvUofLzS+wRwLQeEA==
+=nbtB
+-----END PGP SIGNATURE-----
 
-Kind regards,
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+--vLURE7Y7qrjdL92Z--
