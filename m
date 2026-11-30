@@ -1,95 +1,109 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043969;
-	b=y9fJTOT1a+UsrYRM78W0TFKG6nhB8hTp326lokN6IquGN8rw2qzKaoBjw6UTfUZZwl7o
-	 yF/cIxi1/a2kTU7omTyAdhH1duVzb5loc+4Krh0RPGZZWIgfZLJ7e9772+RFktgotOaru
-	 GITcm4KWfCJ2TAVrIs6eznORB0tzGZzZft53oqKCnSbsE7sh1PSUZeTG1y4h659bqQKKv
-	 T9vReUs7lsJBN46+3dzUEPk+z9bU1L7S6r4Zy/0ZfOUD7ll7dL3OEZ2Ta9mQWgmLOPoWN
-	 2MI7lZJHiIW4PjPKso+k/Sr+AS/xbqhHxei/lQetHpyXrB/JoTryTJX6TJTE6iF4bMA==
+	t=1796045144;
+	b=rZJ1537VaHMUZuIGO4q+CIpBzkSW6cCIZ4PIS6z7J1t0PB6f3TyPXDVv4fluU2JolrSG
+	 tpWd2ogrGMthfUCwgV3I+OdjlymZ6/UeN9CIIX81IE79fzHYJjBjMoEEiuJPV75H97WiB
+	 uCsxCkrVEKQYrKEG8e6hCFpR38VgUDEMBRQSPWbr38Jam+Lvb/CjT56oF2vDY0od5jGk+
+	 vuy2dgEdnx3LX74s9S8vMzaNl5NvtUZP1cv+COLZ0SCh7LoNyXDuBLieHdAimTXSw64V5
+	 E5+jI9VAD6fUDDyRx8DTqCg5lRBEdf8ZIIU9uETw/QW74DWfYeh2OvMur5SMQBwzQRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043969;
-	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:
-	 X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:Received:Date:From:
-	 To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=u5l+ohan8sNqOleu1s26rt2oKJFSonzngE8LKNUppAk=;
-	b=UySrBUMLot2NsPpFvTENWEJYR9wYwA2mWIfMTt6gJyjQokEZGTA7/MiFiiXTTghNkCx0
-	 wvhVjSl9Gu6hz/+vx6r+Tt+vXZkJ+au6oIt1xdzInZ07mA77FgpfdjQ6lGB7Yl1gD5qq7
-	 w6aDhgdYkuTjCBBCS955nRBWmnMG83pbvEUdRWZF80cN5TUf19EtYIN2PdJPd29lCg3Mq
-	 MVfAlZR/Ha0RUs8qGJGN7V0W3J5K9tw77BYVS6yW/oKXkTTwn75cXiQ3NdQlT6tdOlP1H
-	 0/w7p4HSpDQP3C0YGdYYFlPyFi2xjqgYyqGS+HcPWKn2CKp87QeFRE/XIwdlziW2Hdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045144;
+	h=Received:Delivered-To:Received:DMARC-Filter:DKIM2-Signature:
+	 Message-Instance:DKIM-Signature:X-UI-Sender-Class:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=Nh0oaPWCRJwQZr/2LgtnkzOguxpJkaaS51LB2v0G+04=;
+	b=TDU2o+ib5HlamWaehF3Yx8qOjYtPuSVRhs6wLVUJ4ElyTL+Bg/kRHqW7r0cXvaMsKJuz
+	 EF8cN2BUKHprAWSrXnPi+5YXpbiH6D8DrQdZSCwt7frWnzINxacf5elHyjNPNFW+7JfYt
+	 RqMk/DNR7RsBUpOdRG/NzPfFGYcLe/Qsulhn2pT14tUWTVbXxlA8EzA8m1bxr4e8QSTH+
+	 zwwdcYnTKzGg7c1mwXOqwxu7OcDbkn8ntN1EO05BoxTAGvS7kSVvoNVCxRR/f5mRc3iib
+	 u+NWJXBY695yDTDtUM+Sr9f9qXyJZHA6w9EhDmZBQ6CgmhQco9wRJaS1rUC6pF7JJGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=IypIopU3;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Xa8yyr0O;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15061606A688
-	for <tools@linux.kernel.org>; Mon, 30 Nov 2026 13:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D312606A31C
+	for <tools@linux.kernel.org>; Mon, 30 Nov 2026 13:25:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=IypIopU3
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Xa8yyr0O
 Received: by smtp.kernel.org (Postfix)
-	id 99FAA1F00A21; Mon, 30 Nov 2026 13:06:08 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+	id 784BD1F00899; Mon, 30 Nov 2026 13:25:43 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=217.72.192.78
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796043968;
-	b=AhygqlWpdHndhyaBJHI1DZSnT3DWpzZq2rEkaMvrjPxpVfFytVhKEqRN9S3yueYp5NRP
-	 iPuyGyEHCZ/LHdCziE/vFYiA6lIn2T+O9uk6Il5vA9Zq1CZm1ZGhL/LMt9XzHXRX99fj4
-	 kZodw3i15dNTZtbY0bsaxMzw1r6cK1nAXfmDF/B/s+3TZ2BCRh1YcxQkQLmQF6KI2Keru
-	 Tq3gI3SmkfGnUaMgLdhiJHLva3wQOXWB6KL/DTD4upWoZ+haCvsMj49N742/V3cw8dcVK
-	 EPTmV1bzPqxG3NWDhgdAAiencf5rMWt32j4UeccxadONla7oV8eWZ6/Hi/Nrdz6ViLA==
+	t=1796045142;
+	b=dFnxKBEQTWnDhsN57VWM3NFCswlEpZDMD3JnK3BRT0wuy6oebDsVh+YzwDClWKFj53JI
+	 uEBS/wnE4X49uShgHkHa6Z1g/oEKVaBnSCInXZrfoTqF9hbaYxuimIo5D10XOJ7/juSN/
+	 2/xkI/eqz0spF4guQZ++jE/MTUCU2m1cCOCexVp1w/FO5U1Vq/xbCCVp6UN+LU9h+xkGt
+	 ysjNWqsIEcOIAbMtnLmwm/BJ79JESWMIYDXQWIPsbpFY1qI57EkmVSTFKllhhI9p0la1d
+	 W7lj3xY9/8orxNGtq3ngPIDZilK05TJpCjxosNyDfKySivIjA3mITyPw72lCxHWwEaw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796043968;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:In-Reply-To:Message-ID:
-	 References:MIME-Version:Content-Type;
-	bh=u5l+ohan8sNqOleu1s26rt2oKJFSonzngE8LKNUppAk=;
-	b=GhhGTHfny5K6djcsNMpCsE4U1O/JzPFY03XIN+QLnLkQlXaxYLZKk9k8iqOd2xaPU9QX
-	 7p7Sxs9jx+NArFVpfSgeysBVt9JbwjK1k3ZbkDgWcurvvFuE0Q4hvSOcIKls22SoCjO64
-	 ee+n48cEX879TU3QIv9c/vgOIF9zw31VxWVOFy4GldqsDvS0EmPAVQop4NAeBNkNI/D3Q
-	 3TnB4r6BihRT5pfGJVXxepsKRfcYiYHjXGiGOiLcqG7S6hVn6vWmddswYmFflbs1s7u7z
-	 bccf5T6VJuvVnfo4mB4bP3nSkHCuDpgZYUosUBGc5Maz2/FUo/Xldu9WXhYu5HLx1Ug==
+	c=relaxed/relaxed; t=1796045142;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=Nh0oaPWCRJwQZr/2LgtnkzOguxpJkaaS51LB2v0G+04=;
+	b=daPjcVffr2pjXlE8DYqVPt/MNqRR4d1cEpmWOzqNW881uO6Sswnp3ARRdIMVff/08Kww
+	 z80UhITRLvLybTRwpySv0yQ7CRFhRFDUU+MaQmUS8jrl1+6HXJ4AMFmKGhLO3BOc6IkrS
+	 LBxn/cWHDouUhJO5t3mPogtsYK3ZJwBvNozgW61PxtYR5NaQHandKOaKAHY+OmWVgcvNx
+	 ZpqNM/31Rnjvy3pGRXpWBn+vE0fcjQjw8yDdKIduc13pzsOPFkhNfbe/J3bce8js8a4LE
+	 TXKVsYp0lajzejhQYGjT/x1yCL8rtwEpk41KRpiMVwRIo2a+rTP9VD5WY7QIAhwqjWg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=IypIopU3;
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Xa8yyr0O;
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	arc=none smtp.remote-ip=217.72.192.78
+Received: from mout.web.de (mout.web.de [217.72.192.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B113A1F00919
-	for <tools@kernel.org>; Mon, 30 Nov 2026 13:05:54 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 911391F008A0
+	for <tools@kernel.org>; Mon, 30 Nov 2026 13:25:28 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=IypIopU3
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org B113A1F00919
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=inria.fr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=u5l+ohan8sNqOleu1s26rt2oKJFSonzngE8LKNUppAk=;
-  b=IypIopU3CArfOeVvQoiXptEnQeIi3+MsgMfkI7l9XvZ7Prgs+3LZPQI3
-   mL3O3sG6q3nFuj6qDjP0oY6U1sycFiO7SAVvrK5Xhuv53vrcJInJLykz6
-   R/1CK9dDAHqTvlgwgR3OUW3aSwh+ruJX6J0AXOgvF1+Yp76Q/ir2UQGg8
-   4=;
-X-CSE-ConnectionGUID: 9dYBOSiXSKOXnz4jONQeKw==
-X-CSE-MsgGUID: WgDtFsGxR8mS7Nj08R5jmg==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.27,242,1787004000"; 
-   d="scan'208";a="164270555"
-Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:05:46 +0100
-Date: Mon, 30 Nov 2026 14:05:45 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Markus Elfring <Markus.Elfring@web.de>
-cc: cocci@inria.fr, tools@kernel.org, kernel-janitors@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [RFC] Detecting unchecked return values (with SmPL)?
-In-Reply-To: <214cdbae-b798-4ea4-8c1e-9eabdfd1663a@web.de>
-Message-ID: <3241c2f-7d9-f7e-d2f5-1e7980340c4@inria.fr>
-References: <214cdbae-b798-4ea4-8c1e-9eabdfd1663a@web.de>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Xa8yyr0O
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 911391F008A0
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=web.de
+DKIM2-Signature:  i=1; m=1; t=1796045120;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PHRvb2xzQGtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:nCFdC1lCtQu20s8B8ssg4DzsuTjy
+   T1W0y56h73T8g9iEX3Rf3mkvePBSITqvS6o930+LHif5IK8b4mkc+hkiBanB/9my76/aSrZpSok
+   cNuCbrhjqquT92qpwKZ9cCqBVNrenoqxTI7Mvn0HlIWmODVyFAep7J733mvrxwF0Hf2MJGl/WPe
+   Mt6lqRjSZdOtm1VLgGBFbUyh8Of3uXmnX4mH/k7b6abiQW9MTI55gIkZSRP6d/SlxYi/cvmkLlP
+   TtTRHcFrpKvhaKuj8zQNLKitbFlW+JNM6t2yausi7YLB/kawHz0DL3509r7Oo6mMVFdSpWpZIaN
+   vtxbCWl3LhcyJg==;
+Message-Instance:  m=1;
+ h=sha256:
+   0QEdp5zIcwGmOWojM+pl0iBqsTyPWnRpkmxTlZ5bsKE=:
+   Nh0oaPWCRJwQZr/2LgtnkzOguxpJkaaS51LB2v0G+04=,
+  sha512:
+   KDmQvfJxM7ZjZ3jUyGyfBokDfPd5rUvppV0P4izgsnrZkdqVBDhYU1E/wT9QrGEoqdi6QVhxk9QFTCpt7TX+Ng==:
+   sFKIsQhvLKRwGCUV8pwPEE5uxRZENb/J2nR8Ev1SGU1VUFUy3FxJNqBxzfBgF/UjQbtQT7XLs36yre9+b1BJdw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796045117; x=1796649917; i=markus.elfring@web.de;
+	bh=Nh0oaPWCRJwQZr/2LgtnkzOguxpJkaaS51LB2v0G+04=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=Xa8yyr0OsJLnVZGzRGAJmAWIKs0nfx+EDwUKjsu1ZKCn0cDbg1KXWezfYRJEPGoo
+	 D+db1Gov+9yz0+X53CznKgzARkY61k/wh386FEVuFBLlLCPp5aU1HhpeJNZPS4IW4
+	 5ttM4PzAH3HEk75mpVTzJkxxA2ejNYmhzM7WdiZUC6U3gr9jSL+1J9F20gDVutUz2
+	 Fz5lthGaaszIYD6ZrYlAuvBHUz6ucu2r6MbwL7SSFB4V4F5huw7hWY/ibKU4basT/
+	 iYtleDCw0QPEyl79ToN6nQ3rvsPe4F7w5yk7h3EdCYbt4PV9BEP6pZkJSCwLqrB2h
+	 rqQCZwiGoA8VtWR3HA==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1N947J-1ybDPG1fp1-016vo2; Mon, 30
+ Nov 2026 14:25:17 +0100
+Message-ID: <f5c0947d-7649-4255-a6d9-77a111feb2de@web.de>
+Date: Mon, 30 Nov 2026 14:25:15 +0100
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -99,58 +113,144 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-2006008604-1796043946=:3554"
-
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---8323329-2006008604-1796043946=:3554
+User-Agent: Mozilla Thunderbird
+To: Julia Lawall <julia.lawall@inria.fr>, cocci@inria.fr
+Cc: kernel-janitors@vger.kernel.org, linux-kernel@vger.kernel.org,
+ tools@kernel.org
+References: <3241c2f-7d9-f7e-d2f5-1e7980340c4@inria.fr>
+Subject: Re: [cocci] [RFC] Detecting unchecked return values (with SmPL)?
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <3241c2f-7d9-f7e-d2f5-1e7980340c4@inria.fr>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8BIT
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:wUcd996VSNKjNd7L2rVpJEAurl4WSbcxLePngRbcMGHr37+DYwt
+ wrtfYXawPLB+HbBd08fHCEvDab9ar5a0Sv29A58h3xhZyVxa3dhL0lyFsIeK8RgXd49Seib
+ MYvKjJmF82NB1EOtfOKCfNI1y70uLPBcEZNLwKMzZVKOb7wI0cJVCssaooQ/YetaSXyXR4D
+ +u9SaxhV5E/X761KnKCGw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:d82QRTmBw8I=;PWiphgIbwI2HbdyNwTAK1udOfna
+ ScRyt0xuWTLPRrwyeA+H1KStF7FYroMhJWgGISRj0w6YPmN6SWKKKDCS/7iK3dB6epYfxt/+V
+ 9PSorBjMlPcP4SR6Fl2b3O6SCIRvNFuKGH6y+xfZ2gsaju9qc0/vU+/w5Z894LhTrhKZlXx2v
+ ftuQiDWV4Ocfy3E8WZu0L1qeYg76SrxguNYQAyicesqgS6fsi8JYUVHwuG8I+lGb9YvqiWo7R
+ /waOsbdE5Ds/XFcLKbcHAUjT7VqrWvh4WuyWZ8dPkIa88HLwaQz8CUJCV6hR1f6q8YYHhGdX0
+ l2vAOrfa3vbk4pUeRXHzXbcPg5AP5UKkS1CpHi16RmiyeiCr4bNwtYA+9bEMmp28Q8d6uIIov
+ 1bkjDOpZrij+J+Mtg9XdEf3TVf77Mu/RadiZ5lMPqD19B6uYe5wP2loq/6zOKOwtH0lpMorCB
+ 5YiQXEp6oawXuOtV6e6FxXmMswiBNUmiNblnfWo7a8d7nWjb6aLfPndYoOZmmfMPUU5WUDvfE
+ ZuoXElAc/FaJy1hQIfmltYGpZpwZgNWA//SXlxyTn50Ifr20MCyvZhD8+AXEJp/EDiIh+Ansn
+ tGGasIO/MBKlAKmzB9EDl9WsSRlxryA99G6nGlzavAoU172lMfII5YXjT8YJhGKp3EnxtA4+j
+ b5Y0oFPXaumqjtgQvMO21vbyoS1P2V2hpkDHT9NsKYz6AVDOzs4e6GJS2GCs2HS+E1kxdQ77w
+ Jyt0bTvRyOG35BqAk+3wJPVqfMa3qvVfAUE1M9kVzXfjW0FG0UDa4PLiqnNJwp9ttkYY+Q/Tk
+ zE1KTHhKf0H7mzHOjUSjJBYh4gtU8S5ZLQG+6G5jgo8LDw4BMQ8bgaGmrJrVb+oK3EucBhGab
+ g6Waba03gLnnDulnTq6g4iLZ9sGlnppLMpVRXhLGAsL+Kj2M0MLco0CYQsJYG81BsAigEvFk5
+ BlVWpEkmfU/LWPrS6/3HSRcrHnV6XN5E1imRS2UuTOyIzLNR0UiEw7f761BXQ+sofa8Jfxdyj
+ hOlumZKZqBNJnP3mf+ebtMULGOAgc7AJCiG5dUzbaQg+INEHNejQPbc6rsuVpF6tY5BjVoerZ
+ BprStlJZE51o8+cdTHaFLNhzwYVScx8Loolrk5GcJMI/KtnLlF3k6e32NhIUOcfSJF9k6KyKg
+ TiNc+MtPB8cmszkFdagX/twmMdWuABkIE7wj13ZtJpfrq5FEOYLFlpLQjP2vCyFWBVl6ESFE/
+ GhGF55uTo+epOLrFtAoZWjHdHnbUdyjHBcr+Q67fPUbfr98kzBVBC8MvTpsY+SUfVNerUQhj5
+ yOn7/JJ1I9pw3maKUrotauoc6LazVDIBGB6kjUVqTcakzn+SemYzXQA6kn0XQDeEIfJDxQozp
+ QFURcO1dbYO/iGyZEt4sxzTnJUuR28g4jwB6qZQ1gpJdBBMl1Xm4KkLtEvMiIScKINhIwR4Js
+ mkjiU9G3KgNQRUyJTcq8tziHkY+JAcujCx300pugI+mWWjK5dS9EJ3Nah8nbtSZXMVoVv+/19
+ 9NoFn/m47tdK0I4p/MEJuYWUAij6xGwySNIYKBy7RIkqu9fQpcXb3I+1jvY39UsS/sEax4NGO
+ NIpgPJrT3G5zNrhin8SKcqj0QxKkCAlMFifzD2xcPq2wIQWKAv5Iuu/pfpbf41R0DwVFt2il1
+ 4DtZJAsCNkkCGGaWmBJyPJGZjj5ULz94gW/VeFpAewBKwWN3AHGeh1toThuzR1fyd0jDXhm1u
+ 8zgDvSlQS1YJjh/tB6DVl0F1UXu40H/zOVSt3hrhru8fhA4b28OoCS14sScHT8EuQZjPp9d8v
+ kTvTu7PKzIKpcIDR0YcIDSdMQFvetNDIwF6WJXT+cggUChiMBDe0QsmVAYfx9XnNfiJQX3Ffy
+ eExl+ocMHTXoT3RvP2cbOVoPowCyN/Om9huNu8vjyGI6v7AjSDkGIrYAFnFBk5bvrzD2G0S9Q
+ jrYHoK6x+7JhWyro/StUcAY8kgf7xE6JV3bKeAFeNUUwFcZP4PgXEJxuJOrgGQsoOA/VXidB5
+ 4K/M7lwc+o9nLtwexA7Wc8DEeKpIwwWROtOlw9LTmKAnyG9PVAMA4+IHETTnmCNjtYtoGHKhO
+ 3OjiBayc4QT6GxiWZwJlw/gct/4HWTLz0fkTT0Hefpplf8ovqQsxwycjm64JpTaAlGUAgGpkM
+ HcFdxYYMw7qzU9ORcOSakn/Sq6PZXzekAKTxzrtX/AQTduJb5IKcspjmaoQ40bodFHUkeFIF1
+ kAEEYzPcGZOQMYI9sjLtsvjGYgDZ9wwUEKwL2MGjQPBzkh3TL1BByIZOspXsa/WnYcXJSTA0i
+ kjs9BQYNWaKZopbgEqRUY6MvSAYyHkFk22std4JIYMlT5fLIZ+GiBMIKK5GHBfL/GiBtgMsCJ
+ cBBkAKxFeGjkmkt7Ke+Ciy8xgxiKtODCpd222yRQxgq3a5ZuHQ7b1UAnz0zwxQdHEzaQHrcby
+ D17ffERDspwhrrRCJ/9o6cYCrL3qIOBkeRkmeIeKWglYtXRs+ulH6MSbZbo6hsE+KiRT1GuHt
+ Wm6UGMLM8Fzo7nWRumTK61Wnypcv9pUhUkl5H+qW3xaZ0ZB6YY0e7TO9MK/BoCUF4eXlHpn8Z
+ UU/ovx162fFIyCZlbXKXEDWVnDuM8bvUO4f/qbq9yZg8wyvwUKpCoGW2stBef2m70mwaGTVqb
+ 05Y1VUCzl6gBy/B7Kfa9qxARP+KHdJPgVF8IAOf5lw4PSFT0A6txjffbGHJ1+4eE9jf/FgFw4
+ XioFbRJH7qacVt3DsQRmzxgGMwt9G7q1mX11Y8yhtpz7/IqN1w501w35XVvE+IhuMg6qbF+DV
+ pe7mTYAMkHdmh6wTZdwKIv0SRYqxwDJdXaH8CdtHbFcXC8Mq1fCj9xGvnqclU+g2c95+mv+ox
+ N15GBEp60M6cTQyOMRe7DAdkEeAl77cwz0Nhkr485rs92mqfD0zrfgkI/Aofqfij+qAANkECs
+ /Nzef0SnCgUQEi9nHxAz5a05rv9t2Spw/6BT2Z9nsodmkp+u3a3W/7WW6GFhpdJ+nSs9COV4W
+ JLSYleLz6igRP06FTN5afC+eIruct9DAREh3YF9yfiewrgYnMD3dDi/k4zIWOw9TsxRHqryEG
+ 7G2gcPJdI0cDT0bpTv46FPopFMi2AUR46gJfRi9Jq9aN8oYtI4IhDFFGP5t2vwwJWO4aIXmGg
+ pOAJtTQIW8/vcpT95MIK1ofLqsP+hQfio4IFHcMCsdTTMemO7WBR4545JWh/I3cuAHfAVeev5
+ l2+1NhPPtc1NZ+vG46NXWKPt56eFnEUohh755wwLYuHEdymB5nEyZBbLWittldd6ey8lMy+Gn
+ PFhAgyJRBSw1ev0lITY+2+QhhQttd35Nh+wEtK5eGGE5CaAbniSIE+iq3R2p0c618J2pVlehv
+ BpFjZR069h+zDrTMmCoNZn2jhUZMK2ws429ZpSI+0HFu/A1tbn2VPtLmsCBhdORdAXg+kq97R
+ AUQfHxVVDQaFa5vd0qfiKxgjYtuAQ0kYL+WOiQ6xhIYmjkklaX2i4eAXvghUdz/46dpO9mxGj
+ o8wl7DiSugAAn+ZrEnGuS0ze1NGk5VOzHB9kWR/2/7ECobGGmQ3VOaeQaLYs/DCcXqgfRkBEi
+ nNwKIM2X0H+IybuBSyS+YuDafG86Ct7GFw0SKG7DRXtGdS77LWVd52Lj2+7Cciuu828KifAcp
+ zqhb4TU0xtW9/re5HLQ9p8E4ce438J+RV4j1xitDTHLKAgdej4SqJV+gUpeSgFbJX8IXZq6O7
+ 7kunp+Eu9xioW0gus5tlnefPTRRzOeAffQFPWMFFUvOqmlcX4zmZdkYgAxdHA3zcMw3AbBiUC
+ LRtX+/uzIuj1FpgLjzGp992tpWYAN32yDq73hPO8anKS4Kny16pk4iy1rWlGrUhrGI16QIYR4
+ CUkzuMCWLRuERfm9wS6l3d9qTURrkgPhIc0mrAyYwTrTD3ipz/EcRs2jNCxA73TP1j0MIQtbX
+ B3+RKBJ3ZnuqWvZ4PlEvQDYMxcYG4XMNYmjvBsSRLOA3BvTWn8p98QrUUn26yjtvFmuCqTSKZ
+ PCPxVwkMpbAWABrGWiFGN+uJDlPJyXVc6OFk2UiveLgdfj9IbxOz7RHrh1U/oa0FFEZeBTEy2
+ DtnZOH1b8531M5jbGmaAF0/0aHHy3CimRQo5SvmgaFaNaOAFCfC5FsAIA9zhocVhQ90T1aEeg
+ C2lC8UeS0kuShi3DgqkgavhRFcvI7B7Vh/h+XrLhEka9bzYtEOo75xbnRNSPfSAc8Aee464Fo
+ gaQQms/NByqniBPuPY2D3KcqgM8lJ/xqSI/Z0uRbER4KbQnylB76js4GtJkpBEAZ18d0m3sQf
+ SsgmuGByraBHcvdWNiz7rT1+lkVoRZp3m9IPCUX1mmMpCe0QbY5tg9LtZbTVMIScITuJ9uGdA
+ ObyMCa/Vq398uS4c71iOOLuQ/Djr2LGWUQAejbu1aL9EfnUoVDoY/B1RaEBMfWPoOV4FF8Oyt
+ 6E8wzEaiYc9yWp21UzxvGYpSM78uNvDCgOjYUCl7ThVE7gMDamOkWP7wvkL4MuXoc8Cdw3Uic
+ QexKqvYkpnixZz5lNbzA5Y1ZiC24/VQJBT3yUBDyog2rsrrBkoHep+2W4jbjmjMagBCiUIno1
+ PMiW35lukSKA7mxaGu5o4Vjkk6sxCE0DLOEstEHbMqcCqXgbiV1TWRLmyVr1uSRcKp1xPu96Y
+ 5yM9vzMms+YHpeql9NSnVSL4jkonmB2s08tHUuXHvmpI0hSXOCdhGrmGGE+nqBeFuobWzjTJs
+ HRLGlIqBPyr5d8XwB5YsvDNNa3pqjdOjl4fGU+P8CBsVSoz3gtShkY8obIOrsDuBSbTcGQF3q
+ lnd2Z3oO5UrG1XdGOVOnWF9wvusv52BQQ0yqbqQxrVy8omVgZtysyja4UY9KfF0/W7W1JDwow
+ ojRztHC7MIAef0LIBXiHQXBzQqqs9vH3ri/xsX0oob3J+d+gsSF3jocWiLV7jQTPypgD0s5QL
+ t+TBWpiCqQoo3HFsPUCMvOTpL3t6+S8i2tDrmOa8MOLeJcTfL/3HmM6h1+hulE+aN1DKSJR+6
+ O2vBFnUnj6e1VeTZNbhwTUD7B+525n0A3lg7BO36J1GB2YZzWAFqKJaAF7GKfO+bOJOnV9HWS
+ InY97Xy8NqAgKdpHT7osWaeLjPZuxEUjVJ6OE2nU7Rv0iwX8LGqEYMym4S+91omPsUz4r1s7M
+ goYIYUS5BVNprJUMhh+4e7D/zzvWUssKugSLFZ522C2WMt86M5Qngov4wY71i7xOtaSKTBUuJ
+ qTXNjBZx+QbiUn68zzGchxAnkYKrNxla8jlKNovekke7kQ9nlWd33ILHnMzXFTzxGfx5KDmoV
+ 2+ynDZllbzQ9mU2VL3K4akJdBHDXOMkjbHIwQ1zDkk8PWumu79jV2Su7RffnzunXpvFoPw4dV
+ 46WAFLJ0Ln5QAjTkL1IxG8hDjNFyCFWHNJW/5yQ3+VmErxXSXz51yI9TKSf8KeKS/FSHiPaOh
+ IJ/JNWv/m6vEgA2OWQKT5I6mGCg0a719UbZUE3eSwzHDTJvoG5UWMAaxeWbCpJnZJMI4gdvDP
+ xJ74bC1sXGESyNmF18xhUA30PVNqo+caLj6jN6SyEACno9CQ8J0lau6h3NGEtf+vmPD7SUoUg
+ Y+wMOyftOEGQwiVHpN2oFsjKb7Q9zqhpRFEPMuAJ9ZCzx+9G6jCZ4ooIlbVrPkR30530BmXuu
+ BjWc81eAeShPkuweK+XjX99nTPKjr0Eqp6kfrDYkM9XuN/BQDqAAAk/Y+J3ywa88F8vNe+u9S
+ ZItjYJVJxK1qfYh1T8kD+vMSEKOk43HjU9MZLPPYI/Z8yZsOLCxKGuxv8e1S3LJJcRqewcyIp
+ Cvr61Z9t1Dm1burSzd1hIUWHFmEomVcBuj7I7Dbh8SCZSNf3tOcvhYoOvCtMXq/ag/2LbY1Yr
+ tFHz7Zbz0CMmMo1R9bPz6P7py1cFYsJoEr3Q5niLV2PzyDRHaMz/PRfdtXAcxkNpUBDFSB/0n
+ RqM1npDwol2tIEOYtrOpBhEuzreuEVDz10ju+UwA/bkW/s0SYip8gKWoOQYEBb01jfc3NL3Fm
+ 8dkFumdcdITxKWGLZviwkTiO219FJAB7ZW9Rsf3VM/q7nCBtH/EJfwsBz4I0TKWze+dWxQGg0
+ jyCYZ2YwSFelMh7a1CVk+znewIFf1A1uYP8LrBR78JeBhrV/ErJVrJJI5wC1Xzu5jRg/6oRS0
+ elrMhvo4W+NefufST9BL1rRBplnRvh/o/LmoGhPLjWJ//vvCLK2LxVJ2i8B0JcA8RGA0dfC9k
+ Alhtlhf+SfGcOLcc3E7kfDdG4wWCvvn+v4DX7W1PlCK0eVcLeeBZXtnglq/VyBS4AuctTHOzv
+ FPFEYR9gaqkRWpjn2F8OSDcOm/aIm6Bdrqwa07T4siwLExVLAN+X1bjnZ98UtB5/WU6izlg+u
+ Gn3Mj9b8E1dR+G2mo0asFLmecvlu8LGNaHefjsjvr3ehm7y5K6MEJcTTKJ7Wik5/qIVRYtlmf
+ 7FV7CLMWOxKFjTZTqgwnWQnbvIfdmcrFQrd58IK4JcL1baZuNicVwirTGZYKwwGsELCsnuQR8
+ z3oZWUMEyWcwvsXIiFenJBGEHQRT6O4OT+7VjpTmkugFDfJN9zu+RmmsqmCq+CgoByNbyw1vN
+ u7CiJeb/8u7w9nlvWR15MzaMyGZgt1ZiFF+YFCIaznUHrGaesv+t/UFzyO9Z+3mt+RyRsd25U
+ Km3uwQ44J/o8QYNX21L7omVl/Vmo8wk0dQqFhc7HSLaqfBFA4yFZcFF4OvgLnQfeZ+9RUP9d8
+ i4I+DP2sq6TjjmRHegrIB7Fr6lYg6ZpQCi2HRfldLlTdCAJwt0VJCr8SZVy7hVn7p8prNTN43
+ T/K/fW+8ZLpUx6z4t0l5OIXZK+ZltP+wYpUAs28uFSbEyqoR3XwS61F31sadA1EelYiHnxUis
+ fTtQM0hOGoJclkPzSyll9dKQGZns93ROhyczscCsxlms1iOZnOzayMs/iAh7R72kU/TjPgSS6
+ kMePjEojHBDtfmeQWA==
 
+> > Macro and function calls for which a return value is not assigned to a=
+ variable
+> > can be found also by a script (like the following) for the semantic pa=
+tch language.
+> >
+> > @display@
+> > identifier i;
+> > statement s;
+> > @@
+> > (
+> > *i(...);
+> > &s
+>=20
+> &s seems totally unnecessary.
 
+Can the code for the SmPL asterisk alone represent also a source code sear=
+ch
+for a call where a variable assignment would be attempted?
 
-On Mon, 30 Nov 2026, Markus Elfring wrote:
+Or:
+Do you expect to specify the variable assignment exclusion in any other wa=
+ys?
 
-> Hello,
->
-> Macro and function calls for which a return value is not assigned to a variable
-> can be found also by a script (like the following) for the semantic patch language.
->
-> @display@
-> identifier i;
-> statement s;
-> @@
-> (
-> *i(...);
-> &s
-
-&s seems totally unnecessary.
-
-julia
-
-> )
->
->
-> Some developers and software reviewers care for a corresponding topic.
->
-> CWE-252: Unchecked Return Value
-> https://cwe.mitre.org/data/definitions/252.html
->
->
-> Thus I suggest to refine case distinctions accordingly.
->
-> 1. Identifiers can eventually be excluded if they would denote items
->    with the return type “void”.
->
-> 2. Identifiers can eventually be restricted to names that would denote items
->    according to non-void return types.
->
->
-> Which structures would you choose for such data processing purposes?
->
-> Regards,
-> Markus
->
->
---8323329-2006008604-1796043946=:3554--
+Regards,
+Markus
