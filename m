@@ -1,110 +1,109 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796148021;
-	b=X74XBgj2SdrB5/pD7flDX4VHqR0sQSOMr4hWF6PguuMe6ksslEpje0MzjIrkYYVy0+VI
-	 8QmIeN1ZA/pG+QeF6g7J5uqdlJOU9w5y8aMeeaEfDhNf7IOJWfF01ww92KZGPZTaJvDiI
-	 tyB07FttoNVxwdwkDL4Fzcls0b4GP2nAmD9Ts9UurJnK9AV57691pKJLubWeGSku7RVgl
-	 1YyiySIFaQvzgHUx+5v8qhTePuX02CYryps90jPEB+kY2w3jGWyjc0yLZkKJS3HWWVamu
-	 FfxeiSbyHuSwjCrpMVseRlTRw0ZtBvRbzACHgSU9L9l/0VB5nsaZgdsb+hKQGVY2v1Q==
+	t=1796202211;
+	b=Fhu9YP6TwLjgR1CtKGIsSjG7R63EHE/ah9tLVEvO1CDo3yI59MpU+TwXCd3GZdpKGcDj
+	 IPQhSY+G4AEK2U8dClMJEd1dfa77s2X8JwYY1xic3uRRH8n41A7DjIWozN0AB7S+Uu0PI
+	 vilBFoKubLqjvs0uGpEKmQ8nkd5xdvECO17O2bG5e7Z6wgoj+JVjk9i2cJah6bv1ZLzKJ
+	 YUMj8W24EFF0eyKmzSUMLyH422UR1ot20M2/iTGAk+RH+UPHByub+f/y5HQDby0FiqSrF
+	 s8Wj9yNqlJju3xMyen6dgYBZBOVHnVlMM9ahlb8ScrckIUU5FYrA0hBGfh6vB7VPlsA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148021;
-	h=Received:Delivered-To:Received:DMARC-Filter:DKIM2-Signature:
-	 Message-Instance:DKIM-Signature:X-UI-Sender-Class:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=e9BJ/0j0uKnl7DGqcWRbDdSfESDd7dCiyUmFLKkfQKs=;
-	b=yDxfmD+7v4gvr+K9ivSd/BhvmXWTNEzqkMQCah39LIqutXRYN6OqIkWuU0sCeTaoIVsR
-	 kJjpBw39P3kSEZOifbPFkuBN12IEn/1VI4GKCjCfplU1TCC6LUoNKJCs4b3Mj5bB7frjk
-	 N4GdvRRCBSX6mb+BjTOHpzGmcCVWxz3wmeG8AdbyCquwwwpyrN4+1cA7aHpd5nqvYTS61
-	 QQoq5dpUlps/jxq2QwLnVGBgfccJzLACYi3Rg9d6D3hFKEc2re6vPXuEngoTOfUR/LCa+
-	 aEzPCZaUFiKsE0sMZ0IheQFk3ay9d4HqxMnCvO9BNLHCw2eb9UpvvIbrR2WWUdk16lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202211;
+	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:Received:
+	 X-Zone-Loop:x-campaign-type:x-transaction-id:x-swg-uid:X-Mailer:
+	 Message-ID:x-swg-bid:Feedback-ID:x-campaign-id:x-client-id:
+	 X-Originating-IP:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Developer-Signature:X-Developer-Key:X-Bm-Milter-Handled:
+	 X-Bm-Transport-Timestamp;
+	bh=C5yozTO7F+kJRswBkOHpLi4T/Y9TYXouNF/dQfddd8U=;
+	b=SdeRoop5zKPuvLXyDGkdjdo80Dl2ypHluhsK8omMYkSo4dJqdDtT0C6ImaYCte+ZYscy
+	 Q/EH6MVbP7rpTimaE6uYtL7yQ6E1omq5+7oEPXZbdXZAt0KBRK9PutBv48BkKh7BrKpQJ
+	 APpngi/eOpoQjJ7pJ7FYnXHjozdIGIdt3QQvseuAXflxCa8YPjv2jUmoVY0PlHJHto3wy
+	 YLT67NowAyOPrIZU/IVzA2dsARj1JAERwcSmqAJiDbOEulGsaslkFMnA0abjyeuMs08a+
+	 BzX0S3Ecg2KTdqvi9X8NgdEwt8Gcfi+3RRMEYQAYZvZJs0oHKloC+jrDZSJoAeuXqtg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=U44M7f2M;
+	dkim=pass header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=XSx5uCB9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF0E606A325
-	for <tools@linux.kernel.org>; Tue,  1 Dec 2026 18:00:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA3D606A683
+	for <tools@linux.kernel.org>; Wed,  2 Dec 2026 09:03:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=U44M7f2M
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=XSx5uCB9
 Received: by smtp.kernel.org (Postfix)
-	id D69251F0089B; Tue,  1 Dec 2026 18:00:20 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+	id 579CD1F00897; Wed,  2 Dec 2026 09:03:30 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.255.28.35
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796148020;
-	b=sC1FP76mdZuYiBqBSSOYjrl/YrI97mQercaDiZBT2Gn8ggNhFxsw3AT4P4HdwjqIyDb+
-	 DQD3VGtCkZz0lknnhGUuLFq79PQZJDPIeA5xrYDF96WKvkmyeb9Z+8Wzsxb9fpMcWZfB4
-	 Z9jjWDBpYEObZ9EGVmBHmcg1p9j+hp3KOrw85wrunL8z7rFytfpY49L5xi6iBtFLaSkFi
-	 2/uOE+755Po8KBhCb0hw4wa+6mkqLiI2NUVg9hAQ8RXy/e061Cz+pYQCsRksTsvvVE6gV
-	 wQ0hXYvNR1IPDU7/Qp2uir9O2DSlwj+zihJgcu6BDsDju/FfflYsN1KIahZlI+9CbgQ==
+	t=1796202210;
+	b=Pph9FAcbjkVYLIoykoP8JBCSVCvq6BPCy3pirv8/hEczPYIawe+nyT2bg3g09QvT4AHc
+	 Um4dKdmPLWq/HcvT9OrRxAlzYTo4x6uvvcaQmcZA1doTwSZS8Rn3fhH/RAJLXhJN7hK62
+	 xbOl18k9YtBZWtQJO+CRB8+gDopqjmoA3n8o5rAbPeeqmdz8l+lan6A+iRZSdESInGdBC
+	 Lyt0hzdvBnK60lEaq0L3G/YKIn8KivqCNAJel09gTtcNPW8LwQm/0SIfyQr0G66fj1HWI
+	 lzglkRmP4KQ+/xGp0Lp817ZnqnQbVVo3is5wCqW2dsR8fuDFwH6nDpDQYS0xMfZeXMQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796148020;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=e9BJ/0j0uKnl7DGqcWRbDdSfESDd7dCiyUmFLKkfQKs=;
-	b=zebYqSDDSfkBVlLb/05EJpMaStDBMXWdtZsVBHvpkcqWrFIi1ZPMOwO5WdcLKga/0vaJ
-	 TRousNmWCuGLam7Uqg5Y9IItC2zK0MREUp5RlwhiTni8KBpQ8/c4cwxHE9RXSuELVBkTY
-	 2mBSGhPzAVIwjl04SdYKZVqJJPsyIZE9/HdFk4tk+yErlG3pH4tw0cQHjQWG6JI2gc0Gl
-	 91lZ79W8zl6ZOPoc3wjZhrzxlqcIaFx5W9qEjgtStjh8FXlPZUSQPJZcxeDW+nmJCqrv/
-	 pHUUULnTnxtLToVdRo9SCHcotzArewAyE7XnljPlLK1TknNcWsxa72EAoWU157oV0wA==
+	c=relaxed/relaxed; t=1796202210;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Zone-Loop:x-campaign-type:
+	 x-transaction-id:x-swg-uid:X-Mailer:Message-ID:x-swg-bid:Feedback-ID:
+	 x-campaign-id:x-client-id:X-Originating-IP:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:
+	 X-Bm-Milter-Handled:X-Bm-Transport-Timestamp;
+	bh=C5yozTO7F+kJRswBkOHpLi4T/Y9TYXouNF/dQfddd8U=;
+	b=EhPpk6l8sEwoF3JPx7p5MODOJuPqNe4M8919Z+rzoQjy7hFkRXqniRCGhudwhOrwTq/t
+	 nwIjDbkRj9MMCddJQBsGw2D7AXx3OsHUKMb3zgo2Ox3v7/9V2o51+Sh+5Ukue9lVU+cHP
+	 KevnqpWJwmKP0R9yszDJ+8clgFP0ujtyiTPTINJf1HI6O5/3OWn034AjF8+/1TESJx2ZC
+	 HZH5+D8yUH3kK4PrZHCxMYtxiZ7nxijBs81odMEi4osxK/Q+0o1NXqhsrvNjhyujil2vb
+	 TZkD4Sx961VezWaKCo8RHPb4r5nLzmbybrRgftGgzRgCQ+nZ2t0OLqumcakybr60uVg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=U44M7f2M;
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
+	dkim=pass header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=XSx5uCB9;
+	dmarc=pass header.from=vates.tech;
+	spf=pass smtp.mailfrom=swg.vates.tech;
+	arc=none smtp.remote-ip=185.255.28.35
+Received: from prod-mta-13-02.swg-srv.net (prod-mta-13-02.swg-srv.net [185.255.28.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2EE451F00897
-	for <tools@kernel.org>; Tue,  1 Dec 2026 18:00:12 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 169961F0093B
+	for <tools@kernel.org>; Wed,  2 Dec 2026 09:03:16 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=U44M7f2M
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 2EE451F00897
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=web.de
-DKIM2-Signature:  i=1; m=1; t=1796148010;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PHRvb2xzQGtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:fVYzJH7beOUphT74fbU31Q88mLyf
-   LMaNOeSYYg86qW1tFqgAaJ1VOLVt4zFuE0Nqbx5JyVDWmuqnMC4N90ECiT1BgHm4/XSFSMwgtN9
-   stFaFXJ2GMe3qxXoSTmX3KC8CKKI3fRCn+tbEf/c+VU1a3et8EUsAoXkDbe17jvWCHa7e+5CJ6m
-   /dC5HHEaN9HpGd8plhofghYiH8v5nxnDlsIO3EEmccxd0nSqbQMSbj2lyKl4Stz6NJtccle3x50
-   xjhfiHyS+mvYEk16Gvtp88DaaI0T+ZGrA9VDgIRPnJ+rJa/Vj+QhgyyKrqmAYiFP7ilg3q0VKD2
-   N98qL+W8sH5L4Q==;
-Message-Instance:  m=1;
- h=sha256:
-   yGGwcd7I52q0v21rAG+d4jgBVJod3zG2UB3XK204qUM=:
-   e9BJ/0j0uKnl7DGqcWRbDdSfESDd7dCiyUmFLKkfQKs=,
-  sha512:
-   ERBaCUvkr3RCbMoDVvY3ze432RjsXVQP1aATORMfeIeY+ROVi8ERmaglXolDUNINvxwmNuHm2FlA3Dkc6FBCbA==:
-   +lE9JE/AvNiHzEggvSAOJuEXVAm78z/Eh65a5buYpBUKOyI/YLhBEqCokR+7AgLkrJeaJMv+dNmg2su1NwVuaA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796148010; x=1796752810; i=markus.elfring@web.de;
-	bh=e9BJ/0j0uKnl7DGqcWRbDdSfESDd7dCiyUmFLKkfQKs=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:From:To:
-	 Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=U44M7f2Maoc8EwViBW+vx9OkezD3nIsM3aemxCgnKxMyILwqn+XBAq7FtchpPJKo
-	 3T8AV9UrRQwfXNPFQUxABRyPT2ALfdVpShyx6c/ObHKmd4Bey7eorBbRDFOBwMwh8
-	 Zlo93tMvObb9FoHT0L+dkCdWORCqPiQny4avAyLSxR6cR0Xso3J6Tk0nrDfmfXplq
-	 q3GdxkTMEl+2jqNQuGh5vN5QkyHy1M/oBuxUB3/ZQVUasyyuU3uFggDlCZtg4znqz
-	 x2WQGGyzH3PoE7dH2utuj2LIW6V5cwd4UKQeRWN5WR35306IB3sdXnKg5TX9k7CTp
-	 RbU7bMFznnFN1hSzVw==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MAtsZ-1xennH0tDd-00FoxE; Tue, 01
- Dec 2026 19:00:10 +0100
-Message-ID: <0a6b804a-94ef-4c65-b2f1-efaa4daeab2e@web.de>
-Date: Tue, 1 Dec 2026 19:00:08 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=XSx5uCB9
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 169961F0093B
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=vates.tech
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=swg.vates.tech
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=C5yozTO7F+kJRswBkOHpLi4T/Y9TYXouNF/dQfddd8U=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:feedback-id;
+ b=XSx5uCB9r4KdiLtp/TPFaGw/EbTwv7kSb3jDe3TcZqvjwLhklD5vcq2HdyEY6fdfEO0wRCwjV
+ gHJ63GXzZfYdNU9hvNzXfbfKoRL67RdbeoUk7IZmhGAzgnMJ/DBUO9ipTgtaOcDJ8LCLJ+T2PSa
+ Wt8iElxvh0R/ylmC5WAnFHCg3uYmfjmxoT6h+oQSv723Rgn0aF57/tBPiKw80q3AV/hv9DAyW4X
+ nFtyIS2Fzp+x1kLa+/OIqKIdlH0aNnNcJNSdHwtAIIwQWCjboenAKiOT3ka8HQPUn4+0GN6KdfY
+ UyDvtu/h1eDWQjQaq8VruYN/3ni0gGFDLZiFVgYsCK8Q==
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id 1a235fe5529000637a.001
+ for <tools@kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Wed, 02 Dec 2026 09:03:10 +0000
+X-Zone-Loop: fd3064190c6ad43ab89398ef2c5efe2dcccc3ce6f00e
+x-campaign-type: default
+x-transaction-id: 3a153a19-eb71-489a-be4e-5e1c8e51ca4e
+x-swg-uid: 01-a6037371-ada7-4735-9dad-214739582f59
+X-Mailer: Sweego
+Message-ID:
+ <1796202190.8631fc262581453bbf619ec5b2062170.1a235fe5529000637a@vates.tech>
+x-swg-bid: 1796202190.8631fc262581453bbf619ec5b2062170.1a235fe5529000637a
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+Received: from [192.168.1.37] (lfbn-lyo-1-344-32.w2-7.abo.wanadoo.fr [2.7.177.32])
+	(Authenticated sender: baptiste.le-duc)
+	by mail2.vates.fr (Postfix) with ESMTPSA id 7A0838236B;
+	Wed,  2 Dec 2026 10:03:09 +0100 (CET)
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+Date: Wed, 02 Dec 2026 10:03:04 +0100
+Subject: [PATCH b4] review: append patches that reach lore after the branch
+ was created
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -114,137 +113,288 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] Detecting unchecked return values (with SmPL)?
-From: Markus Elfring <Markus.Elfring@web.de>
-To: cocci@inria.fr, tools@kernel.org, kernel-janitors@vger.kernel.org
-Cc: LKML <linux-kernel@vger.kernel.org>
-References: <214cdbae-b798-4ea4-8c1e-9eabdfd1663a@web.de>
-Content-Language: en-GB, de-DE
-In-Reply-To: <214cdbae-b798-4ea4-8c1e-9eabdfd1663a@web.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ptFhEDkipk6o4xvKGY6iRi/KY3b7UPjv5v06eDXVZBSrVvcohRb
- FUoT/mHzfFO9jA4lrXmFFAP7Qi7qehzWWxmhAqbrCMVB5ElYMUhszHUi2o36bteYMyvpLGD
- EFenQ5Hr3vmsS63+IsWCv+HSZ7c1boiClfJ0D4ZemoWHwNhxPhjUWzr0MHksjnd2XH87pcx
- HuSifLpSHvCA7yaEVe/Ew==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:BuqEexTU8g4=;C+e6fRbF4a8EIM0WYEUJw2QevvU
- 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
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oE+oqi/Ii4m6a2NaAyZ+IDSf
+ zfRzYVzOZyFFMlD6dgslPDy6h+hQLdpyM0SLmA/Fqa+7XddGa4S3iwxIox8kwyOkt0M5UNrDPb
+ dYIftRCUQEyb/+cVPZA2d/58+7RUu12q1rCjYJglurtddNCPRun4BHhruEJsAAAA=
+X-Change-ID: 20261202-review-append-late-patches-9044e813b35f
+To: "Kernel.org Tools" <tools@kernel.org>
+Cc: Konstantin Ryabitsev <konstantin@linuxfoundation.org>, 
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796202184; l=10720;
+ i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
+ bh=6LQ5nlZ2reNh/4d4C+n/zR4wMof2bb93cCI3wJUddIA=;
+ b=a19h/OawDgrmp4/z0KU3uqrjndK9evgVuVsjucp7rx+2O6jmdN2PRJF3VOmMYb30qcJRt4x5B
+ D3BifzWoc9zD/quZWumBTuauBDmCQYdh9oukJT34ZmGz9iUwwdD6OVw
+X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
+ pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1796202189563
 
-> CWE-252: Unchecked Return Value
+A series tracked while its patches are still reaching lore (sent a few
+minutes apart, or not archived yet) gets a review branch with only the
+patches already there. An update then refreshes the follow-ups of
+those patches, but never adds the missing ones, so the branch stays
+partial until the series is forgotten and tracked again.
 
-How will development interests evolve further if it could be determined al=
-so
-with the help of another script variant (like the following) for the seman=
-tic
-patch language that the software =E2=80=9CLinux next-20261130=E2=80=9D con=
-tains eventually
-771 unchecked function calls in 402 source files according to a single
-selected identifier?
+When the tracking data says the series is incomplete, apply the
+patches that have arrived since on top of the last patch of the branch
+and move the tracking commit on top of them. Only patches following
+the ones already on the branch are appended: a gap in the middle would
+need the branch to be rebuilt, so it is left as it is.
 
-@display@
-@@
-*pm_runtime_get_sync(...);
+Assisted-by: claude-opus-5-5
+Signed-off-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+---
+ src/b4/review/_review.py | 114 ++++++++++++++++++++++++++++++++++++++---------
+ src/tests/test_review.py |  44 ++++++++++++++++++
+ 2 files changed, 137 insertions(+), 21 deletions(-)
 
+diff --git a/src/b4/review/_review.py b/src/b4/review/_review.py
+index 28271c0..264a851 100644
+--- a/src/b4/review/_review.py
++++ b/src/b4/review/_review.py
+@@ -322,6 +322,24 @@ def get_reference_message(lser: 'b4.LoreSeries') -> 'b4.LoreMessage':
+     return ref_msg
+ 
+ 
++def _patch_meta(pmsg: b4.LoreMessage, linkmask: str) -> Dict[str, Any]:
++    """Build the tracking metadata of one patch of the series."""
++    _gh, _msg, _tr, pbasement, _sig = b4.LoreMessage.get_body_parts(pmsg.body)
++    pmeta: Dict[str, Any] = {
++        'title': pmsg.full_subject,
++        'link': linkmask % pmsg.msgid,
++        'header-info': _collect_reply_headers(pmsg),
++        'followups': _collect_followups(pmsg, linkmask),
++    }
++    if pbasement.strip():
++        # Keep only the notes before the diff (diffstat, changelog, etc.)
++        diff_start = b4.DIFF_RE.search(pbasement)
++        notes = pbasement[: diff_start.start()] if diff_start else pbasement
++        if notes.strip():
++            pmeta['basement'] = notes
++    return pmeta
++
++
+ def create_review_branch(
+     topdir: str,
+     branch_name: str,
+@@ -407,24 +425,9 @@ def create_review_branch(
+     cover_reply_headers = _collect_reply_headers(clmsg) if clmsg else {}
+ 
+     # Build per-patch metadata
+-    patches_meta = list()
+-    for pmsg in lser.patches[1:]:
+-        if pmsg is None:
+-            continue
+-        _gh, _msg, _tr, pbasement, _sig = b4.LoreMessage.get_body_parts(pmsg.body)
+-        pmeta: Dict[str, Any] = {
+-            'title': pmsg.full_subject,
+-            'link': linkmask % pmsg.msgid,
+-            'header-info': _collect_reply_headers(pmsg),
+-            'followups': _collect_followups(pmsg, linkmask),
+-        }
+-        if pbasement.strip():
+-            # Keep only the notes before the diff (diffstat, changelog, etc.)
+-            diff_start = b4.DIFF_RE.search(pbasement)
+-            notes = pbasement[: diff_start.start()] if diff_start else pbasement
+-            if notes.strip():
+-                pmeta['basement'] = notes
+-        patches_meta.append(pmeta)
++    patches_meta = [
++        _patch_meta(pmsg, linkmask) for pmsg in lser.patches[1:] if pmsg is not None
++    ]
+ 
+     # Build tracking metadata
+     tracked_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -824,6 +827,7 @@ def save_tracking_ref(
+     cover_text: str,
+     tracking: Dict[str, Any],
+     expected_tip: Optional[str] = None,
++    parent: Optional[str] = None,
+ ) -> bool:
+     """Amend the tracking commit at the tip of a ref without checkout.
+ 
+@@ -834,6 +838,9 @@ def save_tracking_ref(
+     With *expected_tip*, the save fails rather than overwrite a branch that
+     no longer points there: *tracking* was read from that tip, and anything
+     saved since would be lost.
++
++    With *parent*, the tracking commit is put on top of that commit instead,
++    e.g. after patches were appended to the series.
+     """
+     if not branch.startswith(REVIEW_BRANCH_PREFIX):
+         logger.critical(
+@@ -842,11 +849,11 @@ def save_tracking_ref(
+         return False
+     commit_msg = cover_text + '\n\n' + make_review_magic_json(tracking)
+     base = expected_tip or branch
+-    ecode, out = b4.git_run_command(topdir, ['rev-parse', f'{base}^{{tree}}'])
++    ecode, out = b4.git_run_command(topdir, ['rev-parse', f'{parent or base}^{{tree}}'])
+     if ecode > 0:
+         return False
+     tree = out.strip()
+-    ecode, out = b4.git_run_command(topdir, ['rev-parse', f'{base}~1'])
++    ecode, out = b4.git_run_command(topdir, ['rev-parse', parent or f'{base}~1'])
+     if ecode > 0:
+         return False
+     parent = out.strip()
+@@ -2883,6 +2890,61 @@ def _prev_thread_msgids(topdir: str, change_id: str) -> Optional[Set[str]]:
+     return msgids
+ 
+ 
++def _append_arrived_patches(
++    topdir: str,
++    branch: str,
++    lser: b4.LoreSeries,
++    tracking: Dict[str, Any],
++    linkmask: str,
++) -> Optional[str]:
++    """Apply the patches that reached lore after *branch* was created.
++
++    A series tracked while its patches were still arriving gets a branch
++    with only the first of them.  Apply the ones that have arrived since on
++    top of the last patch, add them to *tracking*, and return the new last
++    patch commit for the tracking commit to sit on.  Return None when there
++    is nothing to append, or when the missing patches aren't at the end of
++    the branch: those can't be added without rebuilding it.
++    """
++    patches = tracking.get('patches', [])
++    have = len(patches)
++    links = [linkmask % p.msgid if p else None for p in lser.patches[1 : have + 1]]
++    if links != [m.get('link') for m in patches]:
++        return None
++    arrived = []
++    for pmsg in lser.patches[have + 1 :]:
++        if pmsg is None:
++            break
++        arrived.append(pmsg)
++    if not arrived:
++        return None
++
++    am_msgs = lser.get_am_ready(
++        noaddtrailers=True,
++        cherrypick=list(range(have + 1, have + len(arrived) + 1)),
++    )
++    ifh = io.BytesIO()
++    b4.save_git_am_mbox(am_msgs, ifh)
++    b4.git_fetch_am_into_repo(
++        topdir,
++        ambytes=ifh.getvalue(),
++        at_base=f'{branch}~1',
++        origin=tracking.get('series', {}).get('link'),
++        am_flags=['-3'],
++    )
++    ecode, out = b4.git_run_command(topdir, ['rev-parse', 'FETCH_HEAD^{}'])
++    if ecode > 0:
++        raise RuntimeError('Unable to resolve FETCH_HEAD')
++
++    patches.extend(_patch_meta(pmsg, linkmask) for pmsg in arrived)
++    tracking['patches'] = patches
++    tracking['series']['complete'] = len(patches) == lser.expected
++    logger.info(
++        'Appended %d patch(es) that reached lore late to %s', len(arrived), branch
++    )
++    return out.strip()
++
++
+ def update_series_tracking(
+     series: Dict[str, Any],
+     identifier: str,
+@@ -3106,6 +3168,16 @@ def update_series_tracking(
+             result['error'] = f'Could not find series v{wantver} in retrieved messages'
+             return result
+ 
++        new_tip = None
++        if not t_series.get('complete', True):
++            try:
++                new_tip = _append_arrived_patches(
++                    topdir, branch, lser, tracking, linkmask
++                )
++            except (Exception, SystemExit) as ex:
++                result['error'] = f'Could not append late patches to {branch}: {ex}'
++                return result
++
+         # Collect fresh cover followups
+         clmsg = (
+             lser.patches[0] if lser.has_cover and lser.patches[0] is not None else None
+@@ -3160,7 +3232,7 @@ def update_series_tracking(
+             logger.debug('Could not refresh known-revisions: %s', ex)
+ 
+         # Save using ref update (no checkout needed)
+-        if not save_tracking_ref(topdir, branch, cover_text, tracking):
++        if not save_tracking_ref(topdir, branch, cover_text, tracking, parent=new_tip):
+             result['error'] = 'Error saving tracking data'
+             return result
+ 
+diff --git a/src/tests/test_review.py b/src/tests/test_review.py
+index 3edc47d..00ba451 100644
+--- a/src/tests/test_review.py
++++ b/src/tests/test_review.py
+@@ -3,8 +3,10 @@ import copy
+ import email.message
+ import email.utils
+ import importlib.util
++import io
+ import json
+ import logging
++import mailbox
+ import os
+ from typing import Any, Dict, Iterator, List, Optional, Tuple, Union
+ from unittest import mock
+@@ -5654,3 +5656,45 @@ class TestCreateReviewBranchNoCheckout:
+         with pytest.raises(SystemExit):
+             self._create(gitdir, branch, sideways.strip())
+         assert not b4.git_branch_exists(gitdir, branch)
++
++
++def test_update_appends_patches_that_arrived_late(sampledir: str, gitdir: str) -> None:
++    """Patches that reach lore after the review branch was created are
++    appended to it by the next update instead of being left out for good."""
++    msgs = list(mailbox.mbox(os.path.join(sampledir, 'shazam-git1-just-series.mbox')))
++
++    def _series(count: int) -> 'b4.LoreSeries':
++        lmbx = b4.LoreMailbox()
++        for msg in msgs[: count + 1]:
++            lmbx.add_message(msg)
++        lser = lmbx.get_series(1)
++        assert lser is not None
++        return lser
++
++    linkmask = 'https://example.com/%s'
++    partial = _series(2)
++    assert not partial.complete
++    ifh = io.BytesIO()
++    b4.save_git_am_mbox(partial.get_am_ready(noaddtrailers=True), ifh)
++    b4.git_fetch_am_into_repo(gitdir, ambytes=ifh.getvalue(), at_base='HEAD')
++    branch = 'b4/review/late-patches'
++    review.create_review_branch(
++        gitdir, branch, 'HEAD', partial, 'https://example.com/x', linkmask
++    )
++
++    cover_text, trk = review.load_tracking(gitdir, branch)
++    tip = _review._append_arrived_patches(gitdir, branch, _series(4), trk, linkmask)
++    assert tip is not None
++    assert review.save_tracking_ref(gitdir, branch, cover_text, trk, parent=tip)
++
++    _cover, trk = review.load_tracking(gitdir, branch)
++    assert [p['title'] for p in trk['patches']] == [m['Subject'] for m in msgs[1:]]
++    assert trk['series']['complete']
++    ecode, out = b4.git_run_command(gitdir, ['log', '--format=%s', f'HEAD..{branch}~1'])
++    assert ecode == 0
++    assert out.splitlines() == [
++        'Minor typo changes imitation',
++        'Add some paragraphs to lipsum',
++        'Add more lines to file 1',
++        'Remove line 2 from file2',
++    ]
 
-Will any related software tools become more interesting accordingly?
+---
+base-commit: 9efdc3c47439006a0bd2e34e976c3c009bea3418
+change-id: 20261202-review-append-late-patches-9044e813b35f
 
-Regards,
-Markus
+Best regards,
+--  
+Baptiste Le Duc <baptiste.le-duc@vates.tech>
+
