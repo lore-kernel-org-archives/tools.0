@@ -1,45 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229311;
-	b=yhEa8CsscCI6ZIZDiAEktF1V1pKU3dIvIGpYSIJ23A6nYTrZger0Y+iz/jY9ZiPHwre6
-	 YxMsA6z7SGnmrbb60xfCABi5cQ7w7rrzkPcNlSweZDa1M84hIwU0JmQ3mPoQBPs/5F1CP
-	 fYjRZ+SOcCgYFvsrbKWrJASbgIxsjhCjzP/HLH1We1FF0Ajg1/eM9M4HKSv90cEyEMTy5
-	 QweXfvsy3nhiSJBz3Mn+xr2ufTIiD8AoWwgYsUgxGilAJbacgB1n8Lzz7Fuk6ghnSy2XE
-	 JxtZW9Shfjhcbvckmmmr1ip8slAp9mrLR6zoP9GweqoErVfdvP65W0+CuI/IHpHV3uw==
+	t=1796269897;
+	b=nGjZ7VFNORCJjxPDMXS//MS/L1KCIgRyo0/DmYOG7BjMZybOOEQ7wyPwhJLlIPzIClW3
+	 YuDI4QD729mvOkY8dRLUgS6LW0WmJiiUcgpUn+e0NO24lRzd0QvOXV8ICKq0LdQ/4dfnh
+	 TjkV9HIRHY6mXnVjigsa5t3jwbrL17WRFkeqMIJUa7eEHbjk/0+Ak0qZlkKuyrtb8rG26
+	 pA9hQ/UQD83tlw9cU+lBxTVr6K5f/dfgHbGqSvjV6zSLpizbvqdDWlvIcD2QT1OO3xaJo
+	 Dtc5CX5/UdtVLJ73DFN8Yj5rG3WovAzCHuTmtwtgxx1sbWW+UnLjgv080cGZchpmgtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229311;
-	h=Received:Delivered-To:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=EjASpKYxLefi8hJFeVKeJxACq3XpFLoVXExez5A0RzY=;
-	b=WUN53zbyHRXbexkrXpAds3nz3giILNQueRhH6UP2oHxWU7piLSM62Rzo0tSsjJ9N2ZCK
-	 wox66d8jay1lqLOsxLTNmKPx9BvMgG7xjUdQqZ6Po1t5pNH4qgVkk8+ki219kIdnrOAIp
-	 7S55leNtbM5/ckMS7cVOnBSr6oEPtJMLQFhdmzbN9PnJ/zjHVGeof1u+jTXPr47Cx1GA/
-	 b0J09tfyMF9SNReWMosvJT98IO4ekj3zW80En94LP7entiH5hOSveCOiJrHEIW16ohcBu
-	 dvgkm7GG2VrfQCwxsM64EFpSRTOeSd4aXxokTRbuY2rTdscDl8HuG5g01pM64NUwlkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269897;
+	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=EY9+kMY28sXlbSoOjUsgrap/FyF2+F+OEzaUnaXyvVg=;
+	b=05uZBPrctSVw0g9jat+EYfKijgml4S8wKd6VBhLT4d/GsJ8yYYRbapKkzhEfmk+KfUTF
+	 gdLb/fnXYiFg6nKENv+Uoeqot5jhBKW1R/J4F9A5pA9SMEQJ0fEsL1aMlNlMVhekbtRhU
+	 qEEP+Swu1EHXHYxP9ea7LbLERE7CzAmOc6V85B4oTgDwMQ/HDRhnOf3sWfbnOMa2tpgKU
+	 b9hTwowK7D8d6tbWK3jcgCQJPy++WcRazcSzKD9KvMtQHDXLuJKoa34FATr7RjbeSHPdE
+	 M2/wW5mOdhUJFTtHB80GxNgQXhBYd3CkcCXGz6pX18umwJCYb0sr3rYeXCwkKWAXQgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGeff51C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr8+fzcm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA7A606A327
-	for <tools@linux.kernel.org>; Wed,  2 Dec 2026 16:35:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E3F5606A32F
+	for <tools@linux.kernel.org>; Thu,  3 Dec 2026 03:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGeff51C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr8+fzcm
 Received: by smtp.kernel.org (Postfix)
-	id 51B681F008A0; Wed,  2 Dec 2026 16:35:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDAC01F00893;
-	Wed,  2 Dec 2026 16:35:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796229311;
-	bh=EjASpKYxLefi8hJFeVKeJxACq3XpFLoVXExez5A0RzY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PGeff51Cdr0QumQqaLQSnsBjdc3mvTsBA0+L4CC9W2BLIKjud+D6wUpZxMoVigEYl
-	 /jFsmnydcg175zKexFVhOgc5O12zZQ3Psmtyo2mAzkXkQjfF6VW7uiyIXMfzGHj9V4
-	 58Ea3ghy509+6n8SRNYoxhe2zt2G9i6OtzrpqMKY=
+	id A77E11F00896; Thu,  3 Dec 2026 03:51:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604341F00893;
+	Thu,  3 Dec 2026 03:51:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796269896;
+	bh=EY9+kMY28sXlbSoOjUsgrap/FyF2+F+OEzaUnaXyvVg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Jr8+fzcm5WaafILGicTUWTVfUuxjRSvTwA1UYukNAyePrBzXPkhQNIPi1RamPN2bR
+	 t2lJFqlpUS18ybIrRLWj+zeyizkSCN5JyCjeS9178XHHlsabGVauzeGaVXR1ByL4Po
+	 2Z12SLxgYT2gzFD8XfXqqlcMhNlqwVb2GKK4Vwj1ZrvbFyGMghLQGjc0aor4B5e2jo
+	 Is1pWV881k4doKAlzaNBXin1udddFGLXA1N0vobH8823eJA+RbAZGHG7tkQdlwsovr
+	 vGjl2uLF3kgvcYj4RKAEirsqT7ZqP/ci45AGoY3FwUqsSn76vBf2NPvw8Z1woyTPyy
+	 BOfjXs2N0HoUw==
+Date: Wed, 2 Dec 2026 22:51:35 -0500
+From: Konstantin Ryabitsev <mricon@kernel.org>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: tools@kernel.org, users@kernel.org
+Subject: Re: b4: `b4 --offline-mode shazam` still goes online
+Message-ID: <20261202-unyielding-woodpecker-of-lightning-c5fc14@toolbx>
+References: <CANiq72=x1ePiA_rHQ7zmcXf2qtQ4aARWD6DufMzh39j0LDnd0Q@mail.gmail.com>
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -49,49 +58,19 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH b4] review: append patches that reach lore after the
- branch was created
-From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Cc: "Kernel.org Tools" <tools@kernel.org>, 
- Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-In-Reply-To: <1796202190.8631fc262581453bbf619ec5b2062170.1a235fe5529000637a@vates.tech>
-References: <1796202190.8631fc262581453bbf619ec5b2062170.1a235fe5529000637a@vates.tech>
-Date: Wed, 02 Dec 2026 16:35:03 +0000
-Message-Id: <179622930348.734714.4899446722893580415.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1096;
- i=konstantin@linuxfoundation.org; h=from:subject:message-id;
- bh=pm5Qw05YBNpHYJb6a3lDx+EkRamE618xhM/Ffi+vbPw=;
- b=owGbwMvMwCW27YjM47CUmTmMp9WSGLIFPHbxWt+YdOuc8+V/rCts9dXKJn9uWfI2Zec6Y88rf
- Ut+8f6521HKwiDGxSArpshSti92U1DhQw+59B5TmDmsTCBDGLg4BWAi5ycy/DPqzRa7dvJvQA/3
- PtFi+83yXG5n7zvEbdbJ/SCxypg/IILhv9P5OW/NZeTVGBVj1jFtTA/N3lMufU7AcPFG270xD7Y
- 8YgAA
-X-Developer-Key: i=konstantin@linuxfoundation.org; a=openpgp;
- fpr=DE0E66E32F1FDD0902666B96E63EDCA9329DD07E
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CANiq72=x1ePiA_rHQ7zmcXf2qtQ4aARWD6DufMzh39j0LDnd0Q@mail.gmail.com>
 
-> A series tracked while its patches are still reaching lore (sent a few
-> minutes apart, or not archived yet) gets a review branch with only the
-> patches already there. An update then refreshes the follow-ups of
-> those patches, but never adds the missing ones, so the branch stays
-> partial until the series is forgotten and tracked again.
+On Wed, Dec 02, 2026 at 03:29:44PM +0100, Miguel Ojeda wrote:
+> Hi Konstantin,
+> 
+> `b4 --offline-mode shazam -m x.mbox` tries to query lore when the
+> series has a `prerequisite-patch-id`. Is that lookup intended in
+> offline mode?
 
-Very good idea, but I did not like the automated nature of it. There are
-some decisions that we deliberately leave to the maintainer to decide,
-such as the presence of "badchars" (unicode spaces, direction reversals,
-etc), which are known attack vectors on code review.
+No, offline-mode should really be offline.
+Tracking this as https://git.kernel.org/pub/scm/utils/b4/b4.git/bugs/02c4d6d19f1c
 
-So, instead of auto-applying the late-arriving patches, we now show in
-the UI that missing patches are now available and can be applied,
-leaving that still as a manual step for the maintainer to do.
-
-A (somewhat modified) series is in master now, though I've only lightly
-tested it. Please give it a look over and let me know if this still
-leaves some gaps in what you wanted accomplished.
-
-Thanks!
-
--- 
-Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+Thanks,
+-K
