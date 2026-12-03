@@ -1,48 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316322;
-	b=loQQ3GfCNsOjIsZAF+WOT1WABx3RBttrWuGc5Bgcev2Vs5fINwt77cjO1IdOAqjj9+sj
-	 6Urcp1mbETM/czAwdzbA9zVcVp7wpmf3ZeakFlthvn+zLfoAM8Z8vPo2yp2N9Hy5XJ2f7
-	 oXnip0WZRkn/G1VtkXUJtBO+/yUcJvxCQdIxRAw57k8ZZq4+e7QIH8kTB4B7oaxzpUvsI
-	 oFtVQBQSNJ+yLJxmaaf2akYKz1N3ZO3mVx4IR3MFqEtpA2ZE9Iygf/tkUFlHOg1s6ADYx
-	 KSs3FC/71mkNsVSUHmRPUbsSpZUETm/MPxjCXBL4N6gSNtDxVyTrDoXS4Id67oISJsg==
+	t=1796316345;
+	b=jv9+EommQ1IAhbz1D3dSgBWN19XrDBD/vUMrbtRxq7oQ0iBFJFp0PyWlk2wE/OSe/9/D
+	 kLJhH0FVF2NrfiL1lTFwbdHsPd+QzieJPKLeePy2/tIX3HE7349JS2D8LQJAdVTJe3keo
+	 xdAppNE0GVLnAZIDhsnvMKSpo6cVNu/uDWlTDcxYEZzsE01Ixg4PU+qnTj4Jm++szc0pD
+	 3QS7zDp1gwyJff2JNfN/APGNsOt3wDL2sUNo1vSqFZXRglORQreYonKlwCQf/7LWNsJ7u
+	 0p56vSTLkZ715ByIi9pQvsjsEKgsKCV+Az/n9by5KNFx/mS99lJ5G9y5XChkGtztPOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316322;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From:To:Message-ID:In-Reply-To:References:
-	 Subject:X-Bugzilla-Product:X-Bugzilla-Component:X-Mailer:Date;
-	bh=SYTUjS6E2ER2PqEdIQP9YcWs0NWJ6xOjUwGRog18zeM=;
-	b=QTS2uG3b1kv5u4CsM9afgjH0C9khi89ECSBQTraC2I2PP0ebpJHDcfVQThT1W0TvvoWu
-	 bp8OdBeT82Qn6vLO6cT5z/su4KnxbBXHxPZEJ9cyJRhWVO4wLuMg0Ks//eK9fKGRa3BCA
-	 SJCsdVltXwJAxJq7RxQHYANWYrElz2ghCtOzbAz+31K4zYigqN/96xFx7m0mVZqLafFsX
-	 k0exK0fnj/qjWC4eAnDxIjuXuNeQ7WjU3Tk7rX1xOa4f0Utow2Aq6SSeLlCFGijEY0BaA
-	 38E4YTDo0FBe7YcJE5hgUrDGErIEK3Jc0whwoE7SX5FZd9VMgLKJMr/9waz9L3PxwoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316345;
+	h=Received:Delivered-To:Received:DKIM-Signature:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Message-ID:In-Reply-To:
+	 References:Subject:X-Bugzilla-Product:X-Bugzilla-Component:X-Mailer:
+	 Date;
+	bh=3UpH/c/3jxqfjsqbFMUSLQnDz49MU8fxNpW6yAlpJ8o=;
+	b=UuxOFmAlxEJNErtrPKNT/Ow/pJSSZa6FDi6W3AfKKwyiwJLt3/h3EA+JdtEJQRFg7YzD
+	 OOpaDMNZLx+oFXKj6BSnSm5zqBN6FvHnrjPHlnumymVsQn1Rt5hUB5X87sSiRcxtSLLGf
+	 0Savfh+/BZmt7NFFQBgUIntjZqLtco9/NRfkg8KDAQLI5BgdE230SA1AR1rkV+ttmLKKy
+	 c6txl1zRpN7T/2OdD2N6DYlWdpwelEuMjkd4ipINcU0fqSxLrAnK/qqztXuKG/+QoUs9L
+	 zjrbSjH86818hI/u3RU4uT2CrVYFCJWs+dc+0Si4hG1lRtMdHXjLiqPd8manGYUSu5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbspPHJp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6aMhTaK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99AE7606A32C;
-	Thu,  3 Dec 2026 16:45:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDD0606A322
+	for <tools@linux.kernel.org>; Thu,  3 Dec 2026 16:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbspPHJp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3D071F00893;
-	Thu,  3 Dec 2026 16:45:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6aMhTaK
+Received: by smtp.kernel.org (Postfix)
+	id 1163D1F00898; Thu,  3 Dec 2026 16:45:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF97E1F00896;
+	Thu,  3 Dec 2026 16:45:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316321;
-	bh=SYTUjS6E2ER2PqEdIQP9YcWs0NWJ6xOjUwGRog18zeM=;
+	s=k20260515; t=1796316344;
+	bh=3UpH/c/3jxqfjsqbFMUSLQnDz49MU8fxNpW6yAlpJ8o=;
 	h=From:To:In-Reply-To:References:Subject:Date;
-	b=MbspPHJpnBvjS7ousEE0DZS+7Umg2QLfVTt4mO3fVZ6OGVakQLXXMs4mcMxBFlZ+f
-	 JsEjL8H5ll+d4GTn5Z0E8MgMxdmG48eCtuFtSNKJx8nMQRN1zZYJc5QWuZo1jtq3pA
-	 aTEdvpkyVdOTusvkIUAIW8U43WKAA6LI5Oyp5vsdQ2zPku1koFX+k+yOTtycA8yi9N
-	 U4TH9qEAlBcS6Vj9q1j6XmqRwKwolFG0UFJKHf6NBlZgGnr9xC8njHQwzDvXbkarbA
-	 3nGJvADm6ForR4P7jtjrgBB8df6KV/I1f1B2AaMGAKrJVG1UqIAyUxB4flBgnjbgi3
-	 gVF0nI787MEbQ==
+	b=F6aMhTaKuxjx1/dvYLhlHgoFcKZqYjXyuivM52mdmmyR8dPf93MNc/VBjXfteySI7
+	 c8DBXKhe+C/noujclOPMWL4My5FwdutY4WjX9DYGPPGHSgeUWQS6c5mv29Xjg7AWSY
+	 TdMfstrJzkoPcT4tmU1ybju65jKsOZQkBn67ttgl6cbT58mvS453QKvtqrv9zjQJiZ
+	 9s+ZkS64YqWi5eRazp/Lcc9/xDkVdX7VAIg7oghn0hyVToEXGjmhaqpIGQ1jMpWq+Q
+	 WWcoq/cgi3VLu+QNI8x12kLM4G8tsjkhUdib1Ry5K4KEd1xt5Mc/TuXD8FgsHJ37Gj
+	 l96GM2cVoWCUg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D503805D97;
-	Thu,  3 Dec 2026 16:45:21 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BFD3805D97;
+	Thu,  3 Dec 2026 16:45:44 +0000 (UTC)
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -55,21 +58,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 From: Bugspray Bot <bugbot@kernel.org>
-To: konstantin@linuxfoundation.org, tools@linux.kernel.org, 
- tools@kernel.org, users@linux.kernel.org, toke@redhat.com
-Message-ID: <20261203-b222370-2d167f4beaba@bugzilla.kernel.org>
-In-Reply-To: <87ttdkrylx.fsf@toke.dk>
-References: <87ttdkrylx.fsf@toke.dk>
-Subject: Re: b4 feature request: run command before rewriting history
+To: konstantin@linuxfoundation.org, miguel.ojeda.sandonis@gmail.com, 
+ tools@kernel.org
+Message-ID: <20261203-b222371-ed3252b32499@bugzilla.kernel.org>
+In-Reply-To: <CANiq72nLuYfoVnWGjmEmUJDKSpFJq9wUXfTND1e3cjwhe0KFFQ@mail.gmail.com>
+References: <CANiq72nLuYfoVnWGjmEmUJDKSpFJq9wUXfTND1e3cjwhe0KFFQ@mail.gmail.com>
+Subject: Re: `b4` drops added trailers with peculiar patch
 X-Bugzilla-Product: Tools
 X-Bugzilla-Component: Infra
 X-Mailer: bugspray 0.1-dev
-Date: Thu,  3 Dec 2026 16:45:21 +0000 (UTC)
+Date: Thu,  3 Dec 2026 16:45:44 +0000 (UTC)
 
 Hello:
 
 This conversation is now tracked by Kernel.org Bugzilla:
-https://bugzilla.kernel.org/show_bug.cgi?id=222370
+https://bugzilla.kernel.org/show_bug.cgi?id=222371
 
 There is no need to do anything else, just keep talking.
 -- 
