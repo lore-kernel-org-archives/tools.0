@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269897;
-	b=nGjZ7VFNORCJjxPDMXS//MS/L1KCIgRyo0/DmYOG7BjMZybOOEQ7wyPwhJLlIPzIClW3
-	 YuDI4QD729mvOkY8dRLUgS6LW0WmJiiUcgpUn+e0NO24lRzd0QvOXV8ICKq0LdQ/4dfnh
-	 TjkV9HIRHY6mXnVjigsa5t3jwbrL17WRFkeqMIJUa7eEHbjk/0+Ak0qZlkKuyrtb8rG26
-	 pA9hQ/UQD83tlw9cU+lBxTVr6K5f/dfgHbGqSvjV6zSLpizbvqdDWlvIcD2QT1OO3xaJo
-	 Dtc5CX5/UdtVLJ73DFN8Yj5rG3WovAzCHuTmtwtgxx1sbWW+UnLjgv080cGZchpmgtg==
+	t=1796316208;
+	b=eHtifeovbzeqka5hfjJXm+Pof5tlJniO6ayz5Gje5khEGBpaQu9aLFoD+ahfVdyjDnER
+	 vQfoa/Oio0Ffn9nsAwTpzo6ATqJTMME8T0APzlMUnu9vCvWNxRybKgoaQDDKW9Lh93Ugv
+	 NLbddCZYqUTyoNg3T515cKfqTmP4BkmMFYpVouRJPrmzEtxe375yru5RvnVD8y0SGGCjS
+	 wmrmp3QbPKK2t3GE9xJVE4RmxGKpqtSioPFTSv4dupD0Q0AlKWef+UyW5I9PwEM+tRGzc
+	 i9uGgN3tRgX72Yi+gUM6p9MIqe+Zcz72xzMqa32EP5P7YDlEUsbUsniTa257DhFPPnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269897;
-	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=EY9+kMY28sXlbSoOjUsgrap/FyF2+F+OEzaUnaXyvVg=;
-	b=05uZBPrctSVw0g9jat+EYfKijgml4S8wKd6VBhLT4d/GsJ8yYYRbapKkzhEfmk+KfUTF
-	 gdLb/fnXYiFg6nKENv+Uoeqot5jhBKW1R/J4F9A5pA9SMEQJ0fEsL1aMlNlMVhekbtRhU
-	 qEEP+Swu1EHXHYxP9ea7LbLERE7CzAmOc6V85B4oTgDwMQ/HDRhnOf3sWfbnOMa2tpgKU
-	 b9hTwowK7D8d6tbWK3jcgCQJPy++WcRazcSzKD9KvMtQHDXLuJKoa34FATr7RjbeSHPdE
-	 M2/wW5mOdhUJFTtHB80GxNgQXhBYd3CkcCXGz6pX18umwJCYb0sr3rYeXCwkKWAXQgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316208;
+	h=Received:Delivered-To:Received:DKIM-Signature:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Message-ID:In-Reply-To:
+	 References:Subject:X-Bugzilla-Product:X-Bugzilla-Component:X-Mailer:
+	 Date;
+	bh=wpCJfhP/4sQJIWYxUhWnSd+hpFr9vWymReDoZCG8xBA=;
+	b=HDU1PJj3uRzWi87pKOfKAQS1QCqoWqFc+LDAJsdC6gxFtxmGJQeD/KCu6L8rRKatqh2g
+	 r4jFa0glqfO/MJY/gquDHpbodPCoFur2Giqg7X3mELnDl18t0d+iwuS3BdR8sBts+/g2H
+	 7ABCuG6qFcADKbsX4YZHicj879E1JiXZGnwppeuYiQPItcN2t5/PryhgsCxF6sWsuz0vx
+	 B9E8nt7Lj/P5Gzye4NCbj6aKLX1ZrdPYsHd7mGqdMewEvpxWbFk020zAlNTayehY9DHhw
+	 3uf+1CJu2aOhafLObGjErQIlxAVeenOzDdEn1hpfOj6IMp0VwNP5GiBF1WcjFkZC/Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr8+fzcm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFNF6cSQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E3F5606A32F
-	for <tools@linux.kernel.org>; Thu,  3 Dec 2026 03:51:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6F1606A322
+	for <tools@linux.kernel.org>; Thu,  3 Dec 2026 16:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jr8+fzcm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFNF6cSQ
 Received: by smtp.kernel.org (Postfix)
-	id A77E11F00896; Thu,  3 Dec 2026 03:51:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604341F00893;
-	Thu,  3 Dec 2026 03:51:36 +0000 (UTC)
+	id BEF631F00896; Thu,  3 Dec 2026 16:43:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72351F00893;
+	Thu,  3 Dec 2026 16:43:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269896;
-	bh=EY9+kMY28sXlbSoOjUsgrap/FyF2+F+OEzaUnaXyvVg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Jr8+fzcm5WaafILGicTUWTVfUuxjRSvTwA1UYukNAyePrBzXPkhQNIPi1RamPN2bR
-	 t2lJFqlpUS18ybIrRLWj+zeyizkSCN5JyCjeS9178XHHlsabGVauzeGaVXR1ByL4Po
-	 2Z12SLxgYT2gzFD8XfXqqlcMhNlqwVb2GKK4Vwj1ZrvbFyGMghLQGjc0aor4B5e2jo
-	 Is1pWV881k4doKAlzaNBXin1udddFGLXA1N0vobH8823eJA+RbAZGHG7tkQdlwsovr
-	 vGjl2uLF3kgvcYj4RKAEirsqT7ZqP/ci45AGoY3FwUqsSn76vBf2NPvw8Z1woyTPyy
-	 BOfjXs2N0HoUw==
-Date: Wed, 2 Dec 2026 22:51:35 -0500
-From: Konstantin Ryabitsev <mricon@kernel.org>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: tools@kernel.org, users@kernel.org
-Subject: Re: b4: `b4 --offline-mode shazam` still goes online
-Message-ID: <20261202-unyielding-woodpecker-of-lightning-c5fc14@toolbx>
-References: <CANiq72=x1ePiA_rHQ7zmcXf2qtQ4aARWD6DufMzh39j0LDnd0Q@mail.gmail.com>
+	s=k20260515; t=1796316208;
+	bh=wpCJfhP/4sQJIWYxUhWnSd+hpFr9vWymReDoZCG8xBA=;
+	h=From:To:In-Reply-To:References:Subject:Date;
+	b=EFNF6cSQALnSXYaigTINZP1fN3/wiceqsXFpTaCxnDg9Si3jdEZQPu9BKkt/cXLFR
+	 bZuorAXIXNjDSdU7zFdbCHZZOBkFNAQJn3RbYgeHY6St2J7SDJZzvXl8wpSuVk58QU
+	 gl+mSfkCTRrAvXlW8Nz0JsE+iwZ2deuuoGTi6wN9DEuXHp9ncLYN83jh4CjJM7P8Ic
+	 HmWFggeTKN85EhUhUcxX8HO2Wy1miNfdxTzW7lawFx+prf9qq59Tg6O/4Iv6DUbEwQ
+	 BKFePlUHosG3tY4vEqxtZJgDF3Et7LdwF5t7FrKIcIRWXVZGO6HNPZNRCsoEWihm3Y
+	 DqAOVAkDLR6+w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BA73805D97;
+	Thu,  3 Dec 2026 16:43:28 +0000 (UTC)
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -58,19 +55,26 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CANiq72=x1ePiA_rHQ7zmcXf2qtQ4aARWD6DufMzh39j0LDnd0Q@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+From: Bugspray Bot <bugbot@kernel.org>
+To: broonie@kernel.org, tools@kernel.org, mricon@kernel.org
+Message-ID: <20261203-b222361-7c429f3ffc3a@bugzilla.kernel.org>
+In-Reply-To: <c5b1ef7c-047f-469e-bf5b-bd385b21bc32@sirena.org.uk>
+References: <c5b1ef7c-047f-469e-bf5b-bd385b21bc32@sirena.org.uk>
+Subject: Re: More non-interactive operations
+X-Bugzilla-Product: Tools
+X-Bugzilla-Component: Infra
+X-Mailer: bugspray 0.1-dev
+Date: Thu,  3 Dec 2026 16:43:28 +0000 (UTC)
 
-On Wed, Dec 02, 2026 at 03:29:44PM +0100, Miguel Ojeda wrote:
-> Hi Konstantin,
-> 
-> `b4 --offline-mode shazam -m x.mbox` tries to query lore when the
-> series has a `prerequisite-patch-id`. Is that lookup intended in
-> offline mode?
+Hello:
 
-No, offline-mode should really be offline.
-Tracking this as https://git.kernel.org/pub/scm/utils/b4/b4.git/bugs/02c4d6d19f1c
+This conversation is now tracked by Kernel.org Bugzilla:
+https://bugzilla.kernel.org/show_bug.cgi?id=222361
 
-Thanks,
--K
+There is no need to do anything else, just keep talking.
+-- 
+Deet-doot-dot, I am a bot.
+Kernel.org Bugzilla (bugspray 0.1-dev)
+
