@@ -1,90 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796330519;
-	b=zmnifLTFJ1pqfo64HT3VwQRmJWiJLdFN1cBrk2Ko4QZLl+ZOKVHmA5m2evdQQYBEGYn1
-	 dW7fbFTVv4BDSQFVC+nVkEuE14do5K38/EnCP6knPMP8CZk4RU5PE8SXFFU5KbF6UQIcN
-	 f1rqOgZHatcYl0voa7zsf1WzBBJ158CznmmIo4lI54cVTaurw/NB+X95fd/Iww05VYFDX
-	 +CuC7k4HND5Vl9SUt99ufHXnTrkpqGB7kTjHeM1sjwseNYztKoM5mjQ7WjKFYSK/rkTuJ
-	 4aRMvOWZpAmM11+2hNq9LYs69M5Q/Zh7ssmZl+dSISySKam3SwTWiv0Qz7SIMUVLIDw==
+	t=1796331286;
+	b=ZASJRAv6IQf2nYlY9NuzndJ0jWC9Ul1B/zL874AX0h2tlPvcRt56eQdTVk78CBZJisVn
+	 L/ZNt69CAfcSogHOBlG360foZLRnRQV4Mbq6XQpaEwoNP3NEVchh+fEnwin8L3c3PdaaZ
+	 gI3ObfNCdlFJUdKT2BfLGUkMSAQ9uKEqy4Yj0x2T591+oexNFJ/2wz4MAnuLiCdf+gkd9
+	 KzPrwFT1ILsZK1SfW+3nvAMkjEHKQe7LpKTa3BHtiBrbInsQg6z57z4Gcwoz98ppGDuU1
+	 Oy706j1JlvZ8duJIKX8PDr9Uak92BKWPRV0E4al9XE1P+RFNt1Em3it5jIzaKOFopag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796330519;
-	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=Sl2r8gwLL0B/HoCmkzvDl4gE1pO6KBdqmODtvAIhSzI=;
-	b=0BydUbCZX8CPPiBp3opjq18ril8Ghxjw+kc0NdMnvi+VlOA5ZY7+6eJN4HgehnoX/k6U
-	 VsKT5DR4EXFZ0zMW3PoI+gZW3LWITAxpTFoE6i4W0U1JM0ar8HE6vn7ZrU9CXqgtc0Lbf
-	 Fdhu4L4IuGtjkztU2/D6QO5XugSgl0K0FXYDGIIaxRh/vslFhQrOaJItgUTS2VHOUzh2D
-	 sl41URZ+e4aZIKksJVD31tJRkXgiQxokAkpV3RiSa9QyyjWIkAbbOMHLqRK7Tou3WHcrq
-	 DlX/z/w8hC6kPkYZkES0INX9Umjd8UACWNcjdE0mzY8RVyc5jln3As12EM1oEPXG0Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331286;
+	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
+	 Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:From:
+	 Subject:Autocrypt:Content-Type:Content-Transfer-Encoding;
+	bh=oXK5H5HhDiOZrI7BCLHQTkhuyYUEZjFQM0dcYQFH7Ic=;
+	b=uuiVF8uiqhfNrOclJ2nIpA6uofCgI6kabGG1Q6TYqPIepK988SD62scOrjjGwzZ5O3Al
+	 g4I3mJRIWwxLhzJ+sxTD4/fjRvuqrR/T2dZ6L1R6x0Rm2jHnIF30PFwYRIoaCBA5W1PkA
+	 bSbFN7vOYCxPUjdwHHWUzHulggG5FEj7pBr4L3qg8whcMQyjdAmdcihcXbhjfEOlgBgbR
+	 2NS6IrhL4NO0UJlEwloygjkbB1n7v01meUgBB/DyynfA+BYZF3ebTevk70momsKUg/cR0
+	 WK2WGo1ZolkwlAMrMInsjk2TEPJSVvoFrxx4ilmpawLcxLs/rcRyJHDXHQFBQ7IBQzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Je41m4UO;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=105g0xdB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE8D606A322
-	for <tools@linux.kernel.org>; Thu,  3 Dec 2026 20:41:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80512606A322
+	for <tools@linux.kernel.org>; Thu,  3 Dec 2026 20:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Je41m4UO
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=105g0xdB
 Received: by smtp.kernel.org (Postfix)
-	id 2D70F1F000CE; Thu,  3 Dec 2026 20:41:59 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+	id 31D0A1F000CE; Thu,  3 Dec 2026 20:54:46 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796330519;
-	b=PhJA4p8y0AnX1o4jFoLBDw2zEdNpwTyzdycFIsznOO3bvjgC+Iuq7U+VWlBdYWBizV6P
-	 zW6bFWZxBcn/yY9oHlwheCnqljrYA43eZFHZkXtcIVg4oxBF2i7zbySjmLKD5ckjUAjS+
-	 JFUFXj0I+JXxehEig1PCTC1AUWwp3Fm5w6LUo/2Cbe52zaF3p7uPyQXELt6uqacQn42q2
-	 FFXhXSbtbGbMwtNJChmcDUXjrMK7qOvU4wEKhLxfHa6CrBnyWP8vDYzQqWLhpXlN3xwIc
-	 Ch9oZ64ev5XUoSwEB7TuZKo83QzPN7aiDtuQqmEJU+UUu9eyF1rz3Iozev/OGx/w8XA==
+	t=1796331286;
+	b=cTUH/fDzrMrGCA1h2N6XqKporlnmRLXvWHxIL+3hMjERU6OEcqueCk3kVYD/YtrpdAI+
+	 S+LRR1jf1KQ53/c3tfQMRG1zNUCic8Re+UL6ZFKuoGxmag4oe7tVtEd51uMEmTSK0jOEe
+	 i3UNO4qe5Gw6u/SrQ/FrZ+vtH33SX3kBzfxh/sV9baKaDeaFJ0WBkMZTNIiHa7ZgOsdEQ
+	 5JTnxS13SfaBjkP/NKRC8EieIpuAYkwylaWpa9DgYNztnIq5z7962rNILzG1wexUBxsWn
+	 lv5Sd3wjmAph3RQdhknEn7AVehuBdJRdpuYxkD3JuXX26ugKciAah2GBtYFN05AafKg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796330519;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=Sl2r8gwLL0B/HoCmkzvDl4gE1pO6KBdqmODtvAIhSzI=;
-	b=eMqLoKCljc6V4H+6iyUpbp+jo6y2IRTZmMgbAEQ01dnEHzQyMNNQGWVPINJoiyoDcvQH
-	 z4FKJ5BLK3pdM/on63rTLtdo2Du850Kg2P274ZgmLcP0huLFvqDr9k0I/oO0oY6u4rNau
-	 tuPjtDJg1vGlI0DK/maYQrNo+3FMsAWs638X+yii6eEv8Ru5cSFQlMdp99FqHNUsgFtrm
-	 QcnLd1JVT25svMbsbAZUibyPDqbQ+zR5X3ENvixqmqpcKZCE9xJ3UbnXWei6C8lC3swIG
-	 gfjL11zL0s3GSmQywFl+LI0TlSd2TiCaecWHkqLF+Jwz2yHUZyynxu36l+XWBz5rQhA==
+	c=relaxed/relaxed; t=1796331286;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:From:Subject:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oXK5H5HhDiOZrI7BCLHQTkhuyYUEZjFQM0dcYQFH7Ic=;
+	b=a82ecwPsaEEVzTHM4bN32xR6CCmPPWkRibG3jm/G4kzx7sV+MCtBu37KMwFpZaPo6l53
+	 t2N397eJGP6u1+S6q79mZSXouypykVxBCZpDiOPvuKVmIZAttFiULtNgAnGts/Sg9NhZ3
+	 gmUOGA3r1pQTOQ6sh/41xpbZb0lgvJppfNaz65bFOWEAUR3meoXm+E/pFx7CJ2KAWf3v1
+	 oIduK6OADVJTTfNdnKDXjcoSS1OtI8yeVlW67h8agUONnfWE2vWSsKrXS4whQZixrEiE7
+	 ScROL64cPLU0VOoDoG5JW+6FlHMhMuM8tStihKPzZsLFjoPFkFIk0f/diyQir/LSv4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Je41m4UO;
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=105g0xdB;
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47F501F000C2
-	for <tools@kernel.org>; Thu,  3 Dec 2026 20:41:58 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1ECD41F000C2
+	for <tools@kernel.org>; Thu,  3 Dec 2026 20:54:44 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Je41m4UO
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 47F501F000C2
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=collabora.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796330516;
-	bh=fJuXTAEldaGWIy+9jh6u7SXPmgCEK4z2etge+Yqfsgo=;
-	h=From:Date:Subject:To:Cc:From;
-	b=Je41m4UOlFl1f+HCP4qB5ICZM146qj5WBVbj5NSPNZB5kiANL9a/CfWqfablfJ8Gu
-	 uZGjWhX0R1Ykv46gkIBaORArGbgr+7qBxTIaXy/AFQ4vuVSb53dhE7u7ynSPlxzxUV
-	 tLLg5qJfGr5qupBhPOp+1MxazZEYpnAFPAK3JZNcLlthm1PCoAEvyhzgTkXE2xgx86
-	 CmY9/OLy3subEUYK879gCDcAmPQrAIZictFOUCfzIENu+gDc7y1LDgCbUFMS2IO+fM
-	 BG5B87Fsl66Lb2IRSvqOYzFUr6a2J4TL2U1rsL4pa3DUaVExr5UrhlVMPKWVnileZq
-	 ZV38puWMCzddQ==
-Received: from [192.168.50.159] (unknown [100.64.1.183])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=105g0xdB
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 1ECD41F000C2
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: bbeckett)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6349717E09D8;
-	Thu, 03 Dec 2026 21:41:56 +0100 (CET)
-From: Robert Beckett <bob.beckett@collabora.com>
-Date: Thu, 03 Dec 2026 20:41:50 +0000
-Subject: [PATCH b4] ez: escape the branch name in branch config lookups
+	by ixit.cz (Postfix) with ESMTPSA id 2252B5340271
+	for <tools@kernel.org>; Thu, 03 Dec 2026 21:54:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796331282;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:autocrypt:autocrypt;
+	bh=oXK5H5HhDiOZrI7BCLHQTkhuyYUEZjFQM0dcYQFH7Ic=;
+	b=105g0xdB0lFKsDOenOl0TRqFmrhsFRSfBZDXm+2ETDGce7RJD4eDYCT6rmSHp2Djb95qDR
+	/qz4oHj26MNK+pQ/1IOo3bPyU4W6T/VR2HQHdskpckXYrN2MPRsHuY9jI9wUl7E9zwgatQ
+	S1rrFp3QcCF5oMbDf7eDZJsYXgvlN7A=
+Message-ID: <680017fc-7ca0-4088-b4ce-9315c30154fc@ixit.cz>
+Date: Thu, 3 Dec 2026 21:54:41 +0100
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -94,78 +91,68 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US, cs-CZ
+To: tools@kernel.org
+From: David Heidelberg <david@ixit.cz>
+Subject: b4 endpoint registration doesn't send conf email
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-fix-branch-regex-v1-1-d4d91be169b2@collabora.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MywqAIBAAfyX23IKPCOpXokPqqnuxWCGC8N+Tj
- gMz80IlYaqwDi8I3Vz5LB30OIDPR0mEHDqDUWbWRlmM/KCTo/iMQoketN6qJegYPSno2SXUnX+
- 5gZtgb+0DMQgJ4WYAAAA=
-X-Change-ID: 20261203-fix-branch-regex-3c309d1ffce0
-To: "Kernel.org Tools" <tools@kernel.org>
-Cc: Konstantin Ryabitsev <konstantin@linuxfoundation.org>, 
- Robert Beckett <bob.beckett@collabora.com>
-X-Mailer: b4 0.14.3
 
-The branch-description cover strategy reads a branch's config with
-"git config --get-regexp", building the pattern from the unescaped
-branch name. Names with regex metacharacters, such as '+', then fail
-to match their own config. "b4 prep -e" does not see the existing
-description and overwrites it with the default cover template, and
-the branch is not recognised as prep-managed afterwards.
+Hello,
 
-Escape the name, as ty.py already does for its branch lookups.
+my friend tried to register his email address
 
-Signed-off-by: Robert Beckett <bob.beckett@collabora.com>
----
- src/b4/ez.py | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Marco Mattiolo <marco.mattiolo@hotmail.it>
 
-diff --git a/src/b4/ez.py b/src/b4/ez.py
-index 11540e6248e9..8f789df2cefe 100644
---- a/src/b4/ez.py
-+++ b/src/b4/ez.py
-@@ -766,7 +766,7 @@ def load_cover(
- 
-     elif strategy == 'branch-description':
-         mybranch = b4.git_get_current_branch()
--        bcfg = b4.get_config_from_git(rf'branch\.{mybranch}\..*')
-+        bcfg = b4.get_config_from_git(rf'branch\.{re.escape(mybranch)}\..*')
-         cover = bcfg.get('description', '')
-         tracking = json.loads(bcfg.get('b4-tracking', '{}'))
- 
-@@ -840,7 +840,7 @@ def get_cover_strategy(usebranch: Optional[str] = None) -> str:
-             sys.exit(1)
-         branch = _cb
-     # Check local branch config for the strategy
--    bconfig = b4.get_config_from_git(rf'branch\.{branch}\..*')
-+    bconfig = b4.get_config_from_git(rf'branch\.{re.escape(branch)}\..*')
-     if 'b4-prep-cover-strategy' in bconfig:
-         strategy = str(bconfig.get('b4-prep-cover-strategy'))
-         logger.debug('Got strategy=%s from branch-config', strategy)
-@@ -881,7 +881,7 @@ def is_prep_branch(mustbe: bool = False, usebranch: Optional[str] = None) -> boo
-         return True
-     if strategy == 'branch-description':
-         # See if we have b4-tracking set for this branch
--        bcfg = b4.get_config_from_git(rf'branch\.{mybranch}\..*')
-+        bcfg = b4.get_config_from_git(rf'branch\.{re.escape(mybranch)}\..*')
-         if bcfg.get('b4-tracking'):
-             return True
-         if mustbe:
-@@ -1874,7 +1874,7 @@ def get_series_start(usebranch: Optional[str] = None) -> Optional[str]:
-         # Start at the cover letter commit
-         return find_cover_commit(usebranch=mybranch)
-     if strategy == 'branch-description':
--        bcfg = b4.get_config_from_git(rf'branch\.{mybranch}\..*')
-+        bcfg = b4.get_config_from_git(rf'branch\.{re.escape(mybranch)}\..*')
-         tracking = bcfg.get('b4-tracking')
-         if not tracking:
-             logger.critical('CRITICAL: Could not find tracking info for %s', mybranch)
+but sadly b4 endpoint never send the verification email.
+Can you please verify what happened?
 
----
-base-commit: 4acc68a09fe3d0aeb6e1ea234986383290f32f7f
-change-id: 20261203-fix-branch-regex-3c309d1ffce0
-
-Best regards,
+Thank you
+David
 -- 
-Robert Beckett <bob.beckett@collabora.com>
+David Heidelberg
 
