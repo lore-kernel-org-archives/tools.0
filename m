@@ -1,122 +1,122 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796615794;
-	b=LTxKnLcjx5k4PCgBTdMdjBFxAEhO7WP0UGYDqFXhzIcStKk/iafqi6b7m+MyzZDU3HL8
-	 oJDpr9uLOZ2FncM3m9e8KjhRUaBSeCQzGQ5rUrCxFwnpEXAfqRN4TE/5PCvQJMUzzPEz2
-	 RBPUvxiTnKqKpnJ4O8eiaTeheEoqJkDDBTzYzPZ/MCRQ87nF4CE/XjuxaGfFLYqNJ3DOp
-	 XUCLvon7Nz4HTbq7cnN5pGSskKWFobToRi/WuswFnB/XTDuhkh7qa//LgAkrAfzS7+H5Q
-	 D0/hxQlPSPzOh64i0KgGgCJ4+OPAxPk6B6ckP1eV8EMvELAh6mLnVtKg5y6yqI50m3Q==
+	t=1796615795;
+	b=Ct4CzqlJcVKnGuIRq/rDVl1Fjen4hIscVu3fi4qA3VSJ6qH0yKb4JfNfnyxomym1n0tD
+	 zwa8UB/d/cGsdHjfiCf7psy4RjD0zCQijJjjBKbtICbUL6lTHC8QW2jLugR6yV1HP150x
+	 bnpbIbBg6KThOYD84+2ULXjwmIhg2I/cKKOhutk/jkBfXoCJR/90QXc+haKPMiwE3FVUm
+	 of/hvfbBqzSBZKFkbRI+pJnbmuO6gLxL2GIf/vbzD+LymIFi2D4I5KnnBleXN1tjTtUfG
+	 Tj0KtgTcZgT79heB7dfErpNi7ArULbuctFk8Kd/6SrRQ5GvKNUAHt6eouh8CSCLF+CQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796615794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796615795;
 	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=21+AF+6/cqjKMEBZQzqfJmlkWirJK1+3MnHowlPgjyI=;
-	b=pRThnaA63FnZJPmRBlObzn52hwhLPd62v4XQyg9JEYkFoKtuMijSeCTNbywLc1CcorlH
-	 5EmmInA0whFTTyZUqSaAQ5cMWUVDbq7iUu8Bg36yL1SF80iSGjOwlgfAGf1qwsYDuL44v
-	 GOxyLs4uoagnt8aeWFGPJQp2NRVLFoVclIwnbbH0RyrQsyj20MH4c5csUzTh3IxXEOXNH
-	 iMADZuhszi21x/M19AS+lo3Da26BDdqXnRCjlBZtucSG5osZPtr0eX69S42uB73xyyMLp
-	 oHqEJ8mCn5Fnj6e+TV7l6Ksfwfe/QtuVK7TGUgBn1KtLVe4rUVnu6bqWaw/3IL16wHQ==
+	bh=64zsV9+zy31shcqh4jxvdCnLervHby2UbQGrsFFyGGM=;
+	b=OwE0Juq5GmSxDJb64nbRObYWlilsUw0UZVTSV9ZBdLxkihFg4c1WsSb9LSiZ6bgMwc0F
+	 1nTGNL2+rDvluPOw9WtE0jvbiOEAhZCw+xi2oYQnfYv3edM/WluKSSYEzPEwfLytax8gK
+	 o5Z1hX+Hd6juo3A05/BFn3SA3KvAmfYFAwS6IXL/X6mwUPFtciWGYpZErat6embfKr6mQ
+	 lBofxWI0fMlPURnjHKM7vhkuYNURnWfJdDA8JJhGkSNrTqnPP7aM039JKixB+La4rTTrj
+	 R0bfdnB3ByZksObJ9qo+Q8Wl8lZWltmDP+2Uxb5LqozLMiN2qON6q+QmBk7YkiRDUJA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeWHUw1n;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOttI4xb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED745606A31F
-	for <tools@linux.kernel.org>; Mon,  7 Dec 2026 03:56:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF82606A31D
+	for <tools@linux.kernel.org>; Mon,  7 Dec 2026 03:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeWHUw1n
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOttI4xb
 Received: by smtp.kernel.org (Postfix)
-	id AEB961F00A11; Mon,  7 Dec 2026 03:56:33 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+	id F0D031F0093B; Mon,  7 Dec 2026 03:56:34 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796615793;
-	b=E1XgLoETQMuD3zrBrWBOXGG1hu3t3QKrDy///LH7x//DH/H8JSGOzMd8ziK16YC+t1u7
-	 EEkbuOVKZNitZGZCqOAKrV/DB5db3u3pygy3Jgq3gfXUzh84gW8A6MR8s/gvEluyz9CEm
-	 yUk973eHc4jcdJIoUBQST2KnQv5/5k5z7sCcKExkw5q10tFIFlwsBzAcscUrum9aG7dak
-	 QW3LyScLY7u9FqXzU5wiECNO0riSeecwyMklbIMQk6ajC3S+a37NGqmtOO59MTjlNk07t
-	 vaDz+8LaCv6rhUPxle2K0u9YCgbNX16z3Cfa44RBmME4PWbvP2PM7lvFfPjjHDtXjAg==
+	t=1796615794;
+	b=ivJ0q7qS2zKxkDeQaOZL59O58YBvIjx9P8IGOhGVIWcoP0Gstfc/rda7+FC+qR+2sf17
+	 /OQQOdQNnvBi4bfNvYIfMPbbaqRh6OrJ9NNJE5JR5gfchFNZ6a2YsIJxbIOtGBLMJ4gv7
+	 HCaJ5aO7oGroknb9B1beBg6z4CDxfPMPVwnu5MGmQvwJiJIUQLfQYn5yZ9vlm4KGAOB4Z
+	 yFxokzoMbVgD7uG+h7nu3u5U2mpqN9H5djnC9hx/tsGoJgj191ewTfvhyITxdcz76uLvB
+	 3Uquh0gGZelqvDCBnfCXcBRWD8UrELQ/Rlk74nEZEFnOodePmZb/TZISKha0SFhg4SQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796615793;
+	c=relaxed/relaxed; t=1796615794;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=21+AF+6/cqjKMEBZQzqfJmlkWirJK1+3MnHowlPgjyI=;
-	b=v1fB6RdlsjCJjnUxBKXESkVT8eSDppdJPnhf5AxTKEjDQI+1YpUq/dSBGm7DZVIZfttb
-	 68raE+ixa7dJPPffBnEgm5qBieTnA1P9khlNiPN2WsVLnaFwYOPB/sZAYSftn0/k5ZYgX
-	 3523bBe9rDOjQhsuQWqZcg8Afp1e/Z/BjyScZEyFb6KlrAsPa7m15H/49nHLIZiW6VNOx
-	 qRZKyvt7DJk3VbrkgS+dLWcZKTW2QftubolFcTU0YeAbhlnLYqUpwzUAgIyqL8gGXPajc
-	 Ps/5bIdsNCGzXSDfoaepyHlFoc0s/h6MhNHhkrJ158+Xw133zvsOw6kFdUrgIqIzB9g==
+	bh=64zsV9+zy31shcqh4jxvdCnLervHby2UbQGrsFFyGGM=;
+	b=kXtfecCTGDeypogph6itlmZHooODJ0DHTZpjL9LFReSEuT2HrmWJBYpDllGHV5Vx3YxS
+	 y9WiBVO3mH5QAJqWRCsYh3v4u5eOY26E4d72wbp1rxPOOHmOQdeRtthkqWTXV0a08QU7x
+	 q5Iya74zB9cfyL/JiJ++p10/ZowAJ1XNU1yH5rTPzXta3H47ro0epELBexIbCLOiuIGpC
+	 DLCmplamME4J4BCvn/LUkZ+GTdetee3M29wEU2wLGrpz11bRLGMGvJVO9zfzigXIo/4Xg
+	 FooO07Y3vpL43Xk2pEaCc/X56iCdKfnrfBUATHN0AtiC1Orlwp3fCOeY0m4ZfLLmzyw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeWHUw1n;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOttI4xb;
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5BA451F0093B
-	for <tools@kernel.org>; Mon,  7 Dec 2026 03:56:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 911C51F00A10
+	for <tools@kernel.org>; Mon,  7 Dec 2026 03:56:32 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeWHUw1n
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 5BA451F0093B
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOttI4xb
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 911C51F00A10
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386ab9ab619so4688225eec.1
-        for <tools@kernel.org>; Sun, 06 Dec 2026 19:56:31 -0800 (PST)
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387504e1934so3050005eec.1
+        for <tools@kernel.org>; Sun, 06 Dec 2026 19:56:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796615790; x=1797220590; darn=kernel.org;
+        d=gmail.com; s=20260707; t=1796615792; x=1797220592; darn=kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=21+AF+6/cqjKMEBZQzqfJmlkWirJK1+3MnHowlPgjyI=;
-        b=WeWHUw1nCFInHnXShs0AVc2rnzuFMtqUQc69HtJaIBv2qaEc6t5dNEKp+uX2QqZnmx
-         2WSIcVTbRwdUbDJzAcFpxAypsbeMt9ZcxHUECrf5Od2QpoXFq1vZ3V7eqWEzUYRCcPa0
-         i4TPusAoAlgMermvDd0YnAoqD3tpdb9aMzKxtCMgoOpfWwTOyKgt9OkiD5EgUQac9NUF
-         SKP/ln7VdaBEzfOwLzuJbe4IXzSeiEUeVaqhHSJ9GoCQ1T2jir2mzhzQco6t/MaVZF8x
-         HqFmoETcvzYCa+cUC958EfHVSeZUQxtXIpdcFBHjJJVkyUt+c6gaxkEuBdlu1K9TYlsQ
-         dRgg==
+        bh=64zsV9+zy31shcqh4jxvdCnLervHby2UbQGrsFFyGGM=;
+        b=vOttI4xbtx3NkVPNpgoLbGK1uLZx98shb5FsQ9CC18Sh0MsWemdQm+zq8OCYT7nyWe
+         81BD8ZpaXtWU1zdk+xfoi0XX8g2N0xCKEuzAGgJ5hPLvNi4kjnT8JWL4DATP6dl1LCkh
+         te6FiMqEFiFrpEM95+Yidn4jZfQ3fVZV05pj3+HRirIHlLOwup7r+0qREfldunT73qMd
+         myov8RSiYhZmm05Qy6tBe/NjtYSXwdN+Yl0GjYLdXTzWqWB76eTOqZb6i4fL75EruEIi
+         /le9nQJiHKl2dWr2qZyaqE5CMwrji+22bLK5vBeq+HOq74iKiEac3I4ZNpMEInRuhteI
+         t7yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796615790; x=1797220590;
+        d=1e100.net; s=20260707; t=1796615792; x=1797220592;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=21+AF+6/cqjKMEBZQzqfJmlkWirJK1+3MnHowlPgjyI=;
-        b=X/y2CPp/sQgTmSdPRMXrKuzpMgfSkX5jwjIf/WuYV4md0dDpPa6pI5IHRyUau+AToV
-         17c5E/LDmQBaF7xv3ioNM7bx+4aMspsZO7T8UBbHfv+EKSgkZ/xEnjBvzH6ZnncuPGmc
-         6ZLig3LaLa26wTkeSfDoVUvQYaFVu5le9lQS+KQHGEgoCdHDSitGG3xdkvuNj9zcU2iC
-         c1Z4FD1O/HfOQOik9/ZIGxsB/fQ7KpxOWPriJIzajkN/lAhhWw2ty0q6NqVBRCIu9HZV
-         80LHvOGYVQTilbrEbudPqShBmbbtC2kRwWlWLUt8/k067Hwo+Cg2BsVmK/ieOVImYugb
-         dw+w==
-X-Gm-Message-State: APuU4Z8lqt1ihhqfDUogL1c2XHUcK5OIbgvNoSvHTvk1gDIWCJ29GpVq
-	DIVWcwegGyV9ZiAMqEpApSfzNgk3HA7JZ29ixnwUvbSQH61Cbl0Xp+IefHAcRQ==
-X-Gm-Gg: AZFdTZfHrlBSTHcoROfDKAZjFQpQULoTHoVX3k7qUU/OYHu2dZkuTg5b4HBmMXqrF08
-	wxhS8I8nGjlBEhBkcyHZLJBR9tco4BAIUfTC9+WoiRxgw9oYlt6Z0jiBd1Q4yS/ELxKNSFcEU3S
-	jxViN6IFmQytQNohyF+KASmm24ispCldQHc66d2GXsXhJGhwRlNYU9anK7NoKOxVFNxf05v3A8V
-	ZHu/4rnD/roHsBSMhBaCPCulpKqf1hc/tzpvGExCHfC3wmWTpBM/mXxrwUZnVIqIH5w9yRhY8tt
-	ryfJ6fepp5roPBtgs+EfJHPsaEjUzeAxSSuWBu7V9y9ZXKisGPqDroYVJVVJdnVoL5g2NuZUYWJ
-	9ri1724Ya010V2WfR6CsdZ36FdM9Z3qNY79u6x+YaHn3a0Wq0WxFS3J5ewQzbVCJ54Wz2x1WM0q
-	/c6HeTJpGmzmhYO6vsaa+xNq0sA+ljupNQ081PoUru2UZ4YsqxDdFM9pHhgiElj7qUGqi+yPDk6
-	REVfxXohfTbQbZzm055Lg3i+5FAoaMaN5QmA/Ts8lvrerk9r7TFJQfOqK8pzHhXAw6+G80K3Uqt
-	7iBvy9q03xAbMfpO5ei+S1lhWlZr7tKJ3fp3+jshHWx2wB5qIBhQIJfuiWNTbsilEe3qKBXqoDN
-	GclETFbSLdA90YFLJBg==
-X-Received: by 2002:a05:7301:da85:b0:387:3248:15d4 with SMTP id 5a478bee46e88-38751fc3beamr10059663eec.4.1796615789944;
-        Sun, 06 Dec 2026 19:56:29 -0800 (PST)
+        bh=64zsV9+zy31shcqh4jxvdCnLervHby2UbQGrsFFyGGM=;
+        b=YphiaG2L6V9UdHt8ckEzajTHctur2l7ROxla51/C2rbg7QZayusZEs6UT0TFt2HBkO
+         TTLxR7JhHeRIC+ldZVLyF4BT0pkrs5BUxHDrd7pOg5t5BE3AddzfKpK3OV47xkm54eiv
+         NoScs9F65KhU0eb02SO6l0FmPVClhrvuJ16zZC8f6tA6cPrBY5eoeRBlVghto1b7sYsU
+         dUFFjmJpu5CtxRxox1m0zI5pYRIIu/w0M0dYxKdBJ/XjziUKN52nUNPjKg1RcPPERFzF
+         BXg90GyGz0sUVX3I0Vur614vABW6GEsHwc03+qaTdlgwd5QiYQB8vLXH2KxXSzYi1G5i
+         31Hw==
+X-Gm-Message-State: AB4q+uHEy00OVLgAl1TCbZoMGkC9jIOh5GrOP04mN4TPIJxySijY8Gun
+	hDCf/FBydwHXq69pWhxUZR/Aa6GV6xnCskohCZsfpfkKBMWuVUDki5vp5jjoFg==
+X-Gm-Gg: AZFdTZcc4Ei92vXeVqFTD+kPTKAXR/efF0cy02T9Md5PfzA6f6Qp9w8Lfo2ZvRmcdaU
+	WwH5HKuCKO1fsPmGZvCEEZ9pB4v0dSAn3AvPO0YJxT3XYlY5JdeKRZXO3WB3/tDBp8o6NhVEEno
+	CsnR+sCU0pei5eGtnoR5Xu5qwN508JZRZgIymwDShdQFNJ19JoPcl2t6Nr2Yuzg1oSQ3kIInF4r
+	qydX7YCTTSYJmrUB6o9c+QkYf9Z4uUKBrb1tMuAPnGQ6+QjfHXgXU1TB7NlpsmKDCzq51MYmJ7W
+	UCr84FYxX89N5t16A4rnQVZZygo0vNhAVm6QeWgIzEbwyZElPnmIPYwFqGZjAUJe5FjLqx6S8EZ
+	czZ0wXdycBl+eGt7bvWEi7tf1Y7QKFnfvgY9KeSoiFkGKqzHxonLUNDunCsRbQwMNV5SGZtOXWz
+	r5Tyd9tPW7G+j+uLVcvO0d7ZJXLxT/wIWXc4E/haqbGLHf4B8bSFlZfrHqDQdwLZD7NUOF4ZFrm
+	kekXXw+ZE3Z9cYhZBX0LJJlRuN+CmaKjeTzORrykOEK+DKLK+kmlJFSYPFc4S/punUhtPh6CmRw
+	Zs4ywijXad+pLnuu71UE597YnWpXaxl3sMa17NnG+/BaZrU3gP2GtCUbl17qvKNcGQGk3BveJv+
+	qLaWNK1qpv0PfWc23MA==
+X-Received: by 2002:a05:693c:8209:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-387521558a9mr10545871eec.15.1796615791099;
+        Sun, 06 Dec 2026 19:56:31 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:8fc2:4cfc:baab:4039])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm40762404eec.11.2026.12.06.19.56.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm40762404eec.11.2026.12.06.19.56.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:56:29 -0800 (PST)
+        Sun, 06 Dec 2026 19:56:30 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Date: Sun, 06 Dec 2026 19:56:14 -0800
-Subject: [PATCH kgl 5/6] Pipeline Gmail pull deliveries with ordered FIFO
- settlement
+Date: Sun, 06 Dec 2026 19:56:15 -0800
+Subject: [PATCH kgl 6/6] Cache manifest validators and parallelize Lore
+ feed updates
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -128,1480 +128,1561 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-perf-v1-5-f35288175d42@gmail.com>
+Message-Id: <20261206-perf-v1-6-f35288175d42@gmail.com>
 References: <20261206-perf-v1-0-f35288175d42@gmail.com>
 In-Reply-To: <20261206-perf-v1-0-f35288175d42@gmail.com>
 To: "Kernel.org Tools" <tools@kernel.org>
 Cc: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
 X-Mailer: b4 0.17-dev
 
-Delivering messages sequentially to Gmail leaves HTTPS round-trip
-latency idle between imports, making large catch-up pulls and
-multi-delivery batches network-bound.
+Every update cycle previously downloaded and decompressed the full
+gzipped manifest archive for every remote Lore feed even when nothing
+changed, and queried all configured Lore feeds serially on one thread.
 
-Add a Gmail target concurrency configuration option allowing 1 to 4
-concurrent workers and defaulting to 2, and pipeline multi-message
-Gmail delivery batches using an ordered FIFO sliding window. Feed reads,
-header parsing, bozofilter filtering, label resolution, and rule
-evaluation stay on the main thread while only remote imports execute in
-the worker pool. Drain in-flight entries before dispatching duplicate
-normalized Message-IDs, and settle checkpoint updates, tracking,
-progress, and failure isolation in strict chronological order. Settle
-completed prefix uploads when a worker fails or interrupts while
-halting further deliveries to a failed delivery.
+Persist HTTP ETag and Last-Modified validators alongside the originating
+mirror identity so subsequent manifest checks issue conditional GET
+requests and short-circuit on HTTP 304 Not Modified without gzip
+decompression or git invocations. Discard cached validators when the
+active mirror changes or a 304 arrives from another origin, and defer
+committing updated epoch lists and manifest validators until epoch
+fetches and new-epoch clones complete cleanly.
+
+Update multiple remote Lore feeds concurrently using a bounded worker
+pool while probing multi-origin mirrors upfront and serializing first
+HTTP session setup cleanly per shared node. Keep local search updates
+and progress callbacks on the main thread, record outcomes in
+configuration order, propagate cancellation errors without masking them,
+and abort pending updates and active requests promptly on interrupt.
 
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- docs/configuration.rst        |   3 +
- korgalore-example.toml        |   2 +
- man/korgalore.toml.5          |   5 +
- src/korgalore/cli.py          | 605 ++++++++++++++++++++++++++++++++++--------
- src/korgalore/gmail_target.py |  16 ++
- src/korgalore/message.py      |  64 +++--
- tests/test_gmail_target.py    |  21 ++
- tests/test_message.py         |   6 +-
- tests/test_pull.py            | 453 +++++++++++++++++++++++++++++++
- tests/test_target_config.py   |  15 ++
- 10 files changed, 1054 insertions(+), 136 deletions(-)
+ src/korgalore/cli.py         | 161 ++++++++++++---
+ src/korgalore/gui.py         |   3 +
+ src/korgalore/lore_feed.py   | 299 +++++++++++++++++++++++++--
+ tests/test_digest_history.py |   6 +-
+ tests/test_gui.py            |  27 ++-
+ tests/test_lore_manifest.py  | 476 ++++++++++++++++++++++++++++++++++++++++++-
+ tests/test_pull.py           | 267 +++++++++++++++++++++++-
+ 7 files changed, 1186 insertions(+), 53 deletions(-)
 
-diff --git a/docs/configuration.rst b/docs/configuration.rst
-index 98f543d..1c696a5 100644
---- a/docs/configuration.rst
-+++ b/docs/configuration.rst
-@@ -440,6 +440,9 @@ Gmail Target Parameters
-   and ``https://www.googleapis.com/auth/gmail.insert``, plus
-   ``https://www.googleapis.com/auth/gmail.modify`` when
-   `Conditional Delivery Rules`_ are configured).
-+* ``concurrency``: (Optional) Integer from ``1`` to ``4`` specifying the maximum
-+  number of concurrent message uploads per pull (default: ``2``). Setting ``1``
-+  disables pipelining and delivers messages sequentially.
- * ``message_date``: (Optional) ``'date'``, ``'received'`` or ``'import'``
-   (default: ``'date'``). See `Message Dates`_
- * ``never_mark_spam``: (Optional) Set to ``true`` to stop Gmail from putting
-diff --git a/korgalore-example.toml b/korgalore-example.toml
-index bd03410..3233376 100644
---- a/korgalore-example.toml
-+++ b/korgalore-example.toml
-@@ -5,6 +5,8 @@ type = 'gmail'
- credentials = '/path/to/personal-credentials.json'
- # Alternatively, obtain tokens from an external command:
- # token_command = 'oama access personal'
-+# Optional: concurrent Gmail upload workers (1-4, default: 2)
-+# concurrency = 2
- # Prevent Gmail from marking imported messages as spam (default: false):
- # never_mark_spam = true
- 
-diff --git a/man/korgalore.toml.5 b/man/korgalore.toml.5
-index 26f6712..dc6d0d6 100644
---- a/man/korgalore.toml.5
-+++ b/man/korgalore.toml.5
-@@ -47,6 +47,11 @@ korgalore (\fIhttps://www.googleapis.com/auth/gmail.labels\fR and
- \fIhttps://www.googleapis.com/auth/gmail.modify\fR when \fBrules\fR are
- configured).
- .TP
-+.B concurrency
-+(Optional) Integer from \fI1\fR to \fI4\fR specifying the maximum
-+number of concurrent Gmail message uploads per pull (default: \fI2\fR).
-+Setting \fI1\fR disables pipelining.
-+.TP
- .B message_date
- (Optional) The date that Gmail keeps for each message. \fI'date'\fR and
- \fI'received'\fR both use the \fIDate:\fR header, because Gmail can't use
 diff --git a/src/korgalore/cli.py b/src/korgalore/cli.py
-index 2beea60..ae0569d 100644
+index ae0569d..6c0043a 100644
 --- a/src/korgalore/cli.py
 +++ b/src/korgalore/cli.py
-@@ -10,7 +10,9 @@ import sys
+@@ -7,12 +7,13 @@ import os
+ import re
+ import subprocess
+ import sys
++import threading
  import tomllib
  import urllib.parse
  import uuid
-+from collections import deque
+ from collections import deque
  from collections.abc import Callable, Generator, Mapping, Sequence
-+from concurrent.futures import Future, ThreadPoolExecutor
+-from concurrent.futures import Future, ThreadPoolExecutor
++from concurrent.futures import Future, ThreadPoolExecutor, as_completed
  from contextlib import ExitStack, contextmanager, suppress
  from dataclasses import dataclass
  from datetime import UTC, datetime
-@@ -55,7 +57,7 @@ from korgalore.digest import (
-     strip_reply_prefixes,
- )
- from korgalore.dummy_target import DummyTarget
--from korgalore.gmail_target import GmailTarget, make_gmail_credentials
-+from korgalore.gmail_target import DEFAULT_GMAIL_CONCURRENCY, GmailTarget, make_gmail_credentials
+@@ -61,7 +62,7 @@ from korgalore.gmail_target import DEFAULT_GMAIL_CONCURRENCY, GmailTarget, make_
  from korgalore.imap_target import ImapTarget
  from korgalore.jmap_target import JmapTarget
  from korgalore.lei_feed import LeiFeed
-@@ -69,7 +71,7 @@ from korgalore.maintainers import (
-     get_subsystem,
-     normalize_subsystem_name,
- )
--from korgalore.message import DEFAULT_MESSAGE_DATE, parse_headers
-+from korgalore.message import DEFAULT_MESSAGE_DATE, get_normalized_msgid, parse_headers
- from korgalore.pi_feed import PIFeed
- from korgalore.pipe_target import PipeTarget
- from korgalore.rules import DeliveryRule, evaluate_rules, parse_rules
-@@ -494,6 +496,7 @@ def get_gmail_target(
-             message_date=details.get('message_date', DEFAULT_MESSAGE_DATE),
-             never_mark_spam=details.get('never_mark_spam', False),
-             requires_modify=requires_modify,
-+            concurrency=details.get('concurrency', DEFAULT_GMAIL_CONCURRENCY),
-         )
-     except ConfigurationError as fe:
-         logger.critical('Error: %s', str(fe))
-@@ -817,6 +820,115 @@ def retry_failed_commits(
-     pi_feed.feed_unlock()
+-from korgalore.lore_feed import LoreFeed
++from korgalore.lore_feed import LoreFeed, reset_node_session_gate
+ from korgalore.maildir_target import MaildirTarget
+ from korgalore.maintainers import (
+     DEFAULT_CATCHALL_LISTS,
+@@ -107,6 +108,9 @@ MAINTAINERS_URL = 'https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linu
+ # Maximum age of cached MAINTAINERS file in seconds (24 hours)
+ MAINTAINERS_CACHE_MAX_AGE = 24 * 60 * 60
+ 
++# Maximum concurrent LoreFeed HTTP/git updates per pull
++FEED_UPDATE_MAX_WORKERS = 4
++
+ 
+ def progress_file(hide_bar: bool) -> TextIO | None:
+     """Pick the stream a progress bar should render to.
+@@ -2118,6 +2122,26 @@ def digest_history_needs(ctx: click.Context) -> dict[str, datetime]:
+     return needs
  
  
-+@dataclass
-+class PreparedCommitDelivery:
-+    """Result of main-thread commit preparation prior to remote import."""
-+
-+    raw_message: bytes | None = None
-+    msg: EmailMessage | None = None
-+    msgid: str = ''
-+    initial_labels: list[str] | None = None
-+    skip_sentinel: str | None = None
-+    prep_failed: bool = False
-+    prep_error: Exception | None = None
-+
-+
-+def prepare_commit_delivery(
-+    target: Any,
-+    feed: PIFeed,
-+    epoch: int,
-+    commit: str,
-+    labels: Sequence[str] = (),
-+    bozofilter: set[str] | None = None,
-+    rules: Sequence[DeliveryRule] | None = None,
-+) -> PreparedCommitDelivery:
-+    """Read raw commit bytes, check filters, and evaluate arrival rules."""
-+    # Skip public-inbox commits that carry no message (rm, purged, etc.)
-+    # read_commit_message raises GitError when the commit object is missing
-+    # locally (bad object), so the lookup stays inside try/except.
-+    raw_message: bytes | None = None
-+    msg: EmailMessage | None = None
++def run_feed_update(
++    feed: LeiFeed | LoreFeed,
++    keep_history_since: datetime | None,
++    cancel_event: threading.Event | None = None,
++) -> int:
++    """Invoke feed.update_feed() with digest history retention when applicable."""
++    if cancel_event is not None and cancel_event.is_set():
++        raise liblore.OperationCancelledError('Feed update cancelled')
 +    try:
-+        raw_message = feed.read_commit_message(epoch, commit)
-+        if raw_message is None:
-+            return PreparedCommitDelivery(skip_sentinel=SKIPPED_NOOP_COMMIT)
-+        target.connect()
-+        msg = parse_headers(raw_message)
-+        msgid: str = msg.get('Message-ID', '')
-+
-+        if bozofilter:
-+            from_header = msg.get('From', '')
-+            if is_bozofied(from_header, bozofilter):
-+                logger.debug('Skipping bozofied sender: %s', from_header)
-+                return PreparedCommitDelivery(raw_message=raw_message, msg=msg, skip_sentinel=SKIPPED_BOZOFILTER)
-+
-+        initial_labels = evaluate_rules(rules, msg) or None if rules else None
-+        if logger.isEnabledFor(logging.DEBUG):
-+            subject = msg_get_subject(msg) or '(no subject)'
-+            all_labels: list[str] = list(dict.fromkeys([*labels, *(initial_labels or [])]))
-+            if all_labels:
-+                logger.debug(' -> %s (labels: %s)', subject, ', '.join(all_labels))
-+            else:
-+                logger.debug(' -> %s', subject)
-+
-+        return PreparedCommitDelivery(
-+            raw_message=raw_message,
-+            msg=msg,
-+            msgid=msgid,
-+            initial_labels=initial_labels,
-+        )
-+    except (AuthenticationError, ConfigurationError):
++        if keep_history_since is not None and isinstance(feed, LoreFeed):
++            return feed.update_feed(keep_history_since=keep_history_since)
++        return feed.update_feed()
++    except (RemoteError, PublicInboxError, GitError):
 +        raise
-+    except Exception as e:
-+        return PreparedCommitDelivery(
-+            raw_message=raw_message,
-+            msg=msg,
-+            prep_failed=True,
-+            prep_error=e,
-+        )
++    except BaseException:
++        if cancel_event is not None:
++            cancel_event.set()
++        raise
 +
 +
-+def record_commit_skip(
-+    delivery_name: str,
-+    feed: PIFeed,
-+    epoch: int,
-+    commit: str,
-+    prep: PreparedCommitDelivery,
-+    was_failing: bool = False,
-+) -> str:
-+    """Record a no-op or bozofiltered commit as handled and return its sentinel."""
-+    if prep.skip_sentinel == SKIPPED_NOOP_COMMIT:
-+        logger.debug('Skipping no-op commit %s in epoch %d', commit, epoch)
-+        feed.mark_successful_delivery(delivery_name, epoch, commit, was_failing=was_failing, is_noop=True)
-+        return SKIPPED_NOOP_COMMIT
-+    feed.mark_successful_delivery(delivery_name, epoch, commit, message=prep.msg, was_failing=was_failing)
-+    return SKIPPED_BOZOFILTER
-+
-+
-+def record_commit_failure(
-+    delivery_name: str,
-+    feed: PIFeed,
-+    epoch: int,
-+    commit: str,
-+    raw_message: bytes | None,
-+    msg: EmailMessage | None,
-+    error: Exception,
-+    was_failing: bool = False,
-+) -> None:
-+    """Record a failed commit delivery attempt in feed state."""
-+    logger.debug('Failed to deliver commit %s from epoch %d: %s', commit, epoch, str(error))
-+    feed.mark_failed_delivery(delivery_name, epoch, commit)
-+    # Only save delivery info if we successfully retrieved the message
-+    # and this is not a retry of a previously failed delivery
-+    if raw_message is not None and not was_failing:
-+        feed.save_delivery_info(
-+            delivery_name,
-+            epoch,
-+            latest_commit=commit,
-+            message=msg if msg is not None else raw_message,
-+        )
-+
-+
- def deliver_commit(
-     delivery_name: str,
-     target: Any,
-@@ -846,66 +958,56 @@ def deliver_commit(
-     Returns:
-         The Message-ID of the delivered message on success, None on failure or skip.
-     """
--    # Skip public-inbox commits that carry no message (rm, purged, etc.)
--    # read_commit_message raises GitError when the commit object is missing
--    # locally (bad object), so the lookup must be inside the try/except
--    # to avoid crashing the retry loop.
--    raw_message: bytes | None = None
--    msg: EmailMessage | None = None
--    try:
--        raw_message = feed.read_commit_message(epoch, commit)
--        if raw_message is None:
--            logger.debug('Skipping no-op commit %s in epoch %d', commit, epoch)
--            feed.mark_successful_delivery(delivery_name, epoch, commit, was_failing=was_failing, is_noop=True)
--            return SKIPPED_NOOP_COMMIT
--        target.connect()
--        msg = parse_headers(raw_message)
--        msgid: str = msg.get('Message-ID', '')
--
--        # Check bozofilter before delivering
--        if bozofilter:
--            from_header = msg.get('From', '')
--            if is_bozofied(from_header, bozofilter):
--                logger.debug('Skipping bozofied sender: %s', from_header)
--                # Mark as successful to avoid retrying
--                feed.mark_successful_delivery(delivery_name, epoch, commit, message=msg, was_failing=was_failing)
--                return SKIPPED_BOZOFILTER
--
--        initial_labels: list[str] | None = None
--        if rules:
--            initial_labels = evaluate_rules(rules, msg) or None
-+    prep = prepare_commit_delivery(
-+        target,
-+        feed,
-+        epoch,
-+        commit,
-+        labels=labels,
-+        bozofilter=bozofilter,
-+        rules=rules,
-+    )
-+    if prep.skip_sentinel is not None:
-+        return record_commit_skip(delivery_name, feed, epoch, commit, prep, was_failing=was_failing)
-+    if prep.prep_failed:
-+        assert prep.prep_error is not None
-+        record_commit_failure(
-+            delivery_name,
-+            feed,
-+            epoch,
-+            commit,
-+            prep.raw_message,
-+            prep.msg,
-+            prep.prep_error,
-+            was_failing=was_failing,
-+        )
-+        return None
- 
--        if logger.isEnabledFor(logging.DEBUG):
--            subject = msg_get_subject(msg) or '(no subject)'
--            all_labels: list[str] = [*labels, *(initial_labels or [])]
--            if all_labels:
--                logger.debug(' -> %s (labels: %s)', subject, ', '.join(dict.fromkeys(all_labels)))
--            else:
--                logger.debug(' -> %s', subject)
-+    assert prep.raw_message is not None
-+    try:
-         target.import_message(
--            raw_message,
-+            prep.raw_message,
-             labels=labels,
-             feed_name=format_key_for_display(feed.feed_key),
-             delivery_name=delivery_name,
-             subfolder=subfolder,
--            initial_labels=initial_labels,
-+            initial_labels=prep.initial_labels,
-         )
--        feed.mark_successful_delivery(delivery_name, epoch, commit, message=msg, was_failing=was_failing)
--        return msgid
-+        feed.mark_successful_delivery(delivery_name, epoch, commit, message=prep.msg, was_failing=was_failing)
-+        return prep.msgid
-     except (AuthenticationError, ConfigurationError):
-         raise
-     except Exception as e:
--        logger.debug('Failed to deliver commit %s from epoch %d: %s', commit, epoch, str(e))
--        feed.mark_failed_delivery(delivery_name, epoch, commit)
--        # Only save delivery info if we successfully retrieved the message
--        # and this is not a retry of a previously failed delivery
--        if raw_message is not None and not was_failing:
--            feed.save_delivery_info(
--                delivery_name,
--                epoch,
--                latest_commit=commit,
--                message=msg if msg is not None else raw_message,
--            )
-+        record_commit_failure(
-+            delivery_name,
-+            feed,
-+            epoch,
-+            commit,
-+            prep.raw_message,
-+            prep.msg,
-+            e,
-+            was_failing=was_failing,
-+        )
-         return None
- 
- 
-@@ -2364,6 +2466,262 @@ def labels(ctx: click.Context, target: str, ids: bool = False) -> None:
-         raise click.Abort() from e
- 
- 
-+@dataclass
-+class PendingDelivery:
-+    """In-flight or buffered delivery awaiting ordered FIFO settlement."""
-+
-+    delivery_name: str
-+    feed: LeiFeed | LoreFeed
-+    epoch: int
-+    commit: str
-+    prep: PreparedCommitDelivery
-+    clean_msgid: str | None = None
-+    future: Future[Any] | None = None
-+
-+
-+def cancel_pending_futures(fifo: deque[PendingDelivery]) -> None:
-+    """Cancel any unstarted worker futures remaining in a FIFO window."""
-+    for pending in fifo:
-+        if pending.future is not None:
-+            pending.future.cancel()
-+
-+
-+class PipelineSettlementState:
-+    """Tracks ordered settlement state across a pipelined target batch."""
-+
-+    def __init__(
-+        self,
-+        changes: dict[str, int],
-+        unique_msgids: set[str],
-+        progress_update: Callable[[str], None] | None = None,
-+    ) -> None:
-+        self.changes = changes
-+        self.unique_msgids = unique_msgids
-+        self.progress_update = progress_update
-+        self.consecutive_failures = 0
-+        self.fatal_error: AuthenticationError | ConfigurationError | None = None
-+        self.halted_deliveries: set[str] = set()
-+        self.prev_dname: str | None = None
-+        self.prev_feed: LeiFeed | LoreFeed | None = None
-+
-+    def _flush_on_delivery_switch(self, dname: str, feed: LeiFeed | LoreFeed) -> None:
-+        if self.prev_dname is not None and dname != self.prev_dname and self.prev_feed is not None:
-+            self.prev_feed.flush_delivery_info(self.prev_dname)
-+        self.prev_dname = dname
-+        self.prev_feed = feed
-+
-+    def _advance_progress(self, delivery_name: str) -> None:
-+        if self.progress_update is not None:
-+            self.progress_update(delivery_name)
-+
-+    def settle(self, entry: PendingDelivery) -> None:
-+        """Settle one FIFO entry in strict chronological order."""
-+        if entry.delivery_name in self.halted_deliveries:
-+            if entry.future is not None:
-+                entry.future.cancel()
-+            return
-+
-+        prep = entry.prep
-+        if prep.skip_sentinel is not None:
-+            self._flush_on_delivery_switch(entry.delivery_name, entry.feed)
-+            record_commit_skip(entry.delivery_name, entry.feed, entry.epoch, entry.commit, prep)
-+            self._advance_progress(entry.delivery_name)
-+            return
-+
-+        if prep.prep_failed:
-+            self._flush_on_delivery_switch(entry.delivery_name, entry.feed)
-+            assert prep.prep_error is not None
-+            record_commit_failure(
-+                entry.delivery_name,
-+                entry.feed,
-+                entry.epoch,
-+                entry.commit,
-+                prep.raw_message,
-+                prep.msg,
-+                prep.prep_error,
-+            )
-+            entry.feed.flush_delivery_info(entry.delivery_name)
-+            self.consecutive_failures += 1
-+            self._advance_progress(entry.delivery_name)
-+            return
-+
-+        assert entry.future is not None
-+        if entry.future.cancelled():
-+            self.halted_deliveries.add(entry.delivery_name)
-+            return
-+
-+        try:
-+            entry.future.result()
-+        except (AuthenticationError, ConfigurationError) as e:
-+            if self.fatal_error is None:
-+                self.fatal_error = e
-+            self.halted_deliveries.add(entry.delivery_name)
-+            return
-+        except Exception as e:
-+            self._flush_on_delivery_switch(entry.delivery_name, entry.feed)
-+            record_commit_failure(
-+                entry.delivery_name,
-+                entry.feed,
-+                entry.epoch,
-+                entry.commit,
-+                prep.raw_message,
-+                prep.msg,
-+                e,
-+            )
-+            entry.feed.flush_delivery_info(entry.delivery_name)
-+            self.consecutive_failures += 1
-+            self._advance_progress(entry.delivery_name)
-+            return
-+
-+        self._flush_on_delivery_switch(entry.delivery_name, entry.feed)
-+        entry.feed.mark_successful_delivery(entry.delivery_name, entry.epoch, entry.commit, message=prep.msg)
-+        self.consecutive_failures = 0
-+        self.changes[entry.delivery_name] = self.changes.get(entry.delivery_name, 0) + 1
-+        if prep.msgid:
-+            self.unique_msgids.add(prep.msgid)
-+        self._advance_progress(entry.delivery_name)
-+
-+    def drain_while(
-+        self,
-+        fifo: deque[PendingDelivery],
-+        predicate: Callable[[], bool],
-+        target_name: str,
-+    ) -> bool:
-+        """Settle FIFO head entries while ``predicate()`` holds.
-+
-+        Returns True when dispatch must abort due to a fatal error or
-+        repeated delivery failures.
-+        """
-+        while fifo and predicate() and self.fatal_error is None and self.consecutive_failures < 5:
-+            self.settle(fifo.popleft())
-+        if self.fatal_error is not None or self.consecutive_failures >= 5:
-+            cancel_pending_futures(fifo)
-+            if self.consecutive_failures >= 5 and self.fatal_error is None:
-+                logger.error('Aborting deliveries to target "%s" due to repeated failures.', target_name)
-+            return True
-+        return False
-+
-+
-+def deliver_target_pipelined(
-+    ctx: click.Context,
-+    target_name: str,
-+    run_list: Sequence[tuple[str, Any, LeiFeed | LoreFeed, int, str, list[str], str | None]],
-+    concurrency: int,
-+    changes: dict[str, int],
-+    unique_msgids: set[str],
-+    failed_targets: dict[str, Exception],
-+    status_callback: Callable[[str], None] | None,
-+    progress_update: Callable[[str], None] | None = None,
-+) -> None:
-+    """Pipeline target imports with a bounded, strictly ordered FIFO sliding window."""
-+    bozo_set: set[str] = ctx.obj.get('bozofilter', set())
-+    state = PipelineSettlementState(changes, unique_msgids, progress_update=progress_update)
-+    fifo: deque[PendingDelivery] = deque()
-+    dispatched_dname: str | None = None
-+
-+    with ThreadPoolExecutor(max_workers=concurrency) as executor:
-+        try:
-+            for dname, target, feed, epoch, commit, labels, subfolder in run_list:
-+                if state.drain_while(fifo, lambda: len(fifo) >= concurrency, target_name):
-+                    break
-+
-+                if dname != dispatched_dname:
-+                    if status_callback:
-+                        status_callback(f'Delivering {format_key_for_display(dname)}...')
-+                    dispatched_dname = dname
-+
-+                rules = get_rules_for_delivery(ctx, dname, target_name)
-+                try:
-+                    prep = prepare_commit_delivery(
-+                        target,
-+                        feed,
-+                        epoch,
-+                        commit,
-+                        labels=labels,
-+                        bozofilter=bozo_set,
-+                        rules=rules,
-+                    )
-+                except (AuthenticationError, ConfigurationError) as e:
-+                    state.fatal_error = e
-+                    break
-+
-+                if prep.skip_sentinel is None and not prep.prep_failed:
-+                    translate_fn = getattr(target, 'translate_labels', None)
-+                    if callable(translate_fn):
-+                        try:
-+                            if labels:
-+                                translate_fn(labels)
-+                            if prep.initial_labels:
-+                                translate_fn(prep.initial_labels)
-+                        except (AuthenticationError, ConfigurationError) as e:
-+                            state.fatal_error = e
-+                            break
-+                        except Exception as e:
-+                            prep.prep_failed = True
-+                            prep.prep_error = e
-+
-+                clean_msgid: str | None = None
-+                if prep.skip_sentinel is None and not prep.prep_failed and prep.msg is not None:
-+                    clean_msgid = get_normalized_msgid(prep.msg)
-+                    if clean_msgid is not None and state.drain_while(
-+                        fifo,
-+                        lambda: any(pending.clean_msgid == clean_msgid for pending in fifo),
-+                        target_name,
-+                    ):
-+                        break
-+
-+                future: Future[Any] | None = None
-+                if prep.skip_sentinel is None and not prep.prep_failed:
-+                    assert prep.raw_message is not None
-+                    future = executor.submit(
-+                        target.import_message,
-+                        prep.raw_message,
-+                        labels=labels,
-+                        feed_name=format_key_for_display(feed.feed_key),
-+                        delivery_name=dname,
-+                        subfolder=subfolder,
-+                        initial_labels=prep.initial_labels,
-+                    )
-+
-+                fifo.append(
-+                    PendingDelivery(
-+                        delivery_name=dname,
-+                        feed=feed,
-+                        epoch=epoch,
-+                        commit=commit,
-+                        prep=prep,
-+                        clean_msgid=clean_msgid,
-+                        future=future,
-+                    )
-+                )
-+
-+            aborted = state.fatal_error is not None or state.consecutive_failures >= 5
-+            if aborted:
-+                cancel_pending_futures(fifo)
-+            while fifo:
-+                state.settle(fifo.popleft())
-+                if not aborted and (state.fatal_error is not None or state.consecutive_failures >= 5):
-+                    aborted = True
-+                    if state.consecutive_failures >= 5 and state.fatal_error is None and fifo:
-+                        logger.error('Aborting deliveries to target "%s" due to repeated failures.', target_name)
-+                    cancel_pending_futures(fifo)
-+        except BaseException:
-+            cancel_pending_futures(fifo)
-+            while fifo:
-+                head = fifo.popleft()
-+                if head.delivery_name in state.halted_deliveries:
-+                    continue
-+                if head.future is not None and (not head.future.done() or head.future.cancelled()):
-+                    state.halted_deliveries.add(head.delivery_name)
-+                    continue
-+                state.settle(head)
-+            raise
-+
-+    if state.fatal_error is not None:
-+        logger.error("Failed delivering for target '%s': %s", target_name, state.fatal_error)
-+        failed_targets[target_name] = state.fatal_error
-+
-+
- def run_locked_pull(
+ def update_all_feeds(
      ctx: click.Context,
-     no_update: bool,
-@@ -2487,66 +2845,97 @@ def run_locked_pull(
-         for _, _, feed, _, _, _, _ in run_list:
-             unique_feeds[id(feed)] = feed
+     status_callback: Callable[[str], None] | None = None,
+@@ -2137,30 +2161,115 @@ def update_all_feeds(
+     if status_callback:
+         status_callback('Querying feeds...')
  
--        with (
--            ExitStack() as stack,
--            click.progressbar(
--                run_list,
--                label='Delivering to ' + target_name,
--                show_pos=True,
--                item_show_func=lambda x: (x is not None and format_key_for_display(x[0])) or None,
--                file=progress_file(ctx.obj['hide_bar']),
--            ) as bar,
--        ):
-+        active_target = target_service if target_service is not None else run_list[0][1]
-+        raw_concurrency = getattr(active_target, 'concurrency', 1)
-+        target_concurrency = (
-+            raw_concurrency if isinstance(raw_concurrency, int) and not isinstance(raw_concurrency, bool) else 1
-+        )
-+        use_pipelining = target_concurrency > 1 and len(run_list) > 1
-+
-+        with ExitStack() as stack:
-             for feed in unique_feeds.values():
-                 stack.enter_context(feed.batch_delivery_updates())
- 
--            # We bail on a target if we have more than 5 consecutive failures
--            consecutive_failures = 0
--            prev_dname: str | None = None
--            prev_feed: LeiFeed | LoreFeed | None = None
--            for dname, target, feed, epoch, commit, labels, subfolder in bar:
--                if dname != prev_dname:
--                    if prev_feed is not None and prev_dname is not None:
--                        prev_feed.flush_delivery_info(prev_dname)
--                    if status_callback:
--                        status_callback(f'Delivering {format_key_for_display(dname)}...')
--                    prev_dname = dname
--                    prev_feed = feed
--                if consecutive_failures >= 5:
--                    logger.error('Aborting deliveries to target "%s" due to repeated failures.', target_name)
--                    break
--                rules = get_rules_for_delivery(ctx, dname, target_name)
--                msgid: str | None = None
--                with record_target_failure(failed_targets, target_name, 'delivering'):
--                    msgid = deliver_commit(
--                        dname,
--                        target,
--                        feed,
--                        epoch,
--                        commit,
--                        labels,
--                        was_failing=False,
--                        bozofilter=bozo_set,
--                        subfolder=subfolder,
--                        rules=rules,
-+            if use_pipelining:
-+
-+                def show_pipelined_delivery(item: str | None) -> str | None:
-+                    if item is None:
-+                        return None
-+                    return format_key_for_display(item)
-+
-+                with click.progressbar(
-+                    length=len(run_list),
-+                    label='Delivering to ' + target_name,
-+                    show_pos=True,
-+                    item_show_func=show_pipelined_delivery,
-+                    file=progress_file(ctx.obj['hide_bar']),
-+                ) as pipelined_bar:
-+                    deliver_target_pipelined(
-+                        ctx=ctx,
-+                        target_name=target_name,
-+                        run_list=run_list,
-+                        concurrency=target_concurrency,
-+                        changes=changes,
-+                        unique_msgids=unique_msgids,
-+                        failed_targets=failed_targets,
-+                        status_callback=status_callback,
-+                        progress_update=lambda dname: pipelined_bar.update(1, dname),
-                     )
--                if target_name in failed_targets:
--                    break
--
--                if msgid is None:
--                    feed.flush_delivery_info(dname)
--                    consecutive_failures += 1
--                    continue
--                if msgid in (SKIPPED_BOZOFILTER, SKIPPED_NOOP_COMMIT):
--                    # Filtered or no-op commit - not a failure, just skip
--                    continue
--
--                consecutive_failures = 0
--                if dname not in changes:
--                    changes[dname] = 0
--                changes[dname] += 1
--                if msgid:
--                    unique_msgids.add(msgid)
-+            else:
-+                with click.progressbar(
-+                    run_list,
-+                    label='Delivering to ' + target_name,
-+                    show_pos=True,
-+                    item_show_func=lambda x: (x is not None and format_key_for_display(x[0])) or None,
-+                    file=progress_file(ctx.obj['hide_bar']),
-+                ) as bar:
-+                    # We bail on a target if we have more than 5 consecutive failures
-+                    consecutive_failures = 0
-+                    prev_dname: str | None = None
-+                    prev_feed: LeiFeed | LoreFeed | None = None
-+                    for dname, target, feed, epoch, commit, labels, subfolder in bar:
-+                        if dname != prev_dname:
-+                            if prev_feed is not None and prev_dname is not None:
-+                                prev_feed.flush_delivery_info(prev_dname)
-+                            if status_callback:
-+                                status_callback(f'Delivering {format_key_for_display(dname)}...')
-+                            prev_dname = dname
-+                            prev_feed = feed
-+                        if consecutive_failures >= 5:
-+                            logger.error('Aborting deliveries to target "%s" due to repeated failures.', target_name)
-+                            break
-+                        rules = get_rules_for_delivery(ctx, dname, target_name)
-+                        msgid: str | None = None
-+                        with record_target_failure(failed_targets, target_name, 'delivering'):
-+                            msgid = deliver_commit(
-+                                dname,
-+                                target,
-+                                feed,
-+                                epoch,
-+                                commit,
-+                                labels,
-+                                was_failing=False,
-+                                bozofilter=bozo_set,
-+                                subfolder=subfolder,
-+                                rules=rules,
-+                            )
-+                        if target_name in failed_targets:
-+                            break
-+
-+                        if msgid is None:
-+                            feed.flush_delivery_info(dname)
-+                            consecutive_failures += 1
-+                            continue
-+                        if msgid in (SKIPPED_BOZOFILTER, SKIPPED_NOOP_COMMIT):
-+                            # Filtered or no-op commit - not a failure, just skip
-+                            continue
-+
-+                        consecutive_failures = 0
-+                        if dname not in changes:
-+                            changes[dname] = 0
-+                        changes[dname] += 1
-+                        if msgid:
-+                            unique_msgids.add(msgid)
- 
-     if digest_names:
-         sent = run_due_digests(ctx, digest_names, status_callback=status_callback, failed_targets=failed_targets)
-diff --git a/src/korgalore/gmail_target.py b/src/korgalore/gmail_target.py
-index 1d2056d..f6d9c8f 100644
---- a/src/korgalore/gmail_target.py
-+++ b/src/korgalore/gmail_target.py
-@@ -23,6 +23,8 @@ logger = logging.getLogger('korgalore')
- 
- # Number of built-in retries for googleapiclient HttpRequest.execute()
- GMAIL_NUM_RETRIES = 3
-+DEFAULT_GMAIL_CONCURRENCY = 2
-+MAX_GMAIL_CONCURRENCY = 4
- 
- 
- class ThreadSafeCredentials(BaseCredentials):
-@@ -145,6 +147,7 @@ class GmailTarget:
-         message_date: str = DEFAULT_MESSAGE_DATE,
-         never_mark_spam: object = False,
-         requires_modify: bool = False,
-+        concurrency: object = DEFAULT_GMAIL_CONCURRENCY,
-     ) -> None:
-         """Initialize a GmailTarget instance.
- 
-@@ -161,6 +164,10 @@ class GmailTarget:
-             requires_modify: Whether initial-arrival rules or ``initial_labels``
-                 require ``gmail.modify`` scope to search and relabel
-                 existing messages.
-+            concurrency: Maximum number of concurrent upload requests allowed
-+                when pipelining pull deliveries (1 to 4). Typed as object
-+                because it comes straight from the config file and is checked
-+                here.
- 
-         Raises:
-             ConfigurationError: If an option has the wrong value.
-@@ -174,6 +181,15 @@ class GmailTarget:
-             raise ConfigurationError(f"Gmail target '{identifier}': 'never_mark_spam' must be a boolean.")
-         self.never_mark_spam = never_mark_spam
-         self.requires_modify = requires_modify
-+        if isinstance(concurrency, bool) or not isinstance(concurrency, int):
-+            raise ConfigurationError(
-+                f"Gmail target '{identifier}': 'concurrency' must be an integer between 1 and {MAX_GMAIL_CONCURRENCY}."
-+            )
-+        if concurrency < 1 or concurrency > MAX_GMAIL_CONCURRENCY:
-+            raise ConfigurationError(
-+                f"Gmail target '{identifier}': 'concurrency' must be between 1 and {MAX_GMAIL_CONCURRENCY}."
-+            )
-+        self.concurrency: int = concurrency
-         self.service: Resource | None = None
-         self._pending_service: Resource | None = None
-         self._owner_thread_id: int | None = None
-diff --git a/src/korgalore/message.py b/src/korgalore/message.py
-index d19b10d..a1e407e 100644
---- a/src/korgalore/message.py
-+++ b/src/korgalore/message.py
-@@ -1,5 +1,6 @@
- """Raw email message wrapper with lazy parsing and common operations."""
- 
-+import contextlib
- from datetime import UTC, datetime
- from email.message import EmailMessage
- from email.parser import BytesHeaderParser
-@@ -63,6 +64,39 @@ def parse_headers(raw: bytes) -> EmailMessage:
-     return msg
- 
- 
-+def _extract_header_msgid(hdrs: EmailMessage) -> str | None:
-+    """Extract raw Message-ID header, keeping angle brackets when well-formed."""
-+    # get_clean_msgid() pulls the ID out of the angle brackets, so a header
-+    # carrying a trailing comment (Gnus writes those) yields the ID alone
-+    # instead of the whole header value. Our callers search on the bracketed
-+    # form, so put the brackets back.
-+    msgid = get_clean_msgid(hdrs)
-+    if msgid:
-+        return f'<{msgid}>'
-+    # No brackets to extract from. The header is malformed, but it still
-+    # identifies the message, so fall back to the bare value rather than
-+    # giving up and letting the duplicate check be skipped. Deliberately
-+    # not wrapped in brackets: the IMAP and JMAP lookups match on the
-+    # header as written, so invented brackets would stop matching the very
-+    # message we are looking for.
-+    raw: object = hdrs.get('Message-ID')
-+    if raw and isinstance(raw, str) and raw.strip():
-+        return raw.strip()
-+    return None
-+
-+
-+def _strip_msgid_brackets(msgid: str | None) -> str | None:
-+    """Strip surrounding whitespace and angle brackets from a Message-ID string."""
-+    if msgid is None:
-+        return None
-+    return msgid.strip().strip('<>').strip() or None
-+
-+
-+def get_normalized_msgid(hdrs: EmailMessage) -> str | None:
-+    """Extract the normalized, unbracketed Message-ID value from parsed headers."""
-+    return _strip_msgid_brackets(_extract_header_msgid(hdrs))
-+
-+
- class RawMessage:
-     """Wrapper for raw email bytes with lazy parsing.
- 
-@@ -128,38 +162,14 @@ class RawMessage:
-         """
-         if not self._message_id_extracted:
-             self._message_id_extracted = True
+-    with click.progressbar(
+-        feeds.keys(),
+-        label='Updating feeds',
+-        show_pos=True,
+-        item_show_func=lambda x: format_key_for_display((x in feeds and str(feeds[x].feed_url)) or x),
+-        file=progress_file(ctx.obj['hide_bar']),
+-    ) as bar:
+-        for feed_key in bar:
+-            if status_callback:
+-                status_callback(f'Querying {format_key_for_display(feed_key)}...')
+-            feed = feeds[feed_key]
 -            try:
--                # get_clean_msgid() pulls the ID out of the angle brackets,
--                # so a header carrying a trailing comment (Gnus writes
--                # those) yields the ID alone instead of the whole header
--                # value. Our callers search on the bracketed form, so put
--                # the brackets back.
--                hdrs = self.headers
--                msgid = get_clean_msgid(hdrs)
--                if msgid:
--                    self._message_id = f'<{msgid}>'
+-                if feed_key in history_needs and isinstance(feed, LoreFeed):
+-                    status = feed.update_feed(keep_history_since=history_needs[feed_key])
 -                else:
--                    # No brackets to extract from. The header is malformed,
--                    # but it still identifies the message, so fall back to
--                    # the bare value rather than giving up and letting the
--                    # duplicate check be skipped. Deliberately not wrapped
--                    # in brackets: the IMAP and JMAP lookups match on the
--                    # header as written, so invented brackets would stop
--                    # matching the very message we are looking for.
--                    raw: object = hdrs.get('Message-ID')
--                    if raw and isinstance(raw, str) and raw.strip():
--                        self._message_id = raw.strip()
--            except Exception:
--                # If parsing fails, leave message_id as None
--                pass
-+            with contextlib.suppress(Exception):
-+                self._message_id = _extract_header_msgid(self.headers)
-         return self._message_id
- 
-     @property
-     def bare_message_id(self) -> str | None:
-         """Return the Message-ID without angle brackets, or None if there is none."""
--        if self.message_id is None:
--            return None
--        return self.message_id.strip('<>').strip() or None
-+        return _strip_msgid_brackets(self.message_id)
- 
-     def delivery_date(self, message_date: str) -> datetime | None:
-         """Return the date a target should store, as an aware UTC datetime.
-diff --git a/tests/test_gmail_target.py b/tests/test_gmail_target.py
-index f4cfc5c..80f08c9 100644
---- a/tests/test_gmail_target.py
-+++ b/tests/test_gmail_target.py
-@@ -12,6 +12,7 @@ from googleapiclient.errors import HttpError  # type: ignore[import-untyped]
- 
- from korgalore import AuthenticationError, ConfigurationError, InsufficientScopesError, RemoteError
- from korgalore.gmail_target import (
-+    DEFAULT_GMAIL_CONCURRENCY,
-     MODIFY_SCOPES,
-     SCOPES,
-     GmailTarget,
-@@ -469,6 +470,26 @@ class TestMakeGmailCredentials:
-         assert not has_gmail_scopes(SCOPES, MODIFY_SCOPES)
- 
- 
-+class TestGmailConcurrencyConfig:
-+    """Tests for Gmail target concurrency validation."""
+-                    status = feed.update_feed()
+-            except (RemoteError, PublicInboxError, GitError) as e:
+-                logger.warning('Failed to update %s: %s', feed_key, e)
+-                failed_feeds.append(feed_key)
+-                continue
+-            if status & feed.STATUS_UPDATED:
+-                updated_feeds.append(feed_key)
+-            if status & feed.STATUS_INITIALIZED:
+-                initialized_feeds.append(feed_key)
++    all_keys = list(feeds.keys())
++    lore_keys = [k for k in all_keys if isinstance(feeds[k], LoreFeed)]
++    other_keys = [k for k in all_keys if not isinstance(feeds[k], LoreFeed)]
++    outcomes: dict[str, tuple[int | None, Exception | None]] = {}
 +
-+    def test_valid_concurrency_values(self) -> None:
-+        target, creds = make_target()
-+        assert target.concurrency == DEFAULT_GMAIL_CONCURRENCY == 2
-+        for val in range(1, 5):
-+            assert GmailTarget('g1', creds=creds, concurrency=val).concurrency == val
++    def show_feed(item: str | None) -> str | None:
++        if item is None:
++            return None
++        return format_key_for_display((item in feeds and str(feeds[item].feed_url)) or item)
 +
-+    @pytest.mark.parametrize(
-+        'bad_value',
-+        [None, True, False, 0, 5, '2', 2.0, [2]],
-+        ids=['none', 'bool-true', 'bool-false', 'zero', 'above-max', 'str', 'float', 'list'],
-+    )
-+    def test_invalid_concurrency_raises_configuration_error(self, bad_value: Any) -> None:
-+        _, creds = make_target()
-+        with pytest.raises(ConfigurationError, match='concurrency'):
-+            GmailTarget('g1', creds=creds, concurrency=bad_value)
++    if len(lore_keys) > 1:
++        unique_nodes: list[Any] = []
++        seen_node_ids: set[int] = set()
++        for feed_key in lore_keys:
++            node = getattr(feeds[feed_key], 'lore_node', None)
++            if node is not None and id(node) not in seen_node_ids:
++                seen_node_ids.add(id(node))
++                unique_nodes.append(node)
 +
++        for node in unique_nodes:
++            reset_node_session_gate(node)
++            probe_fn = getattr(node, 'probe_origins', None)
++            origins = getattr(node, 'origins', None)
++            if (
++                callable(probe_fn)
++                and isinstance(origins, Sequence)
++                and not isinstance(origins, (str, bytes))
++                and len(origins) > 1
++            ):
++                probe_fn()
 +
- class TestGmailTargetDedupAndScopes:
-     """Tests for intra-pull dedup cache and scope handling."""
++        with click.progressbar(
++            length=len(all_keys),
++            label='Updating feeds',
++            show_pos=True,
++            item_show_func=show_feed,
++            file=progress_file(ctx.obj['hide_bar']),
++        ) as parallel_bar:
++            for feed_key in other_keys:
++                if status_callback:
++                    status_callback(f'Querying {format_key_for_display(feed_key)}...')
++                try:
++                    outcomes[feed_key] = (run_feed_update(feeds[feed_key], history_needs.get(feed_key)), None)
++                except (RemoteError, PublicInboxError, GitError) as e:
++                    outcomes[feed_key] = (None, e)
++                parallel_bar.update(1, feed_key)
++
++            cancel_event = threading.Event()
++            with ThreadPoolExecutor(max_workers=min(FEED_UPDATE_MAX_WORKERS, len(lore_keys))) as executor:
++                future_to_key = {
++                    executor.submit(run_feed_update, feeds[k], history_needs.get(k), cancel_event): k for k in lore_keys
++                }
++                try:
++                    for future in as_completed(future_to_key):
++                        feed_key = future_to_key[future]
++                        if status_callback:
++                            status_callback(f'Querying {format_key_for_display(feed_key)}...')
++                        try:
++                            outcomes[feed_key] = (future.result(), None)
++                        except (RemoteError, PublicInboxError, GitError) as e:
++                            outcomes[feed_key] = (None, e)
++                        parallel_bar.update(1, feed_key)
++                except BaseException as exc:
++                    cancel_event.set()
++                    for future in future_to_key:
++                        future.cancel()
++                    if isinstance(exc, KeyboardInterrupt):
++                        ctx_nodes = ctx.obj.get('lore_nodes')
++                        if isinstance(ctx_nodes, Mapping):
++                            for node in ctx_nodes.values():
++                                if id(node) not in seen_node_ids:
++                                    seen_node_ids.add(id(node))
++                                    unique_nodes.append(node)
++                        for node in unique_nodes:
++                            cancel_fn = getattr(node, 'cancel_active', None)
++                            if callable(cancel_fn):
++                                with suppress(Exception):
++                                    cancel_fn()
++                    for node in unique_nodes:
++                        reset_node_session_gate(node)
++                    raise
++    else:
++        with click.progressbar(
++            all_keys,
++            label='Updating feeds',
++            show_pos=True,
++            item_show_func=show_feed,
++            file=progress_file(ctx.obj['hide_bar']),
++        ) as seq_bar:
++            for feed_key in seq_bar:
++                if status_callback:
++                    status_callback(f'Querying {format_key_for_display(feed_key)}...')
++                try:
++                    outcomes[feed_key] = (run_feed_update(feeds[feed_key], history_needs.get(feed_key)), None)
++                except (RemoteError, PublicInboxError, GitError) as e:
++                    outcomes[feed_key] = (None, e)
++
++    for feed_key in all_keys:
++        status, err = outcomes[feed_key]
++        if err is not None:
++            logger.warning('Failed to update %s: %s', feed_key, err)
++            failed_feeds.append(feed_key)
++            continue
++        assert status is not None
++        feed = feeds[feed_key]
++        if status & feed.STATUS_UPDATED:
++            updated_feeds.append(feed_key)
++        if status & feed.STATUS_INITIALIZED:
++            initialized_feeds.append(feed_key)
  
-diff --git a/tests/test_message.py b/tests/test_message.py
-index daa7b90..c2d73b7 100644
---- a/tests/test_message.py
-+++ b/tests/test_message.py
-@@ -9,7 +9,7 @@ import pytest
- from liblore.utils import get_clean_msgid, msg_get_subject
+     # Log initialization messages after progressbar completes
+     for feed_key in initialized_feeds:
+diff --git a/src/korgalore/gui.py b/src/korgalore/gui.py
+index 1ee2f8e..00a88f1 100644
+--- a/src/korgalore/gui.py
++++ b/src/korgalore/gui.py
+@@ -32,6 +32,7 @@ from korgalore.cli import (
+ # which also handles the AyatanaAppIndicator3 naming used on some systems.
+ # All four namespaces are None unless HAS_GTK is True.
+ from korgalore.gtk_compat import HAS_GTK, AppIndicator3, Gio, GLib, Gtk
++from korgalore.lore_feed import reset_node_session_gate
  
- from korgalore import ConfigurationError
--from korgalore.message import RawMessage, check_message_date, parse_headers
-+from korgalore.message import RawMessage, check_message_date, get_normalized_msgid, parse_headers
- from korgalore.rules import evaluate_rules, parse_rules
- from tests.target_helpers import DATED_MESSAGE, RECEIVED_AT, SENT_AT, UNDATED_MESSAGE
+ logger = logging.getLogger('korgalore.gui')
  
-@@ -82,12 +82,16 @@ class TestRawMessage:
-             pytest.param(b'Message-ID: <abc@example.com>\r\n\r\nBody', 'abc@example.com', id='brackets-dropped'),
-             pytest.param(b'Message-ID: bare@example.com\r\n\r\nBody', 'bare@example.com', id='bracketless'),
-             pytest.param(b'Message-ID: <>\r\n\r\nBody', None, id='empty-brackets-is-none'),
-+            pytest.param(b'Message-ID: <   > comment\r\n\r\nBody', None, id='whitespace-brackets-is-none'),
-+            pytest.param(b'Message-ID:  <foo \r\n\r\nBody', 'foo', id='unclosed-left-bracket-trimmed'),
-+            pytest.param(b'Message-ID: foo> \r\n\r\nBody', 'foo', id='unclosed-right-bracket-trimmed'),
-             pytest.param(b'From: test@example.com\r\n\r\nBody', None, id='missing-is-none'),
-         ],
-     )
-     def test_bare_message_id(self, raw: bytes, expected: str | None) -> None:
-         """The per-pull dedup caches key on the ID without brackets."""
-         assert RawMessage(raw).bare_message_id == expected
-+        assert get_normalized_msgid(parse_headers(raw)) == expected
+@@ -227,6 +228,7 @@ class KorgaloreApp:
+             except Exception as e:
+                 # Never let teardown block the exit path.
+                 logger.debug('Error shutting down LoreNode: %s', str(e))
++            reset_node_session_gate(node)
  
-     def test_parsed_property(self) -> None:
-         """Parsed property returns EmailMessage object."""
-diff --git a/tests/test_pull.py b/tests/test_pull.py
-index 255da9e..1adb236 100644
---- a/tests/test_pull.py
-+++ b/tests/test_pull.py
-@@ -10,6 +10,7 @@ failures don't count.
+     def _cancel_lore_nodes(self) -> None:
+         """Cancel in-flight LoreNode requests, leaving the nodes usable.
+@@ -244,6 +246,7 @@ class KorgaloreApp:
+             except Exception as e:
+                 # A node we cannot cancel is no reason to skip the rest.
+                 logger.debug('Error cancelling LoreNode requests: %s', str(e))
++            reset_node_session_gate(node)
  
+     def update_status(self, text: str, icon_name: str | None = None) -> None:
+         """Update UI status (thread-safe)."""
+diff --git a/src/korgalore/lore_feed.py b/src/korgalore/lore_feed.py
+index f040635..c5088f1 100644
+--- a/src/korgalore/lore_feed.py
++++ b/src/korgalore/lore_feed.py
+@@ -1,14 +1,19 @@
++import contextlib
+ import io
  import json
  import logging
 +import threading
- from collections.abc import Iterator
++import urllib.parse
++from collections.abc import Sequence
+ from datetime import UTC, datetime, timedelta
+ from gzip import GzipFile
+ from pathlib import Path
+ from typing import Any
++from weakref import WeakKeyDictionary
+ 
+ from korgalore import RemoteError, StateCorruptError, StateError, atomic_write, run_git_command
+ from korgalore.pi_feed import PIFeed
+-from liblore import LoreNode
++from liblore import LoreNode, OperationCancelledError
+ 
+ logger = logging.getLogger('korgalore')
+ 
+@@ -19,30 +24,166 @@ HISTORY_WINDOW = timedelta(weeks=1)
+ HISTORY_MAX = timedelta(days=30)
+ 
+ 
+-def _fetch_manifest(node: LoreNode, base_url: str) -> dict[str, Any]:
+-    """Fetch and parse a public-inbox manifest.
++class NodeSessionGate:
++    """Serialize initial LoreNode session/probe setup without touching private attrs."""
+ 
+-    Manifests describe the epochs a public-inbox archive is split into,
+-    which is what drives epoch mirroring. They are fetched gzipped from
+-    ``{base_url}/manifest.js.gz``.
++    def __init__(self) -> None:
++        self.init_lock = threading.Lock()
++        self.state_lock = threading.Lock()
++        self.ready = False
++        self.generation = 0
+ 
+-    Args:
+-        node: LoreNode to make the request with, giving mirror failover.
+-        base_url: Base URL of the public-inbox archive.
++
++NODE_GATES: WeakKeyDictionary[Any, NodeSessionGate] = WeakKeyDictionary()
++NODE_GATES_LOCK = threading.Lock()
++
++
++def get_node_gate(node: Any) -> NodeSessionGate | None:
++    with NODE_GATES_LOCK:
++        try:
++            gate = NODE_GATES.get(node)
++            if gate is None:
++                gate = NodeSessionGate()
++                NODE_GATES[node] = gate
++            return gate
++        except TypeError:
++            return None
++
++
++def reset_node_session_gate(node: Any) -> None:
++    """Reset the first-request session gate for a LoreNode."""
++    with NODE_GATES_LOCK:
++        try:
++            gate = NODE_GATES.get(node)
++        except TypeError:
++            return
++    if gate is not None:
++        with gate.state_lock:
++            gate.ready = False
++            gate.generation += 1
++
++
++def node_request(node: LoreNode, method: str, url: str, **kwargs: Any) -> Any:
++    """Invoke node.request(), serializing the first request on each LoreNode."""
++    gate = get_node_gate(node)
++    if gate is None:
++        return node.request(method, url, **kwargs)
++    with gate.state_lock:
++        is_ready = gate.ready
++    if not is_ready:
++        with gate.init_lock:
++            with gate.state_lock:
++                is_ready = gate.ready
++                req_gen = gate.generation
++            if not is_ready:
++                try:
++                    response = node.request(method, url, **kwargs)
++                except OperationCancelledError:
++                    with gate.state_lock:
++                        if gate.generation == req_gen:
++                            gate.ready = False
++                            gate.generation += 1
++                    raise
++                with gate.state_lock:
++                    if gate.generation == req_gen:
++                        gate.ready = True
++                return response
++    with gate.state_lock:
++        req_gen = gate.generation
++    try:
++        return node.request(method, url, **kwargs)
++    except OperationCancelledError:
++        with gate.state_lock:
++            if gate.generation == req_gen:
++                gate.ready = False
++                gate.generation += 1
++        raise
++
++
++def extract_origin(url: Any) -> str | None:
++    """Return normalized scheme://netloc for a URL string, or None."""
++    if not isinstance(url, str):
++        return None
++    parsed = urllib.parse.urlparse(url)
++    if parsed.scheme and parsed.netloc:
++        return f'{parsed.scheme.lower()}://{parsed.netloc.lower()}'
++    return None
++
++
++def current_primary_origin(node: Any, fallback_url: str) -> str | None:
++    """Return the active primary origin for a LoreNode, falling back to fallback_url."""
++    origins = getattr(node, 'origins', None)
++    if isinstance(origins, Sequence) and not isinstance(origins, (str, bytes)) and origins:
++        origin = extract_origin(origins[0])
++        if origin is not None:
++            return origin
++    return extract_origin(fallback_url)
++
++
++def extract_validator_header(response: Any, name: str) -> str | None:
++    """Extract a non-empty HTTP validator header string if present."""
++    headers = getattr(response, 'headers', None)
++    if headers is None:
++        return None
++    raw: object = headers.get(name)
++    if isinstance(raw, str):
++        cleaned = raw.strip()
++        if cleaned:
++            return cleaned
++    return None
++
++
++def fetch_manifest_conditional(
++    node: LoreNode,
++    base_url: str,
++    *,
++    etag: str | None = None,
++    last_modified: str | None = None,
++    expected_origin: str | None = None,
++) -> tuple[dict[str, Any] | None, str | None, str | None, str | None]:
++    """Fetch a public-inbox manifest with optional HTTP conditional headers.
+ 
+     Returns:
+-        The parsed manifest, mapping epoch paths to their metadata.
++        Tuple of ``(manifest, etag, last_modified, origin)``. ``manifest`` is
++        ``None`` when conditional validators were sent and the server returned
++        HTTP 304 from a matching origin.
+ 
+     Raises:
++        OperationCancelledError: If the underlying request was cancelled.
+         RemoteError: If the manifest cannot be fetched, is not valid
+             gzipped JSON, or is empty.
+     """
+     manifest_url = f'{base_url.rstrip("/")}/manifest.js.gz'
+     logger.debug('Fetching manifest from %s', manifest_url)
+ 
++    cond_headers: dict[str, str] = {}
++    if etag:
++        cond_headers['If-None-Match'] = etag
++    if last_modified:
++        cond_headers['If-Modified-Since'] = last_modified
++
+     try:
+-        response = node.request('GET', manifest_url)
++        if cond_headers:
++            response = node_request(node, 'GET', manifest_url, headers=cond_headers)
++        else:
++            response = node_request(node, 'GET', manifest_url)
++        actual_origin = extract_origin(getattr(response, 'url', None)) or extract_origin(base_url)
++        if getattr(response, 'status_code', None) == 304 and cond_headers:
++            if expected_origin is not None and actual_origin != expected_origin:
++                logger.debug(
++                    'Ignoring 304 manifest response from %s (expected validator origin %s); refetching',
++                    actual_origin,
++                    expected_origin,
++                )
++                response = node_request(node, 'GET', manifest_url)
++                actual_origin = extract_origin(getattr(response, 'url', None)) or extract_origin(base_url)
++            else:
++                new_etag = extract_validator_header(response, 'ETag') or etag
++                new_last_mod = extract_validator_header(response, 'Last-Modified') or last_modified
++                return None, new_etag, new_last_mod, actual_origin
+         response.raise_for_status()
++    except OperationCancelledError:
++        raise
+     except Exception as e:
+         raise RemoteError(f'Failed to fetch manifest from {manifest_url}: {e}') from e
+ 
+@@ -57,6 +198,35 @@ def _fetch_manifest(node: LoreNode, base_url: str) -> dict[str, Any]:
+     if not manifest:
+         raise RemoteError(f'Empty manifest from {manifest_url}')
+ 
++    return (
++        manifest,
++        extract_validator_header(response, 'ETag'),
++        extract_validator_header(response, 'Last-Modified'),
++        actual_origin,
++    )
++
++
++def _fetch_manifest(node: LoreNode, base_url: str) -> dict[str, Any]:
++    """Fetch and parse a public-inbox manifest.
++
++    Manifests describe the epochs a public-inbox archive is split into,
++    which is what drives epoch mirroring. They are fetched gzipped from
++    ``{base_url}/manifest.js.gz``.
++
++    Args:
++        node: LoreNode to make the request with, giving mirror failover.
++        base_url: Base URL of the public-inbox archive.
++
++    Returns:
++        The parsed manifest, mapping epoch paths to their metadata.
++
++    Raises:
++        OperationCancelledError: If the underlying request was cancelled.
++        RemoteError: If the manifest cannot be fetched, is not valid
++            gzipped JSON, or is empty.
++    """
++    manifest, _, _, _ = fetch_manifest_conditional(node, base_url)
++    assert manifest is not None
+     return manifest
+ 
+ 
+@@ -134,6 +304,11 @@ class LoreFeed(PIFeed):
+         """Fetch and parse the gzipped manifest from the Lore server."""
+         return _fetch_manifest(self._node, self.feed_url)
+ 
++    @property
++    def lore_node(self) -> LoreNode:
++        """Return the LoreNode used for HTTP requests on this feed."""
++        return self._node
++
+     def _git_mirror_config(self) -> dict[str, str]:
+         """Return git config dict to redirect operations to the preferred mirror.
+ 
+@@ -175,10 +350,8 @@ class LoreFeed(PIFeed):
+         if retcode != 0:
+             raise RemoteError(f'Git clone failed (exit {retcode}): {error.decode()}')
+ 
+-    def get_manifest_epochs(self) -> list[tuple[int, str, str]]:
+-        """Parse manifest to extract sorted list of (epoch, path, fingerprint) tuples."""
+-        manifest = self.get_manifest()
+-        # The keys are epoch paths, so we extract epoch numbers and paths
++    def _parse_manifest_epochs(self, manifest: dict[str, Any]) -> list[tuple[int, str, str]]:
++        """Extract sorted (epoch, path, fingerprint) tuples from a manifest."""
+         epochs: list[tuple[int, str, str]] = []
+         # The key ends in #.git, so grab the final path component and remove .git
+         for epoch_path in manifest:
+@@ -189,20 +362,82 @@ class LoreFeed(PIFeed):
+                 epochs.append((epoch_num, epoch_path, fpr))
+             except ValueError:
+                 logger.warning('Invalid epoch string: %s in %s', epoch_str, self.feed_url)
+-        # Sort epochs by their numeric value
+         epochs.sort(key=lambda x: x[0])
+         return epochs
+ 
++    def _load_manifest_meta(self) -> tuple[str | None, str | None, str | None]:
++        """Load cached manifest HTTP validators (ETag, Last-Modified, origin)."""
++        meta_file = self.feed_dir / 'manifest-meta.json'
++        if not meta_file.exists():
++            return None, None, None
++        try:
++            with meta_file.open() as mf:
++                data: object = json.load(mf)
++        except (OSError, ValueError):
++            return None, None, None
++        if not isinstance(data, dict):
++            return None, None, None
++        raw_etag: object = data.get('etag')
++        raw_last_mod: object = data.get('last_modified')
++        raw_origin: object = data.get('origin')
++        etag = raw_etag.strip() if isinstance(raw_etag, str) and raw_etag.strip() else None
++        last_mod = raw_last_mod.strip() if isinstance(raw_last_mod, str) and raw_last_mod.strip() else None
++        origin = extract_origin(raw_origin.strip()) if isinstance(raw_origin, str) and raw_origin.strip() else None
++        return etag, last_mod, origin
++
++    def _store_manifest_meta(
++        self,
++        etag: str | None,
++        last_modified: str | None,
++        origin: str | None = None,
++    ) -> None:
++        """Persist or clear cached manifest HTTP validators atomically."""
++        meta_file = self.feed_dir / 'manifest-meta.json'
++        if etag is None and last_modified is None:
++            with contextlib.suppress(OSError):
++                meta_file.unlink()
++            return
++        self.feed_dir.mkdir(parents=True, exist_ok=True)
++        payload = json.dumps({'etag': etag, 'last_modified': last_modified, 'origin': origin}, indent=2)
++        atomic_write(meta_file, payload)
++
++    def _fetch_conditional_epochs(
++        self,
++        *,
++        etag: str | None = None,
++        last_modified: str | None = None,
++        expected_origin: str | None = None,
++    ) -> tuple[list[tuple[int, str, str]] | None, str | None, str | None, str | None]:
++        """Fetch manifest conditionally and return parsed epochs plus validators and origin."""
++        manifest, new_etag, new_last_mod, origin = fetch_manifest_conditional(
++            self._node,
++            self.feed_url,
++            etag=etag,
++            last_modified=last_modified,
++            expected_origin=expected_origin,
++        )
++        if manifest is None:
++            return None, new_etag, new_last_mod, origin
++        return self._parse_manifest_epochs(manifest), new_etag, new_last_mod, origin
++
++    def get_manifest_epochs(self) -> list[tuple[int, str, str]]:
++        """Parse manifest to extract sorted list of (epoch, path, fingerprint) tuples."""
++        manifest, etag, last_mod, origin = fetch_manifest_conditional(self._node, self.feed_url)
++        assert manifest is not None
++        epochs = self._parse_manifest_epochs(manifest)
++        self.store_epochs_info(epochs)
++        self._store_manifest_meta(etag, last_mod, origin)
++        return epochs
++
+     def store_epochs_info(self, epochs: list[tuple[int, str, str]]) -> None:
+         """Record the manifest that the local epochs are now in sync with.
+ 
+         Call this only after the fetch and the clone have succeeded, so
+         that a failed update is retried on the next pull.
+         """
++        self.feed_dir.mkdir(parents=True, exist_ok=True)
+         epochs_file = self.feed_dir / 'epochs.json'
+-        epochs_info = []
+-        for enum, epath, fpr in epochs:
+-            epochs_info.append({'epoch': enum, 'path': epath, 'fpr': fpr})
++        epochs_info = [{'epoch': enum, 'path': epath, 'fpr': fpr} for enum, epath, fpr in epochs]
+         atomic_write(epochs_file, json.dumps(epochs_info, indent=2))
+ 
+     def load_epochs_info(self) -> list[tuple[int, str, str]]:
+@@ -280,7 +515,8 @@ class LoreFeed(PIFeed):
+         """
+         if not self.feed_dir.exists():
+             self.feed_dir.mkdir(parents=True, exist_ok=True)
+-        epochs = self.get_manifest_epochs()
++        epochs, _, _, _ = self._fetch_conditional_epochs()
++        assert epochs is not None
+         epoch, _, _ = epochs[-1]
+         self.clone_epoch(epoch)
+         self.save_feed_state(epoch=epoch, success=True)
+@@ -309,9 +545,28 @@ class LoreFeed(PIFeed):
+     def _update_epochs(self, feed_state: dict[str, Any], keep_history_since: datetime | None) -> int:
+         """Fetch and clone what the remote manifest has that we lack."""
+         local_epoch_info = self.load_epochs_info()
+-        remote_epoch_info = self.get_manifest_epochs()
++        cached_etag, cached_last_mod, cached_origin = self._load_manifest_meta()
++        primary_origin = current_primary_origin(self._node, self.feed_url)
++        send_etag: str | None = None
++        send_last_mod: str | None = None
++        send_expected_origin: str | None = None
++        if local_epoch_info and cached_origin is not None and primary_origin == cached_origin:
++            send_etag = cached_etag
++            send_last_mod = cached_last_mod
++            send_expected_origin = cached_origin
++        remote_epoch_info, new_etag, new_last_mod, response_origin = self._fetch_conditional_epochs(
++            etag=send_etag,
++            last_modified=send_last_mod,
++            expected_origin=send_expected_origin,
++        )
++        if remote_epoch_info is None:
++            logger.debug('Manifest not modified (304) for feed: %s', self.feed_dir)
++            if new_etag != cached_etag or new_last_mod != cached_last_mod or response_origin != cached_origin:
++                self._store_manifest_meta(new_etag, new_last_mod, response_origin)
++            return self.STATUS_NOCHANGE
+         if local_epoch_info == remote_epoch_info:
+             logger.debug('No new epochs found for feed: %s', self.feed_dir)
++            self._store_manifest_meta(new_etag, new_last_mod, response_origin)
+             return self.STATUS_NOCHANGE
+ 
+         # What is our highest epoch?
+@@ -330,6 +585,7 @@ class LoreFeed(PIFeed):
+         if highest_local_epoch == highest_remote_epoch:
+             logger.debug('No new epochs detected for feed %s', self.feed_dir)
+             self.store_epochs_info(remote_epoch_info)
++            self._store_manifest_meta(new_etag, new_last_mod, response_origin)
+             return self.STATUS_UPDATED if updated else self.STATUS_NOCHANGE
+ 
+         # In theory, we could have more than one new epoch, for example if
+@@ -342,4 +598,5 @@ class LoreFeed(PIFeed):
+         self.clone_epoch(epoch=highest_remote_epoch, shallow=False)
+         self.save_feed_state(epoch=highest_remote_epoch, success=True)
+         self.store_epochs_info(remote_epoch_info)
++        self._store_manifest_meta(new_etag, new_last_mod, response_origin)
+         return self.STATUS_UPDATED
+diff --git a/tests/test_digest_history.py b/tests/test_digest_history.py
+index 844f966..e5f91a8 100644
+--- a/tests/test_digest_history.py
++++ b/tests/test_digest_history.py
+@@ -95,7 +95,11 @@ class TestFetchEpoch:
+         with (
+             patch.object(feed, 'load_feed_state', return_value={'epochs': {'0': {}}}),
+             patch.object(feed, 'load_epochs_info', return_value=[(0, '/lkml/git/0.git', 'old')]),
+-            patch.object(feed, 'get_manifest_epochs', return_value=[(0, '/lkml/git/0.git', 'new')]),
++            patch.object(
++                feed,
++                '_fetch_conditional_epochs',
++                return_value=([(0, '/lkml/git/0.git', 'new')], None, None, None),
++            ),
+             patch.object(feed, 'feed_updated', return_value=True),
+             patch.object(feed, 'save_feed_state'),
+             patch.object(feed, 'store_epochs_info'),
+diff --git a/tests/test_gui.py b/tests/test_gui.py
+index 19097cb..975a36d 100644
+--- a/tests/test_gui.py
++++ b/tests/test_gui.py
+@@ -365,21 +365,46 @@ class TestSyncRescheduleAfterCancel:
+         assert app.next_sync_time == pytest.approx(time.time() + 300, abs=5)
+         assert not any(s.startswith('Error:') for s in statuses)
+ 
++    def test_cancel_lore_nodes_resets_session_gate_after_cancel_active(self, tmp_path: Path) -> None:
++        """_cancel_lore_nodes calls node.cancel_active() before reset_node_session_gate(node)."""
++        events: list[str] = []
++        node = _mock_node()
++        node.cancel_active.side_effect = lambda: events.append('cancel_active')
++        app = make_app(
++            nodes={'https://lore.kernel.org': node}, stop_event=MagicMock(), cfgpath=tmp_path / 'korgalore.toml'
++        )
++
++        with patch(
++            'korgalore.gui.reset_node_session_gate', side_effect=lambda _n: events.append('reset')
++        ) as mock_reset:
++            app._cancel_lore_nodes()
++
++        mock_reset.assert_called_once_with(node)
++        node.cancel_active.assert_called_once_with()
++        assert events == ['cancel_active', 'reset']
++
+ 
+ class TestQuitStillShutsDown:
+     """quit() keeps using the terminal shutdown(), not cancel_active()."""
+ 
+     def test_shutdown_used_on_quit(self, tmp_path: Path) -> None:
++        events: list[str] = []
+         node = _mock_node()
++        node.shutdown.side_effect = lambda: events.append('shutdown')
+         app = make_app(
+             nodes={'https://lore.kernel.org': node}, stop_event=MagicMock(), cfgpath=tmp_path / 'korgalore.toml'
+         )
+ 
+-        with patch('korgalore.gui.Gtk'):
++        with (
++            patch('korgalore.gui.Gtk'),
++            patch('korgalore.gui.reset_node_session_gate', side_effect=lambda _n: events.append('reset')) as mock_reset,
++        ):
+             app.quit()
+ 
++        mock_reset.assert_called_once_with(node)
+         node.shutdown.assert_called_once_with()
+         node.cancel_active.assert_not_called()
++        assert events == ['shutdown', 'reset']
+ 
+ 
+ class TestTargetCanReauthenticate:
+diff --git a/tests/test_lore_manifest.py b/tests/test_lore_manifest.py
+index 44b81dc..debe501 100644
+--- a/tests/test_lore_manifest.py
++++ b/tests/test_lore_manifest.py
+@@ -8,14 +8,19 @@ let a corrupt gzip escape as BadGzipFile and returned an empty dict for
+ an empty manifest.
+ """
+ 
++import json
+ import re
++import threading
+ from pathlib import Path
+-from unittest.mock import MagicMock
++from typing import Any
++from unittest.mock import MagicMock, patch
+ 
+ import pytest
++import requests
+ 
+ from korgalore import RemoteError
+-from korgalore.lore_feed import LoreFeed
++from korgalore.lore_feed import LoreFeed, get_node_gate, reset_node_session_gate
++from liblore import LoreNode, OperationCancelledError
+ from tests.feed_helpers import gzipped_response, manifest_response
+ 
+ 
+@@ -93,3 +98,470 @@ class TestGetManifest:
+             RemoteError, match=re.escape('Failed to fetch manifest from https://lore.kernel.org/lkml/manifest')
+         ):
+             feed.get_manifest()
++
++
++def validator_manifest_response(
++    manifest_data: dict[str, Any],
++    *,
++    etag: str | None = None,
++    last_modified: str | None = None,
++    url: str | None = None,
++) -> MagicMock:
++    """Build a mock 200 OK manifest response with optional HTTP validators."""
++    response = manifest_response(manifest_data)
++    response.status_code = 200
++    if url is not None:
++        response.url = url
++    headers: dict[str, str] = {}
++    if etag is not None:
++        headers['ETag'] = etag
++    if last_modified is not None:
++        headers['Last-Modified'] = last_modified
++    response.headers = headers
++    return response
++
++
++def not_modified_response(
++    *,
++    etag: str | None = None,
++    last_modified: str | None = None,
++    url: str | None = None,
++) -> MagicMock:
++    """Build a mock 304 Not Modified response with an empty body."""
++    response = MagicMock()
++    response.status_code = 304
++    response.content = b''
++    if url is not None:
++        response.url = url
++    headers: dict[str, str] = {}
++    if etag is not None:
++        headers['ETag'] = etag
++    if last_modified is not None:
++        headers['Last-Modified'] = last_modified
++    response.headers = headers
++    return response
++
++
++class TestConditionalManifestCaching:
++    """Conditional manifest GETs and deferred epochs/validator commits."""
++
++    _DEFAULT_MANIFEST: dict[str, Any] = {'/lkml/git/0.git': {'fingerprint': 'aaa'}}
++
++    @staticmethod
++    def _init_and_sync_feed(feed: LoreFeed) -> None:
++        """Run init_feed + first update_feed so epochs.json and manifest-meta.json are seeded."""
++        with (
++            patch.object(feed, 'clone_epoch'),
++            patch.object(feed, 'fetch_epoch'),
++            patch.object(feed, 'feed_updated', return_value=False),
++            patch.object(feed, 'get_top_commit', return_value='a' * 40),
++        ):
++            assert feed.update_feed() == feed.STATUS_INITIALIZED
++            assert feed.update_feed() == feed.STATUS_NOCHANGE
++
++    def _make_cached_feed(
++        self,
++        tmp_path: Path,
++        *,
++        sync: bool = True,
++        etag: str | None = '"v1"',
++        last_modified: str | None = None,
++        url: str | None = None,
++    ) -> tuple[Path, LoreFeed, MagicMock]:
++        feed_dir = tmp_path / 'lkml'
++        resp = validator_manifest_response(
++            self._DEFAULT_MANIFEST,
++            etag=etag,
++            last_modified=last_modified,
++            url=url,
++        )
++        feed, mock_node = _make_feed(feed_dir, resp)
++        if sync:
++            self._init_and_sync_feed(feed)
++            mock_node.request.reset_mock()
++        return feed_dir, feed, mock_node
++
++    @staticmethod
++    def _read_meta(feed_dir: Path) -> dict[str, Any]:
++        meta: dict[str, Any] = json.loads((feed_dir / 'manifest-meta.json').read_text())
++        return meta
++
++    def test_init_feed_leaves_epochs_and_validators_unrecorded_until_first_update(self, tmp_path: Path) -> None:
++        """init_feed sends unconditional GET and defers epochs/validators until first update."""
++        feed_dir, feed, mock_node = self._make_cached_feed(
++            tmp_path, sync=False, last_modified='Mon, 01 Jan 2024 00:00:00 GMT'
++        )
++
++        with (
++            patch.object(feed, 'clone_epoch') as mock_clone,
++            patch.object(feed, 'get_top_commit', return_value='a' * 40),
++        ):
++            feed.init_feed()
++
++        mock_clone.assert_called_once_with(0)
++        mock_node.request.assert_called_once_with('GET', 'https://lore.kernel.org/lkml/manifest.js.gz')
++        assert not (feed_dir / 'epochs.json').exists()
++        assert not (feed_dir / 'manifest-meta.json').exists()
++
++        # First update_feed fetches unconditionally and commits epochs.json + manifest-meta.json
++        with (
++            patch.object(feed, 'fetch_epoch') as mock_fetch,
++            patch.object(feed, 'feed_updated', return_value=False),
++            patch.object(feed, 'get_top_commit', return_value='a' * 40),
++        ):
++            assert feed.update_feed() == feed.STATUS_NOCHANGE
++
++        mock_fetch.assert_called_once_with(0, None)
++        assert (feed_dir / 'epochs.json').exists()
++        assert self._read_meta(feed_dir) == {
++            'etag': '"v1"',
++            'last_modified': 'Mon, 01 Jan 2024 00:00:00 GMT',
++            'origin': 'https://lore.kernel.org',
++        }
++
++    def test_init_feed_does_not_commit_metadata_when_clone_fails(self, tmp_path: Path) -> None:
++        """If initial clone fails, neither epochs.json nor manifest-meta.json is committed."""
++        feed_dir, feed, _mock_node = self._make_cached_feed(
++            tmp_path, sync=False, last_modified='Mon, 01 Jan 2024 00:00:00 GMT'
++        )
++
++        with patch.object(feed, 'clone_epoch', side_effect=RemoteError('clone failed')):
++            with pytest.raises(RemoteError, match='clone failed'):
++                feed.init_feed()
++
++        assert not (feed_dir / 'epochs.json').exists()
++        assert not (feed_dir / 'manifest-meta.json').exists()
++
++    def test_update_feed_304_short_circuits_and_rotates_validators(self, tmp_path: Path) -> None:
++        """HTTP 304 skips gzip decode and git ops while persisting rotated validators."""
++        feed_dir, feed, mock_node = self._make_cached_feed(tmp_path, last_modified='Mon, 01 Jan 2024 00:00:00 GMT')
++        mock_node.request.return_value = not_modified_response(etag='"v2"')
++        with (
++            patch.object(feed, 'fetch_epoch') as mock_fetch,
++            patch.object(feed, 'clone_epoch') as mock_clone,
++        ):
++            status = feed.update_feed()
++
++        assert status == feed.STATUS_NOCHANGE
++        mock_fetch.assert_not_called()
++        mock_clone.assert_not_called()
++        mock_node.request.assert_called_once_with(
++            'GET',
++            'https://lore.kernel.org/lkml/manifest.js.gz',
++            headers={'If-None-Match': '"v1"', 'If-Modified-Since': 'Mon, 01 Jan 2024 00:00:00 GMT'},
++        )
++        assert self._read_meta(feed_dir) == {
++            'etag': '"v2"',
++            'last_modified': 'Mon, 01 Jan 2024 00:00:00 GMT',
++            'origin': 'https://lore.kernel.org',
++        }
++
++    def test_update_feed_unchanged_200_clears_missing_validators(self, tmp_path: Path) -> None:
++        """Unchanged 200 manifest returns STATUS_NOCHANGE without git fetch and drops absent validators."""
++        feed_dir, feed, mock_node = self._make_cached_feed(tmp_path)
++        assert (feed_dir / 'manifest-meta.json').exists()
++
++        mock_node.request.return_value = validator_manifest_response(self._DEFAULT_MANIFEST)
++        with patch.object(feed, 'fetch_epoch') as mock_fetch:
++            status = feed.update_feed()
++
++        assert status == feed.STATUS_NOCHANGE
++        mock_fetch.assert_not_called()
++        assert not (feed_dir / 'manifest-meta.json').exists()
++
++    def test_update_feed_defers_epochs_and_meta_until_fetch_and_clone_succeed(self, tmp_path: Path) -> None:
++        """Failure in fetch_epoch or subsequent clone_epoch keeps prior epochs.json and validators."""
++        feed_dir, feed, mock_node = self._make_cached_feed(tmp_path)
++
++        new_manifest = {
++            '/lkml/git/0.git': {'fingerprint': 'bbb'},
++            '/lkml/git/1.git': {'fingerprint': 'ccc'},
++        }
++        mock_node.request.return_value = validator_manifest_response(new_manifest, etag='"v2"')
++
++        # Failure during fetch_epoch preserves old validators and epochs.
++        with patch.object(feed, 'fetch_epoch', side_effect=RemoteError('fetch failed')):
++            with pytest.raises(RemoteError, match='fetch failed'):
++                feed.update_feed()
++        assert feed.load_epochs_info() == [(0, '/lkml/git/0.git', 'aaa')]
++        assert self._read_meta(feed_dir)['etag'] == '"v1"'
++
++        # fetch_epoch succeeds, but cloning epoch 1 fails: still keep old epochs and validators.
++        with (
++            patch.object(feed, 'fetch_epoch'),
++            patch.object(feed, 'feed_updated', return_value=True),
++            patch.object(feed, 'get_top_commit', return_value='b' * 40),
++            patch.object(feed, 'clone_epoch', side_effect=RemoteError('clone 1 failed')),
++        ):
++            with pytest.raises(RemoteError, match='clone 1 failed'):
++                feed.update_feed()
++        assert feed.load_epochs_info() == [(0, '/lkml/git/0.git', 'aaa')]
++        assert self._read_meta(feed_dir)['etag'] == '"v1"'
++
++        # Retry succeeds: epochs.json and manifest-meta.json advance together.
++        with (
++            patch.object(feed, 'fetch_epoch'),
++            patch.object(feed, 'feed_updated', return_value=False),
++            patch.object(feed, 'get_top_commit', return_value='b' * 40),
++            patch.object(feed, 'clone_epoch') as mock_clone,
++        ):
++            status = feed.update_feed()
++        assert status == feed.STATUS_UPDATED
++        mock_clone.assert_called_once_with(epoch=1, shallow=False)
++        assert feed.load_epochs_info() == [(0, '/lkml/git/0.git', 'bbb'), (1, '/lkml/git/1.git', 'ccc')]
++        assert self._read_meta(feed_dir)['etag'] == '"v2"'
++
++    @pytest.mark.parametrize('corrupt_content', ['not valid json{', '["list", "not", "dict"]'])
++    def test_corrupt_manifest_meta_falls_back_to_unconditional_get(self, tmp_path: Path, corrupt_content: str) -> None:
++        """Corrupt or wrong-typed manifest-meta.json falls back cleanly to unconditional GET."""
++        feed_dir, feed, mock_node = self._make_cached_feed(tmp_path)
++
++        (feed_dir / 'manifest-meta.json').write_text(corrupt_content)
++        mock_node.request.return_value = validator_manifest_response(self._DEFAULT_MANIFEST, etag='"v2"')
++
++        status = feed.update_feed()
++
++        assert status == feed.STATUS_NOCHANGE
++        mock_node.request.assert_called_once_with('GET', 'https://lore.kernel.org/lkml/manifest.js.gz')
++        assert self._read_meta(feed_dir)['etag'] == '"v2"'
++
++    @pytest.mark.parametrize('op', ['get_manifest', 'update_feed'])
++    def test_operation_cancelled_error_not_wrapped_as_remote_error(self, tmp_path: Path, op: str) -> None:
++        """liblore.OperationCancelledError propagates directly instead of becoming RemoteError."""
++        _, feed, mock_node = self._make_cached_feed(tmp_path, sync=(op == 'update_feed'))
++
++        mock_node.request.side_effect = OperationCancelledError('Request cancelled')
++        with pytest.raises(OperationCancelledError, match='Request cancelled'):
++            if op == 'get_manifest':
++                feed.get_manifest()
++            else:
++                feed.update_feed()
++
++    def test_update_feed_skips_validators_when_primary_origin_changes_or_missing_origin(self, tmp_path: Path) -> None:
++        """Primary origin change or legacy meta without origin triggers unconditional GET."""
++        feed_dir, feed, mock_node = self._make_cached_feed(
++            tmp_path, sync=False, url='https://lore.kernel.org/lkml/manifest.js.gz'
++        )
++        mock_node.origins = ['https://lore.kernel.org']
++        self._init_and_sync_feed(feed)
++
++        # Switch active primary origin to a mirror: must skip primary's cached ETag.
++        mock_node.request.reset_mock()
++        mock_node.origins = ['https://mirror.example.org', 'https://lore.kernel.org']
++        mock_node.request.return_value = validator_manifest_response(
++            self._DEFAULT_MANIFEST,
++            etag='"mirror-v1"',
++            url='https://mirror.example.org/lkml/manifest.js.gz',
++        )
++        assert feed.update_feed() == feed.STATUS_NOCHANGE
++        mock_node.request.assert_called_once_with('GET', 'https://lore.kernel.org/lkml/manifest.js.gz')
++        assert self._read_meta(feed_dir) == {
++            'etag': '"mirror-v1"',
++            'last_modified': None,
++            'origin': 'https://mirror.example.org',
++        }
++
++        # Legacy manifest-meta.json missing 'origin' must also force unconditional GET once.
++        (feed_dir / 'manifest-meta.json').write_text(json.dumps({'etag': '"legacy"', 'last_modified': None}))
++        mock_node.request.reset_mock()
++        mock_node.request.return_value = validator_manifest_response(
++            self._DEFAULT_MANIFEST,
++            etag='"mirror-v2"',
++            url='https://mirror.example.org/lkml/manifest.js.gz',
++        )
++        assert feed.update_feed() == feed.STATUS_NOCHANGE
++        mock_node.request.assert_called_once_with('GET', 'https://lore.kernel.org/lkml/manifest.js.gz')
++        assert self._read_meta(feed_dir)['origin'] == 'https://mirror.example.org'
++
++    def test_update_feed_304_from_different_origin_falls_back_to_unconditional_get(self, tmp_path: Path) -> None:
++        """A 304 served after failover to a different origin is discarded and refetched unconditionally."""
++        feed_dir, feed, mock_node = self._make_cached_feed(
++            tmp_path, sync=False, url='https://lore.kernel.org/lkml/manifest.js.gz'
++        )
++        mock_node.origins = ['https://lore.kernel.org']
++        self._init_and_sync_feed(feed)
++
++        updated_manifest = {'/lkml/git/0.git': {'fingerprint': 'bbb'}}
++        mock_node.request.reset_mock()
++        mock_node.request.side_effect = [
++            not_modified_response(etag='"bogus"', url='https://mirror.example.org/lkml/manifest.js.gz'),
++            validator_manifest_response(
++                updated_manifest,
++                etag='"mirror-v2"',
++                url='https://mirror.example.org/lkml/manifest.js.gz',
++            ),
++        ]
++        with (
++            patch.object(feed, 'fetch_epoch') as mock_fetch,
++            patch.object(feed, 'feed_updated', return_value=True),
++            patch.object(feed, 'save_feed_state'),
++        ):
++            status = feed.update_feed()
++
++        assert status == feed.STATUS_UPDATED
++        mock_fetch.assert_called_once_with(0, None)
++        assert mock_node.request.call_args_list == [
++            (('GET', 'https://lore.kernel.org/lkml/manifest.js.gz'), {'headers': {'If-None-Match': '"v1"'}}),
++            (('GET', 'https://lore.kernel.org/lkml/manifest.js.gz'), {}),
++        ]
++        assert self._read_meta(feed_dir) == {
++            'etag': '"mirror-v2"',
++            'last_modified': None,
++            'origin': 'https://mirror.example.org',
++        }
++
++    def test_get_manifest_epochs_updates_and_clears_manifest_meta(self, tmp_path: Path) -> None:
++        """get_manifest_epochs keeps manifest-meta.json in sync with epochs.json."""
++        feed_dir, feed, mock_node = self._make_cached_feed(
++            tmp_path,
++            sync=False,
++            last_modified='Mon, 01 Jan 2024 00:00:00 GMT',
++            url='https://lore.kernel.org/lkml/manifest.js.gz',
++        )
++
++        epochs = feed.get_manifest_epochs()
++
++        assert epochs == [(0, '/lkml/git/0.git', 'aaa')]
++        assert feed.load_epochs_info() == epochs
++        assert self._read_meta(feed_dir) == {
++            'etag': '"v1"',
++            'last_modified': 'Mon, 01 Jan 2024 00:00:00 GMT',
++            'origin': 'https://lore.kernel.org',
++        }
++
++        mock_node.request.return_value = validator_manifest_response(self._DEFAULT_MANIFEST)
++        feed.get_manifest_epochs()
++        assert not (feed_dir / 'manifest-meta.json').exists()
++
++    def test_concurrent_first_manifest_fetch_serializes_session_setup_and_resets_after_cancel(
++        self, tmp_path: Path
++    ) -> None:
++        """Shared LoreNode serializes first request to create one Session, then runs concurrently."""
++        from concurrent.futures import ThreadPoolExecutor
++
++        node = LoreNode('https://lore.kernel.org/all')
++        feed_a = LoreFeed('lkml', tmp_path / 'lkml', 'https://lore.kernel.org/lkml', lore_node=node)
++        feed_b = LoreFeed('netdev', tmp_path / 'netdev', 'https://lore.kernel.org/netdev', lore_node=node)
++        manifest = {'/lkml/git/0.git': {'fingerprint': 'aaa'}}
++
++        real_session_cls = requests.Session
++        lock = threading.Lock()
++        sessions_created = 0
++        in_flight = 0
++        max_in_flight = 0
++        first_entered = threading.Event()
++        second_barrier: threading.Barrier | None = None
++
++        def tracked_session() -> requests.Session:
++            nonlocal sessions_created
++            with lock:
++                sessions_created += 1
++            return real_session_cls()
++
++        def fake_session_request(_self: requests.Session, _method: str, url: str, **_kwargs: Any) -> MagicMock:
++            nonlocal in_flight, max_in_flight
++            with lock:
++                in_flight += 1
++                max_in_flight = max(max_in_flight, in_flight)
++                is_first = not first_entered.is_set()
++                first_entered.set()
++            try:
++                if is_first:
++                    # Yield slightly so a concurrent caller hits the gate lock if unserialized.
++                    threading.Event().wait(0.02)
++                if second_barrier is not None:
++                    second_barrier.wait()
++                return validator_manifest_response(manifest, url=url)
++            finally:
++                with lock:
++                    in_flight -= 1
++
++        with (
++            patch.object(real_session_cls, 'request', fake_session_request),
++            patch('liblore.node.requests.Session', side_effect=tracked_session),
++        ):
++            start_barrier = threading.Barrier(2, timeout=2.0)
++
++            def fetch_start(target: LoreFeed) -> dict[str, Any]:
++                start_barrier.wait()
++                return target.get_manifest()
++
++            with ThreadPoolExecutor(max_workers=2) as pool:
++                res_a, res_b = list(pool.map(fetch_start, [feed_a, feed_b]))
++
++            assert res_a == manifest
++            assert res_b == manifest
++            assert sessions_created == 1
++            assert max_in_flight == 1
++
++            # Subsequent requests run concurrently without serializing behind the gate lock.
++            max_in_flight = 0
++            second_barrier = threading.Barrier(2, timeout=2.0)
++            with ThreadPoolExecutor(max_workers=2) as pool:
++                res_a2, res_b2 = list(pool.map(lambda target: target.get_manifest(), [feed_a, feed_b]))
++            assert res_a2 == manifest
++            assert res_b2 == manifest
++            assert max_in_flight == 2
++            assert sessions_created == 1
++
++            # Cancelling resets the session gate so the next request creates a new session cleanly.
++            second_barrier = None
++            node.cancel_active()
++            reset_node_session_gate(node)
++            assert feed_a.get_manifest() == manifest
++            assert sessions_created == 2
++
++
++def test_reset_node_session_gate_does_not_block_and_ignores_stale_completion() -> None:
++    """reset_node_session_gate returns while initial request is blocked and prevents stale ready=True."""
++    from korgalore.lore_feed import node_request
++
++    class BlockingNode:
++        def __init__(self) -> None:
++            self.first_entered = threading.Event()
++            self.release_first = threading.Event()
++            self.calls = 0
++
++        def request(self, _method: str, _url: str, **_kwargs: Any) -> str:
++            self.calls += 1
++            if self.calls == 1:
++                self.first_entered.set()
++                assert self.release_first.wait(timeout=5.0)
++                return 'stale-response'
++            return 'fresh-response'
++
++    node: Any = BlockingNode()
++    gate = get_node_gate(node)
++    assert gate is not None
++
++    results: list[str] = []
++
++    def worker() -> None:
++        results.append(node_request(node, 'GET', 'https://lore.kernel.org/lkml/manifest.js.gz'))
++
++    t = threading.Thread(target=worker)
++    t.start()
++    assert node.first_entered.wait(timeout=5.0)
++
++    # Must return immediately without waiting for the blocked initial request.
++    reset_done = threading.Event()
++
++    def do_reset() -> None:
++        reset_node_session_gate(node)
++        reset_done.set()
++
++    rt = threading.Thread(target=do_reset)
++    rt.start()
++    assert reset_done.wait(timeout=1.0)
++    rt.join(timeout=1.0)
++
++    node.release_first.set()
++    t.join(timeout=5.0)
++
++    assert results == ['stale-response']
++    assert gate.ready is False
++    assert gate.generation == 1
++
++    fresh = node_request(node, 'GET', 'https://lore.kernel.org/lkml/manifest.js.gz')
++    assert fresh == 'fresh-response'
++    assert gate.ready is True
+diff --git a/tests/test_pull.py b/tests/test_pull.py
+index 1adb236..876aa8e 100644
+--- a/tests/test_pull.py
++++ b/tests/test_pull.py
+@@ -11,7 +11,7 @@ failures don't count.
+ import json
+ import logging
+ import threading
+-from collections.abc import Iterator
++from collections.abc import Iterator, Mapping
  from datetime import UTC, datetime
  from pathlib import Path
-@@ -19,6 +20,7 @@ from unittest.mock import MagicMock, patch
- import click
- import pytest
- from click.testing import CliRunner
-+from google.auth.credentials import Credentials as BaseCredentials
- from google.auth.exceptions import TransportError
- 
- from korgalore import (
-@@ -41,6 +43,7 @@ from korgalore.cli import (
-     run_locked_pull,
+ from typing import Any
+@@ -31,8 +31,10 @@ from korgalore import (
+     RemoteError,
+     StateError,
+     atomic_write,
++    make_lore_node,
+ )
+ from korgalore.cli import (
++    FEED_UPDATE_MAX_WORKERS,
+     SKIPPED_NOOP_COMMIT,
+     check_rule_labels,
+     deliver_commit,
+@@ -44,9 +46,11 @@ from korgalore.cli import (
      update_all_feeds,
  )
-+from korgalore.gmail_target import GmailTarget
+ from korgalore.gmail_target import GmailTarget
++from korgalore.lei_feed import LeiFeed
  from korgalore.lore_feed import LoreFeed
  from korgalore.maildir_target import MaildirTarget
  from korgalore.pi_feed import PIFeed
-@@ -929,3 +932,453 @@ class TestRunLockedPullBatching:
-         assert write.call_count == 1
-         info = json.loads((repo.feed_dir / 'korgalore.d-lkml.info').read_text())
-         assert info['epochs']['0']['last'] == commits[-1]
++from liblore import LoreNode, OperationCancelledError
+ from tests.conftest import make_pi_feed
+ from tests.digest_helpers import DAILY, InboxRepo, make_ctx
+ 
+@@ -63,6 +67,7 @@ def _make_feed(feed_key: str, status: int = PIFeed.STATUS_UPDATED, error: Except
+     feed = MagicMock(spec=LoreFeed)
+     feed.feed_key = feed_key
+     feed.feed_url = f'https://example.com/{feed_key}'
++    feed.lore_node = MagicMock()
+     if error is not None:
+         feed.update_feed.side_effect = error
+     else:
+@@ -76,7 +81,7 @@ def _make_feed(feed_key: str, status: int = PIFeed.STATUS_UPDATED, error: Except
+ 
+ 
+ def _make_obj(
+-    feeds: dict[str, MagicMock], with_deliveries: bool = True, labels: list[str] | None = None
++    feeds: Mapping[str, Any], with_deliveries: bool = True, labels: list[str] | None = None
+ ) -> dict[str, Any]:
+     """Build ctx.obj with one delivery per feed, all to the same target."""
+     target = MagicMock()
+@@ -1382,3 +1387,261 @@ class TestRunLockedPullPipelinedGmail:
+         assert not (repo.feed_dir / 'korgalore.d-lkml.failed').exists()
+         next_info = json.loads((repo_next.feed_dir / 'korgalore.d-next.info').read_text())
+         assert next_info['epochs']['0']['last'] == next_commits[1]
 +
 +
-+def make_gmail_target(identifier: str = 'g1', concurrency: int = 3) -> GmailTarget:
-+    creds = MagicMock(spec=BaseCredentials)
-+    creds.valid = True
-+    creds.token = 'test-token'
-+    target = GmailTarget(identifier, creds=creds, concurrency=concurrency)
-+    target._label_map = {'INBOX': 'INBOX', 'MyLabel': 'Label_123'}
-+    target.service = MagicMock()
-+    return target
++class TestUpdateAllFeedsParallel:
++    """Bounded parallel LoreFeed updates in update_all_feeds()."""
 +
++    @staticmethod
++    def _make_lore_feeds(tmp_path: Path, count: int, node: LoreNode) -> dict[str, LoreFeed]:
++        return {
++            f'lore-{i}': LoreFeed(
++                f'lore-{i}', tmp_path / f'lore-{i}', f'https://lore.kernel.org/list-{i}', lore_node=node
++            )
++            for i in range(count)
++        }
 +
-+def _setup_pipelined_gmail_pull(
-+    tmp_path: Path,
-+    messages: list[tuple[bytes, datetime, str]] | int,
-+    *,
-+    concurrency: int = 3,
-+    prefix: str = 'msg',
-+    bozofilter: set[str] | None = None,
-+) -> tuple[InboxRepo, list[str], PIFeed, GmailTarget, click.Context]:
-+    """Create a repo/feed/GmailTarget/ctx bundle seeded at commits[1] for pipelined pull tests."""
-+    when = datetime(2026, 1, 15, 12, 0, tzinfo=UTC)
-+    raw_items = (
-+        [
-+            (f'Subject: Msg {i}\nMessage-ID: <{prefix}{i}@example.com>\n\nBody\n'.encode(), when, 'm')
-+            for i in range(messages)
-+        ]
-+        if isinstance(messages, int)
-+        else messages
-+    )
-+    repo = InboxRepo(tmp_path / 'lkml')
-+    commits = repo.add_many(raw_items)
-+    feed = make_pi_feed(repo.feed_dir, key='lkml', highest_epoch=None, top_commit=None, subject=None)
-+    feed.save_delivery_info('d-lkml', 0, latest_commit=commits[1])
-+    target = make_gmail_target(concurrency=concurrency)
-+    obj: dict[str, Any] = {
-+        'config': {'deliveries': {'d-lkml': {}}, 'targets': {'g1': {'type': 'gmail', 'concurrency': concurrency}}},
-+        'feeds': {'lkml': feed},
-+        'deliveries': {'d-lkml': (feed, target, ['INBOX'], None)},
-+        'targets': {'g1': target},
-+        'hide_bar': True,
-+    }
-+    if bozofilter is not None:
-+        obj['bozofilter'] = bozofilter
-+    return repo, commits, feed, target, make_ctx(obj)
-+
-+
-+class TestRunLockedPullPipelinedGmail:
-+    """run_locked_pull() pipelines Gmail imports with strict FIFO non-loss invariants."""
-+
-+    def test_concurrency_one_uses_sequential_deliver_commit(self, tmp_path: Path) -> None:
-+        _, _, feed, target, ctx = _setup_pipelined_gmail_pull(
-+            tmp_path, 4, concurrency=1, prefix='seq', bozofilter=set()
-+        )
-+
-+        feed.feed_lock()
-+        try:
-+            with (
-+                patch('korgalore.cli.deliver_commit', wraps=deliver_commit) as spy_deliver,
-+                patch.object(target, 'import_message', return_value={'id': 'ok'}),
-+            ):
-+                changes, _, _ = run_locked_pull(ctx, no_update=True, force=True)
-+        finally:
-+            feed.feed_unlock()
-+
-+        assert changes == {'d-lkml': 2}
-+        assert spy_deliver.call_count == 2
-+
-+    def test_pipelined_gmail_executes_concurrently_up_to_limit(self, tmp_path: Path) -> None:
-+        # Also leave 'bozofilter' omitted from ctx.obj to cover the default-empty fallback.
-+        repo, commits, feed, target, ctx = _setup_pipelined_gmail_pull(tmp_path, 7, concurrency=3, prefix='conc')
-+        assert 'bozofilter' not in ctx.obj
-+
++    def test_parallel_lore_updates_bounded_to_max_workers(self) -> None:
++        """More than FEED_UPDATE_MAX_WORKERS LoreFeeds run in parallel, capped at 4 workers."""
++        assert FEED_UPDATE_MAX_WORKERS == 4
 +        lock = threading.Lock()
 +        active = 0
-+        peak_active = 0
-+        seen = 0
-+        barrier = threading.Barrier(3)
++        max_active = 0
++        entered = 0
++        barrier = threading.Barrier(FEED_UPDATE_MAX_WORKERS, timeout=2.0)
 +
-+        def fake_import(*_args: Any, **_kwargs: Any) -> dict[str, str]:
-+            nonlocal active, peak_active, seen
++        def slow_update() -> int:
++            nonlocal active, max_active, entered
 +            with lock:
-+                seen += 1
-+                idx = seen
++                idx = entered
++                entered += 1
 +                active += 1
-+                peak_active = max(peak_active, active)
++                max_active = max(max_active, active)
 +            try:
-+                if idx <= 3:
-+                    barrier.wait(timeout=5.0)
-+                return {'id': f'msg-{idx}'}
++                if idx < FEED_UPDATE_MAX_WORKERS:
++                    barrier.wait()
++                return PIFeed.STATUS_UPDATED
 +            finally:
 +                with lock:
 +                    active -= 1
 +
-+        feed.feed_lock()
-+        try:
-+            with patch.object(target, 'import_message', side_effect=fake_import):
-+                changes, msgids, failed_targets = run_locked_pull(ctx, no_update=True, force=True)
-+        finally:
-+            feed.feed_unlock()
++        feeds = {f'lore-{i}': _make_feed(f'lore-{i}') for i in range(6)}
++        for feed in feeds.values():
++            feed.update_feed.side_effect = slow_update
 +
-+        assert changes == {'d-lkml': 5}
-+        assert len(msgids) == 5
-+        assert failed_targets == {}
-+        assert peak_active == 3
-+        info = json.loads((repo.feed_dir / 'korgalore.d-lkml.info').read_text())
-+        assert info['epochs']['0']['last'] == commits[-1]
++        ctx = make_ctx(_make_obj(feeds))
++        updated, initialized = update_all_feeds(ctx)
 +
-+    def test_pipelined_gmail_settles_info_in_strict_chronological_order(self, tmp_path: Path) -> None:
-+        _, commits, feed, target, ctx = _setup_pipelined_gmail_pull(
-+            tmp_path, 5, concurrency=2, prefix='ord', bozofilter=set()
++        assert max_active == FEED_UPDATE_MAX_WORKERS
++        assert updated == [f'lore-{i}' for i in range(6)]
++        assert initialized == []
++        assert ctx.obj['failed_feeds'] == []
++
++    def test_parallel_results_preserve_feed_insertion_order(self) -> None:
++        """updated_feeds, initialized_feeds, and failed_feeds follow feeds.keys() regardless of finish order."""
++        delta_done = threading.Event()
++        gamma_done = threading.Event()
++        beta_done = threading.Event()
++
++        def alpha_update() -> int:
++            assert beta_done.wait(timeout=2.0)
++            return PIFeed.STATUS_UPDATED
++
++        def beta_update() -> int:
++            assert delta_done.wait(timeout=2.0)
++            assert gamma_done.wait(timeout=2.0)
++            beta_done.set()
++            return PIFeed.STATUS_INITIALIZED
++
++        def gamma_update() -> int:
++            gamma_done.set()
++            raise RemoteError('gamma failed')
++
++        def delta_update() -> int:
++            delta_done.set()
++            return PIFeed.STATUS_UPDATED | PIFeed.STATUS_INITIALIZED
++
++        side_effects: dict[str, Any] = {
++            'alpha': alpha_update,
++            'beta': beta_update,
++            'gamma': gamma_update,
++            'delta': delta_update,
++        }
++        feeds = {name: _make_feed(name) for name in side_effects}
++        for name, fn in side_effects.items():
++            feeds[name].update_feed.side_effect = fn
++
++        ctx = make_ctx(_make_obj(feeds))
++        updated, initialized = update_all_feeds(ctx)
++
++        assert updated == ['alpha', 'delta']
++        assert initialized == ['beta', 'delta']
++        assert ctx.obj['failed_feeds'] == ['gamma']
++
++    @pytest.mark.parametrize('exc', [RemoteError('net'), PublicInboxError('pi'), GitError('git')])
++    def test_parallel_failures_recorded_in_feed_order(self, exc: Exception) -> None:
++        """All handled feed exceptions are caught per feed and placed in failed_feeds in config order."""
++        feeds = {
++            'first': _make_feed('first', PIFeed.STATUS_UPDATED),
++            'mid': _make_feed('mid', error=exc),
++            'last': _make_feed('last', PIFeed.STATUS_NOCHANGE),
++        }
++        ctx = make_ctx(_make_obj(feeds))
++        updated, initialized = update_all_feeds(ctx)
++
++        assert updated == ['first']
++        assert initialized == []
++        assert ctx.obj['failed_feeds'] == ['mid']
++
++    def test_mixed_lore_and_lei_runs_lei_and_callbacks_on_main_thread(self, tmp_path: Path) -> None:
++        """Multi-origin LoreNodes probe on main thread before workers; LeiFeed and callbacks stay on main thread."""
++        main_tid = threading.get_ident()
++        call_log: list[tuple[str, str, int]] = []
++        callback_tids: list[int] = []
++        log_lock = threading.Lock()
++
++        node_a = LoreNode('https://lore.kernel.org/all', fallback_urls=['https://mirror.example.org'])
++        node_b = LoreNode('https://lore.kernel.org/netdev', fallback_urls=['https://mirror.example.org'])
++        lore_a = LoreFeed('lore-a', tmp_path / 'a', 'https://lore.kernel.org/lkml', lore_node=node_a)
++        lore_b = LoreFeed('lore-b', tmp_path / 'b', 'https://lore.kernel.org/netdev', lore_node=node_b)
++        lei = MagicMock(
++            spec=LeiFeed,
++            feed_key='lei-local',
++            feed_url='lei:///tmp/lei-local',
++            STATUS_UPDATED=PIFeed.STATUS_UPDATED,
++            STATUS_INITIALIZED=PIFeed.STATUS_INITIALIZED,
++            STATUS_NOCHANGE=PIFeed.STATUS_NOCHANGE,
 +        )
 +
-+        c3_finished = threading.Event()
-+        recorded_commits: list[str] = []
-+        recorded_before_c2_returned: list[str] | None = None
-+        orig_mark = feed.mark_successful_delivery
++        def record(name: str, kind: str) -> int:
++            tid = threading.get_ident()
++            with log_lock:
++                call_log.append((name, kind, tid))
++            return PIFeed.STATUS_UPDATED
 +
-+        def spy_mark(delivery_name: str, epoch: int, commit: str, **kwargs: Any) -> None:
-+            recorded_commits.append(commit)
-+            orig_mark(delivery_name, epoch, commit, **kwargs)
++        lei.update_feed.side_effect = lambda: record('lei-local', 'update')
++        ctx = make_ctx(_make_obj({'lore-a': lore_a, 'lei-local': lei, 'lore-b': lore_b}, with_deliveries=False))
++        with (
++            patch.object(node_a, 'probe_origins', side_effect=lambda: record('lore-a', 'probe')),
++            patch.object(node_b, 'probe_origins', side_effect=lambda: record('lore-b', 'probe')),
++            patch.object(LoreFeed, 'update_feed', autospec=True, side_effect=lambda s: record(s.feed_key, 'update')),
++        ):
++            updated, _ = update_all_feeds(ctx, status_callback=lambda _msg: callback_tids.append(threading.get_ident()))
 +
-+        def fake_import(raw_msg: bytes, **_kwargs: Any) -> dict[str, str]:
-+            nonlocal recorded_before_c2_returned
-+            if b'<ord2@example.com>' in raw_msg:
-+                assert c3_finished.wait(timeout=5.0)
-+                recorded_before_c2_returned = list(recorded_commits)
-+                return {'id': 'm2'}
-+            if b'<ord3@example.com>' in raw_msg:
-+                c3_finished.set()
-+                return {'id': 'm3'}
-+            return {'id': 'm4'}
++        assert updated == ['lore-a', 'lei-local', 'lore-b']
++        assert all(tid == main_tid for tid in callback_tids)
++        assert ('lei-local', 'update', main_tid) in call_log
 +
-+        feed.feed_lock()
-+        try:
-+            with (
-+                patch.object(target, 'import_message', side_effect=fake_import),
-+                patch.object(feed, 'mark_successful_delivery', side_effect=spy_mark),
-+            ):
-+                changes, _, failed_targets = run_locked_pull(ctx, no_update=True, force=True)
-+        finally:
-+            feed.feed_unlock()
++        probe_indices = [i for i, (_, kind, _) in enumerate(call_log) if kind == 'probe']
++        lore_indices = [i for i, (n, kind, _) in enumerate(call_log) if kind == 'update' and n.startswith('lore-')]
++        assert len(probe_indices) == 2
++        assert all(call_log[i][2] == main_tid for i in probe_indices)
++        assert max(probe_indices) < min(lore_indices)
++        assert all(call_log[i][2] != main_tid for i in lore_indices)
 +
-+        assert changes == {'d-lkml': 3}
-+        assert failed_targets == {}
-+        assert recorded_before_c2_returned == []
-+        assert recorded_commits == commits[2:]
-+
-+    def test_pipelined_gmail_drains_fifo_for_duplicate_normalized_msgid(self, tmp_path: Path) -> None:
-+        when = datetime(2026, 1, 15, 12, 0, tzinfo=UTC)
-+        _, commits, feed, target, ctx = _setup_pipelined_gmail_pull(
-+            tmp_path,
-+            [
-+                (b'Subject: Seed 0\nMessage-ID: <seed0@example.com>\n\nSeed 0\n', when, 'm'),
-+                (b'Subject: Seed 1\nMessage-ID: <seed1@example.com>\n\nSeed 1\n', when, 'm'),
-+                (b'Subject: First\nMessage-ID: <dup@example.com>\n\nShared\n', when, 'm'),
-+                (b'Subject: Second\nMessage-ID: <dup@example.com> (gnus comment)\n\nShared\n', when, 'm'),
-+                (b'Subject: Third\nMessage-ID: <unique@example.com>\n\nOther\n', when, 'm'),
-+            ],
-+            concurrency=4,
-+            bozofilter=set(),
-+        )
-+        mock_service: Any = target.service
-+        mock_import = mock_service.users().messages().import_
-+        mock_import.return_value.execute.return_value = {'id': 'gmail-1'}
-+
-+        settled_first_with_import_count: int | None = None
-+        orig_mark = feed.mark_successful_delivery
-+        import_count = 0
-+
-+        def wrapped_import(*args: Any, **kwargs: Any) -> Any:
-+            nonlocal import_count
-+            import_count += 1
-+            return GmailTarget.import_message(target, *args, **kwargs)
-+
-+        def spy_mark(delivery_name: str, epoch: int, commit: str, **kwargs: Any) -> None:
-+            nonlocal settled_first_with_import_count
-+            if commit == commits[2]:
-+                settled_first_with_import_count = import_count
-+            orig_mark(delivery_name, epoch, commit, **kwargs)
-+
-+        feed.feed_lock()
-+        try:
-+            with (
-+                patch.object(target, 'import_message', side_effect=wrapped_import),
-+                patch.object(feed, 'mark_successful_delivery', side_effect=spy_mark),
-+            ):
-+                changes, _, failed_targets = run_locked_pull(ctx, no_update=True, force=True)
-+        finally:
-+            feed.feed_unlock()
-+
-+        assert changes == {'d-lkml': 3}
-+        assert failed_targets == {}
-+        assert settled_first_with_import_count == 1
-+        assert mock_import.return_value.execute.call_count == 2
-+
-+    def test_pipelined_gmail_auth_error_never_advances_trailing_entries(self, tmp_path: Path) -> None:
-+        when = datetime(2026, 1, 15, 12, 0, tzinfo=UTC)
-+        repo, commits, feed, target, ctx = _setup_pipelined_gmail_pull(
-+            tmp_path,
-+            [
-+                (b'Subject: S0\nMessage-ID: <a0@example.com>\n\nBody\n', when, 'm'),
-+                (b'Subject: S1\nMessage-ID: <a1@example.com>\n\nBody\n', when, 'm'),
-+                (b'Subject: FailAuth\nMessage-ID: <a2@example.com>\n\nBody\n', when, 'm'),
-+                (b'Subject: Noop\n\n', when, 'd'),
-+                (b'From: bozo@example.com\nSubject: Bozo\nMessage-ID: <a4@example.com>\n\nBody\n', when, 'm'),
-+                (b'Subject: Trailing\nMessage-ID: <a5@example.com>\n\nBody\n', when, 'm'),
-+            ],
-+            concurrency=4,
-+            bozofilter={'bozo@example.com'},
-+        )
-+
-+        def fake_import(raw_msg: bytes, **_kwargs: Any) -> dict[str, str]:
-+            if b'<a2@example.com>' in raw_msg:
-+                raise AuthenticationError('token expired', target_id='g1', target_type='gmail')
-+            return {'id': 'm-ok'}
-+
-+        feed.feed_lock()
-+        try:
-+            with patch.object(target, 'import_message', side_effect=fake_import):
-+                changes, _, failed_targets = run_locked_pull(ctx, no_update=True, force=True)
-+        finally:
-+            feed.feed_unlock()
-+
-+        assert changes == {}
-+        assert isinstance(failed_targets['g1'], AuthenticationError)
-+        info = json.loads((repo.feed_dir / 'korgalore.d-lkml.info').read_text())
-+        assert info['epochs']['0']['last'] == commits[1]
-+        assert not (repo.feed_dir / 'korgalore.d-lkml.failed').exists()
-+
-+    def test_pipelined_gmail_repeated_failures_drain_inflight_without_loss(
-+        self, tmp_path: Path, caplog: pytest.LogCaptureFixture
-+    ) -> None:
-+        repo, commits, feed, target, ctx = _setup_pipelined_gmail_pull(
-+            tmp_path, 10, concurrency=2, prefix='f', bozofilter=set()
-+        )
-+
-+        # Commits 2..6 fail (5 consecutive failures); commit 7 (already in-flight in the 2-wide
-+        # window while commit 6 executes) succeeds and must still be checkpointed before stopping
-+        # dispatch of commits 8 and 9.
-+        c6_entered = threading.Event()
-+        c7_finished = threading.Event()
-+        attempted_msgids: list[str] = []
++    def test_shared_lore_node_preinitialized_once_before_worker_threads(self, tmp_path: Path) -> None:
++        """Real LoreFeeds sharing one multi-origin LoreNode probe origins once on main thread."""
++        main_tid = threading.get_ident()
++        node = LoreNode('https://lore.kernel.org/all', fallback_urls=['https://mirror.example.org'])
++        probe_tids: list[int] = []
++        update_events: list[tuple[str, int, list[int]]] = []
 +        lock = threading.Lock()
 +
-+        def fake_import(raw_msg: bytes, **_kwargs: Any) -> dict[str, str]:
-+            for idx in range(2, 10):
-+                tag = f'<f{idx}@example.com>'
-+                if tag.encode() in raw_msg:
-+                    with lock:
-+                        attempted_msgids.append(tag)
-+                    if idx < 6:
-+                        raise RemoteError(f'transient failure {idx}')
-+                    if idx == 6:
-+                        c6_entered.set()
-+                        assert c7_finished.wait(timeout=5.0)
-+                        raise RemoteError('transient failure 6')
-+                    if idx == 7:
-+                        assert c6_entered.wait(timeout=5.0)
-+                        c7_finished.set()
-+                        return {'id': 'ok-7'}
-+                    raise AssertionError(f'Unexpected dispatch after 5 consecutive failures: {tag}')
-+            raise AssertionError('Unknown commit')
++        feeds = self._make_lore_feeds(tmp_path, 2, node)
 +
-+        feed.feed_lock()
-+        try:
-+            with (
-+                patch.object(target, 'import_message', side_effect=fake_import),
-+                caplog.at_level(logging.ERROR, logger='korgalore'),
-+            ):
-+                changes, msgids, failed_targets = run_locked_pull(ctx, no_update=True, force=True)
-+        finally:
-+            feed.feed_unlock()
++        def fake_update(self: LoreFeed) -> int:
++            with lock:
++                update_events.append((self.feed_key, threading.get_ident(), list(probe_tids)))
++            return LoreFeed.STATUS_NOCHANGE
 +
-+        assert failed_targets == {}
-+        assert set(attempted_msgids) == {f'<f{i}@example.com>' for i in range(2, 8)}
-+        assert '<f8@example.com>' not in attempted_msgids
-+        assert '<f9@example.com>' not in attempted_msgids
-+        assert changes == {'d-lkml': 1}
-+        assert msgids == {'<f7@example.com>'}
-+        assert feed.get_failed_commits_for_delivery('d-lkml') == [(0, c) for c in commits[2:7]]
-+        assert 'Aborting deliveries to target "g1" due to repeated failures.' in caplog.text
-+        info = json.loads((repo.feed_dir / 'korgalore.d-lkml.info').read_text())
-+        assert info['epochs']['0']['last'] == commits[7]
++        ctx = make_ctx(_make_obj(feeds, with_deliveries=False))
++        with (
++            patch.object(node, 'probe_origins', side_effect=lambda: probe_tids.append(threading.get_ident())),
++            patch.object(LoreFeed, 'update_feed', autospec=True, side_effect=fake_update),
++        ):
++            updated, initialized = update_all_feeds(ctx)
 +
-+    def test_pipelined_gmail_prepare_auth_error_settles_prior_fifo_commit(self, tmp_path: Path) -> None:
-+        """Already-submitted FIFO commits before a prepare AuthenticationError still settle."""
-+        repo, commits, feed, target, ctx = _setup_pipelined_gmail_pull(
-+            tmp_path, 5, concurrency=3, prefix='pa', bozofilter=set()
-+        )
++        assert (updated, initialized) == ([], [])
++        assert probe_tids == [main_tid]
++        assert len(update_events) == 2
++        assert all(tid != main_tid and seen_probes == [main_tid] for _, tid, seen_probes in update_events)
 +
-+        c2_done = threading.Event()
-+        orig_read = feed.read_commit_message
++    def test_parallel_operation_cancelled_stops_pending_workers_and_propagates(self) -> None:
++        """OperationCancelledError propagates out of update_all_feeds and aborts queued feeds."""
++        import korgalore.cli as cli_mod
 +
-+        def fake_import(raw_msg: bytes, **_kwargs: Any) -> dict[str, str]:
-+            assert b'<pa2@example.com>' in raw_msg
-+            c2_done.set()
-+            return {'id': 'ok-pa2'}
++        executed: list[str] = []
++        lock = threading.Lock()
++        workers_ready = threading.Barrier(FEED_UPDATE_MAX_WORKERS, timeout=2.0)
++        cancel_events: list[threading.Event] = []
++        orig_run = cli_mod.run_feed_update
 +
-+        def spy_read(epoch: int, commit: str) -> bytes | None:
-+            if commit == commits[3]:
-+                assert c2_done.wait(timeout=5.0)
-+                raise AuthenticationError('token expired in prepare', target_id='g1', target_type='gmail')
-+            if commit == commits[4]:
-+                raise AssertionError('Should not prepare commit after AuthenticationError')
-+            return orig_read(epoch, commit)
++        def wrapped_run(
++            feed: LeiFeed | LoreFeed,
++            keep_history_since: datetime | None,
++            cancel_event: threading.Event | None = None,
++        ) -> int:
++            if cancel_event is not None:
++                with lock:
++                    cancel_events.append(cancel_event)
++            return orig_run(feed, keep_history_since, cancel_event)
 +
-+        feed.feed_lock()
-+        try:
-+            with (
-+                patch.object(target, 'import_message', side_effect=fake_import),
-+                patch.object(feed, 'read_commit_message', side_effect=spy_read),
-+            ):
-+                changes, msgids, failed_targets = run_locked_pull(ctx, no_update=True, force=True)
-+        finally:
-+            feed.feed_unlock()
++        def make_update(name: str) -> Any:
++            def update() -> int:
++                with lock:
++                    executed.append(name)
++                    ev = cancel_events[0] if name != 'lore-0' else None
++                workers_ready.wait()
++                if name == 'lore-0':
++                    raise OperationCancelledError('Node shut down')
++                assert ev is not None and ev.wait(timeout=2.0)
++                return PIFeed.STATUS_NOCHANGE
 +
-+        assert changes == {'d-lkml': 1}
-+        assert msgids == {'<pa2@example.com>'}
-+        assert isinstance(failed_targets['g1'], AuthenticationError)
-+        info = json.loads((repo.feed_dir / 'korgalore.d-lkml.info').read_text())
-+        assert info['epochs']['0']['last'] == commits[2]
++            return update
 +
-+    def test_pipelined_gmail_cross_delivery_config_error_settles_unaffected(self, tmp_path: Path) -> None:
-+        """ConfigurationError on one delivery settles unaffected completed deliveries in FIFO."""
-+        when = datetime(2026, 1, 15, 12, 0, tzinfo=UTC)
-+        repo_ok, ok_commits, feed_ok, target, ctx = _setup_pipelined_gmail_pull(
-+            tmp_path / 'ok', 3, concurrency=3, prefix='ok', bozofilter=set()
-+        )
-+        repo_bad = InboxRepo(tmp_path / 'bad')
-+        bad_commits = repo_bad.add_many(
-+            [(f'Subject: Bad {i}\nMessage-ID: <bad{i}@example.com>\n\nBody\n'.encode(), when, 'm') for i in range(4)]
-+        )
-+        feed_bad = make_pi_feed(repo_bad.feed_dir, key='bad', highest_epoch=None, top_commit=None, subject=None)
-+        feed_bad.save_delivery_info('d-bad', 0, latest_commit=bad_commits[1])
++        feeds = {f'lore-{i}': _make_feed(f'lore-{i}') for i in range(FEED_UPDATE_MAX_WORKERS + 2)}
++        for name, feed in feeds.items():
++            feed.update_feed.side_effect = make_update(name)
 +
-+        ctx.obj['config']['deliveries'] = {'d-ok': {}, 'd-bad': {}}
-+        ctx.obj['feeds'] = {'ok': feed_ok, 'bad': feed_bad}
-+        ctx.obj['deliveries'] = {
-+            'd-ok': (feed_ok, target, ['INBOX'], None),
-+            'd-bad': (feed_bad, target, ['MissingLabel'], None),
-+        }
-+        feed_ok.save_delivery_info('d-ok', 0, latest_commit=ok_commits[1])
++        ctx = make_ctx(_make_obj(feeds))
++        with patch.object(cli_mod, 'run_feed_update', side_effect=wrapped_run):
++            with pytest.raises(OperationCancelledError, match='Node shut down'):
++                update_all_feeds(ctx)
 +
-+        uploaded: list[str] = []
++        assert ctx.obj['failed_feeds'] == []
++        assert len(executed) == FEED_UPDATE_MAX_WORKERS
 +
-+        def fake_import(raw_msg: bytes, **kwargs: Any) -> dict[str, str]:
-+            uploaded.append(kwargs['delivery_name'])
-+            assert kwargs['delivery_name'] == 'd-ok'
-+            return {'id': 'ok-2'}
++    def test_parallel_keyboard_interrupt_cancels_futures_and_calls_cancel_active(self, tmp_path: Path) -> None:
++        """KeyboardInterrupt aborts queued feeds and calls cancel_active() on all LoreNodes."""
++        node_used = make_lore_node('https://lore.kernel.org/all')
++        node_extra = make_lore_node('https://subspace.kernel.org/all')
++        executed: list[str] = []
++        lock = threading.Lock()
++        workers_ready = threading.Barrier(FEED_UPDATE_MAX_WORKERS, timeout=2.0)
++        aborted = threading.Event()
++        feeds = self._make_lore_feeds(tmp_path, FEED_UPDATE_MAX_WORKERS + 2, node_used)
 +
-+        feed_ok.feed_lock()
-+        feed_bad.feed_lock()
-+        try:
-+            with patch.object(target, 'import_message', side_effect=fake_import):
-+                changes, msgids, failed_targets = run_locked_pull(ctx, no_update=True, force=True)
-+        finally:
-+            feed_bad.feed_unlock()
-+            feed_ok.feed_unlock()
++        def fake_update(self: LoreFeed) -> int:
++            with lock:
++                executed.append(self.feed_key)
++            workers_ready.wait()
++            if self.feed_key == 'lore-0':
++                raise KeyboardInterrupt
++            assert aborted.wait(timeout=2.0)
++            return LoreFeed.STATUS_NOCHANGE
 +
-+        assert uploaded == ['d-ok']
-+        assert changes == {'d-ok': 1}
-+        assert msgids == {'<ok2@example.com>'}
-+        assert isinstance(failed_targets['g1'], ConfigurationError)
-+        assert (
-+            json.loads((repo_ok.feed_dir / 'korgalore.d-ok.info').read_text())['epochs']['0']['last'] == ok_commits[2]
-+        )
-+        assert (
-+            json.loads((repo_bad.feed_dir / 'korgalore.d-bad.info').read_text())['epochs']['0']['last']
-+            == bad_commits[1]
-+        )
++        obj = _make_obj(feeds, with_deliveries=False)
++        obj['lore_nodes'] = {'primary': node_used, 'extra': node_extra}
++        ctx = make_ctx(obj)
 +
-+    @pytest.mark.parametrize(
-+        ('exc_factory', 'exc_type'),
-+        [
-+            (KeyboardInterrupt, KeyboardInterrupt),
-+            (lambda: SystemExit(1), SystemExit),
-+            (lambda: RuntimeError('callback boom'), RuntimeError),
-+        ],
-+        ids=['keyboard-interrupt', 'system-exit', 'runtime-error'],
-+    )
-+    def test_pipelined_gmail_base_exception_cancels_target_and_settles_done_head(
-+        self, tmp_path: Path, exc_factory: Any, exc_type: type[BaseException]
-+    ) -> None:
-+        """KeyboardInterrupt, SystemExit, or callback error aborts pipeline and flushes done head."""
-+        when = datetime(2026, 1, 15, 12, 0, tzinfo=UTC)
-+        repo, commits, feed, target, ctx = _setup_pipelined_gmail_pull(
-+            tmp_path / 'lkml', 4, concurrency=4, prefix='be', bozofilter=set()
-+        )
-+        repo_next = InboxRepo(tmp_path / 'next')
-+        next_commits = repo_next.add_many(
-+            [(f'Subject: Next {i}\nMessage-ID: <nx{i}@example.com>\n\nBody\n'.encode(), when, 'm') for i in range(3)]
-+        )
-+        feed_next = make_pi_feed(repo_next.feed_dir, key='next', highest_epoch=None, top_commit=None, subject=None)
-+        feed_next.save_delivery_info('d-next', 0, latest_commit=next_commits[1])
++        with (
++            patch.object(LoreFeed, 'update_feed', autospec=True, side_effect=fake_update),
++            patch.object(node_used, 'cancel_active', side_effect=aborted.set) as mock_cancel_used,
++            patch.object(node_extra, 'cancel_active') as mock_cancel_extra,
++        ):
++            with pytest.raises(KeyboardInterrupt):
++                update_all_feeds(ctx)
 +
-+        ctx.obj['config']['deliveries'] = {'d-lkml': {}, 'd-next': {}}
-+        ctx.obj['feeds']['next'] = feed_next
-+        ctx.obj['deliveries']['d-next'] = (feed_next, target, ['INBOX'], None)
-+
-+        c2_future_done = threading.Event()
-+        c3_sleeping = threading.Event()
-+        unblock_c3 = threading.Event()
-+        from concurrent.futures import ThreadPoolExecutor as RealExecutor
-+
-+        orig_submit = RealExecutor.submit
-+        submitted_count = 0
-+
-+        def spy_submit(exec_self: RealExecutor, fn: Any, *args: Any, **kwargs: Any) -> Any:
-+            nonlocal submitted_count
-+            fut = orig_submit(exec_self, fn, *args, **kwargs)
-+            submitted_count += 1
-+            if submitted_count == 1:
-+                fut.add_done_callback(lambda _: c2_future_done.set())
-+            return fut
-+
-+        def fake_import(raw_msg: bytes, **_kwargs: Any) -> dict[str, str]:
-+            if b'<be2@example.com>' in raw_msg:
-+                return {'id': 'm2'}
-+            if b'<be3@example.com>' in raw_msg:
-+                c3_sleeping.set()
-+                unblock_c3.wait(timeout=5.0)
-+                return {'id': 'm3-unreachable'}
-+            raise AssertionError('Unexpected import after abort')
-+
-+        def status_cb(msg: str) -> None:
-+            if 'd-next' in msg:
-+                assert c2_future_done.wait(timeout=5.0)
-+                assert c3_sleeping.wait(timeout=5.0)
-+                raise exc_factory()
-+
-+        feed.feed_lock()
-+        feed_next.feed_lock()
-+        try:
-+            with (
-+                patch.object(RealExecutor, 'submit', spy_submit),
-+                patch.object(target, 'import_message', side_effect=fake_import),
-+                pytest.raises(exc_type),
-+            ):
-+                run_locked_pull(ctx, no_update=True, force=True, status_callback=status_cb)
-+        finally:
-+            unblock_c3.set()
-+            feed_next.feed_unlock()
-+            feed.feed_unlock()
-+
-+        info = json.loads((repo.feed_dir / 'korgalore.d-lkml.info').read_text())
-+        assert info['epochs']['0']['last'] == commits[2]
-+        assert not (repo.feed_dir / 'korgalore.d-lkml.failed').exists()
-+        next_info = json.loads((repo_next.feed_dir / 'korgalore.d-next.info').read_text())
-+        assert next_info['epochs']['0']['last'] == next_commits[1]
-diff --git a/tests/test_target_config.py b/tests/test_target_config.py
-index fda0c1f..188ac94 100644
---- a/tests/test_target_config.py
-+++ b/tests/test_target_config.py
-@@ -80,3 +80,18 @@ class TestNeverMarkSpamFromConfig:
-     ) -> None:
-         """Without this, the option could be documented and validated but never read."""
-         assert build_target(tmp_path, 'gmail', settings).never_mark_spam is expected
-+
-+
-+class TestConcurrencyFromConfig:
-+    """Tests for the concurrency key of Gmail targets."""
-+
-+    @pytest.mark.parametrize(('settings', 'expected'), [({}, 2), ({'concurrency': 4}, 4)], ids=['default', 'set'])
-+    def test_concurrency_setting_reaches_the_target(
-+        self, tmp_path: Path, settings: dict[str, Any], expected: int
-+    ) -> None:
-+        assert build_target(tmp_path, 'gmail', settings).concurrency == expected
-+
-+    @pytest.mark.parametrize('bad_value', [True, 5], ids=['bool', 'above-max'])
-+    def test_invalid_concurrency_aborts(self, tmp_path: Path, bad_value: Any) -> None:
-+        with pytest.raises(click.Abort):
-+            build_target(tmp_path, 'gmail', {'concurrency': bad_value})
++        mock_cancel_used.assert_called_once_with()
++        mock_cancel_extra.assert_called_once_with()
++        assert len(executed) == FEED_UPDATE_MAX_WORKERS
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
