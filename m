@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752108;
-	b=HPujwpWZNyrK/RDa183b+U6F4xc5dxYN7lAIMuF7tK+6UXyl2pUkFJzZUjWWfHavjRE6
-	 Nf856BqIO9bPzqDqz7gEDtgUlbf6sEYy4zHE2hbQXBcGNWb76C7qnfmQrRV6kcK0JsxKY
-	 H5hxPws5KcLCFsAsNjOH4as6p9FTJQOe+uD97zQXY+a6q64p4sSJ531saom9dgypxuiDf
-	 Z7wgwVvbyqZdRE7oc+bM6FHengcr73H2qF7XhCW4cYsfmJ9dDqA6oLJ3aax3MDzdYSBnl
-	 ZJhHa9M+K2ynkWnOMtapXFh/5sM1SEa69N4ACu9VfaBLdMYujl5MENvHlQQ3z7+I+lA==
+	t=1796760277;
+	b=dhHtvkL2lHJSf1XreJv8o7unuvZza8BNkeBHkDWptIvrKpb/RKpMsOWYI0XA7nE2YD9J
+	 ybvCoZxC40In7KCOhtywSV7lKBkDLXRTNEO3j5JASUX6NE2UQrfvF3/ghaRXTGJEvNQ80
+	 oAXukwGOYUI6IG83B6Mq/Kjep869fjeVcwGAqBfiHrCvJ/JtoUFNsqfIpAyzx1CtuQfHS
+	 dfvQ29gf8Pdit4odSuyJMVE5sFqqlbUe1OHxxF4OFM1xANCzIRxpIwhDOoCQKJeM/qJkR
+	 H//cVInofNsG0EDLAgzm5+cR4jgxTIEaR92toJ/4DlKJUJ7+E8v7QNKE+AGzwjexutQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760277;
 	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Cookie;
-	bh=8gAf+77sa7+virO0q1bXEfhGHUuUv4oD5yInBU2cR5I=;
-	b=TPVxah30MPA/kVhaMlB59gOMz5QCNQkoTpX1L6sEa+8df9fhsURyEZkYUAj0UR2WnIbw
-	 vG7dH/BR8QKaP57hX/cKh7Thp5M+rvWEjSZL5zo0fo6hcnGNBkkaW8a1E2/HcxBorZK8Y
-	 V5ExbTzfe34zsRi5mE11mYGes771dab1bgjvMxJOaqz44g/ncb2pwyJyy2sP3GW04w58i
-	 UbMOg420uHPx1SwAqykxQPg1xB7wgQDu7IyvLEbDTvQ7fNlBNuJW1UH/AR+Mreqg6mG0J
-	 4U/yZCgKR3HG6I66KO0ZKgN4eSN/cbPbDzVMfBIvZqDLPuV7bC3uNX15BxlbCCOUD4g==
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Cookie;
+	bh=G+19v6ERMsCgXwWB/gq+3LiVsjUMhm5PzYpZFmXNKnI=;
+	b=icQ9UNcflnPCwsSwEBvkXIVa1HuGuMErCI8cEVaXYbyjlOri47PFy6JJ0tifb7qbgmc/
+	 VWZBnb1MCtvNULdxyOb8IUb4GuiE3eWbSjMgvHw5JU/Hpjzg0N2FBVgVRfe55XHUWAH3W
+	 9bb5zC8WpoizIzeArkzUU8cXihCFq5cUJmJkQG3WySHkcfKBBQaNdxlR7RF5WFWpTepT0
+	 sqhbJq9JNvjipExXvMPyoMf0aayGs5Ppipj6HT/zWZw8sXp0Zom1qp3UU9+IUk3VhuEni
+	 QX7Y4BFKXTBYpqVzlkw38IJo96vkaYfCHV6bbFFGBEVtbwyyLNkVEMKLdzEdf1gvxBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P69DYjXu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wb8rkXSx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CC1606A31D
-	for <tools@linux.kernel.org>; Tue,  8 Dec 2026 17:48:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF60606A335
+	for <tools@linux.kernel.org>; Tue,  8 Dec 2026 20:04:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P69DYjXu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wb8rkXSx
 Received: by smtp.kernel.org (Postfix)
-	id C78D81F00A04; Tue,  8 Dec 2026 17:48:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D941F0092B;
-	Tue,  8 Dec 2026 17:48:26 +0000 (UTC)
+	id 9781C1F0092B; Tue,  8 Dec 2026 20:04:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70D11F00936;
+	Tue,  8 Dec 2026 20:04:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752107;
-	bh=8gAf+77sa7+virO0q1bXEfhGHUuUv4oD5yInBU2cR5I=;
-	h=Date:From:To:Cc:Subject;
-	b=P69DYjXua/+4/zt4JKYn7M/XKRFA4u98FANzjQzjwjizI7aOip6hS1XAWqI/mu7xi
-	 CsaDmdXWIIDt5cKIj9bMgCPLmXcf6pJSx4zyIXkv06slO2Ks8cVYBEMrA1bLjYDXoO
-	 NtSKLq7OGRFz3o7pZHNsZsxgTxYxfqRYSafVHtPT743XzIj1OdfQ277CA5/O/83O5u
-	 Dm1w+Xm943fHFksY58fXq3mjuCQ5HG6EEl1xTqgL0pQ75ZfejilKaj5CwrM+y4Y0nr
-	 PryeECco0anJCpX4+K9U5A4mhbxnfl+FCRiqQcbpRlQRQI9rDZ3jFDnjryLw5QeW7X
-	 vlgYblod1+wug==
-Date: Tue, 8 Dec 2026 17:48:24 +0000
+	s=k20260515; t=1796760277;
+	bh=G+19v6ERMsCgXwWB/gq+3LiVsjUMhm5PzYpZFmXNKnI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Wb8rkXSxjj4T6HwjcipKhpMFGzFR03h4uHK8z6MgnJ85VPCxG25bRDPv2ZC12hooU
+	 rUQZIQR4WPltD1UUpX0yUwCPZGsGXS9soveYyv6ss86yprW6pDUV19ui31Du+vhuKe
+	 POfUBE3OwA0y/8ZlCJqEapst1mx9K931u8he/sfeDNKpLReaenVdgPLJNyKCA+vLS0
+	 ncGz7AXANrr+PzgktCXJXXy/dsPzq4i8iQMSP04Pct5IHjw/3X2Br1Jsuyru7Ivj+S
+	 s5IfP71fLut01vSOrTs7ebu8HYHyt3pJkD940CwPKbhM4XL/0Vy1dWMscJDzzSOZSN
+	 G9xiXiXxdpZaA==
+Date: Tue, 8 Dec 2026 20:04:34 +0000
 From: Mark Brown <broonie@kernel.org>
 To: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
 Cc: tools@kernel.org
-Subject: b4 review confused by incremental serieses
-Message-ID: <a5b4701a-e4c3-443c-a559-83ccfa919cb7@sirena.org.uk>
+Subject: Re: b4 review confused by incremental serieses
+Message-ID: <4016a8f7-a8e4-461a-ac9c-127de0f391b0@sirena.org.uk>
+References: <a5b4701a-e4c3-443c-a559-83ccfa919cb7@sirena.org.uk>
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -58,41 +59,45 @@ List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="emHEtMTr6tstrbKS"
+	protocol="application/pgp-signature"; boundary="h5U0a7k1cl5Assmf"
 Content-Disposition: inline
+In-Reply-To: <a5b4701a-e4c3-443c-a559-83ccfa919cb7@sirena.org.uk>
 X-Cookie: Vax Vobiscum
 
 
---emHEtMTr6tstrbKS
+--h5U0a7k1cl5Assmf
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Hi Konstantin,
+On Tue, Dec 08, 2026 at 05:48:27PM +0000, Mark Brown wrote:
+> Hi Konstantin,
+>=20
+> b4 review track appears to be confused by:
+>=20
+>    https://lore.kernel.org/r/daa7f93f-9ad2-4677-ad8e-0b48b2fbe7cd@foss.st=
+=2Ecom
+>=20
+> which is a patch following on from an earlier series which it mentions,
+> b4 appears to think it's already got a v2 tracked when in fact this is a
+> separate thing.
 
-b4 review track appears to be confused by:
+*sigh* it turns out the reason it's confused is that the submitter sent
+it in reply to the old series which makes b4 think it's the same series.
 
-   https://lore.kernel.org/r/daa7f93f-9ad2-4677-ad8e-0b48b2fbe7cd@foss.st.com
-
-which is a patch following on from an earlier series which it mentions,
-b4 appears to think it's already got a v2 tracked when in fact this is a
-separate thing.
-
-Thanks,
-Mark
-
---emHEtMTr6tstrbKS
+--h5U0a7k1cl5Assmf
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYQucACgkQJNaLcl1U
-h9CIVAf/c/T7UgfbDrsIIposEn7TPb3ryp8syoLNOZ4MCkIQcgeick2Z0aFgu8KQ
-gCdJar43oTJcl9+wsauXXKjY7CrONSHQhSobVdHZgKcJFiLk9siZQVHCwrrQDZzV
-DqjCR1uDgexR58Q89CYZGVweNclHJOp2ATE71RjErv9tVKVkYhVL6MBAk8I0AcZZ
-4VupHiiJR9wcz6H49UaGh8vPSgPhmue3wON3+trZpPn25Elfcqg4LPDgTUuG9HRd
-TJ0bNfFdfrenUQnvdrsQQkHO6CCcKuEAnF4sp3Lk7w7rKKqHuKNbybvXwx+MeLXM
-4l1mN9LekSyvGczDn2cutqxo+mx3sQ==
-=YeUW
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYYtEACgkQJNaLcl1U
+h9Cuewf8CaRMXfQ7JLzyXFegJbeGW185HSPoL6mjTxeL+BpXFd+a9MpF5cx4Qjc+
+xOHrYORJsICzGkRYLa4wRfLnX8wq9ImasvdnnbzzuwLNqlHfrKOYckeiG231ad/g
+bDbYZCx6MLc2RwYZ4SDSToSgK5FqNgbbfNN0iUNeAaZZki8VMHL/4cK0nFNOxQMG
+s9vNvD/vefCe8oWmlB1XKvykjIXMfyR4GF2qPl3I+V0lsiea++4kpDdHYawHglk0
+Hp4VHkOMjQ+Nk7rF4ujwiTzjHsh6xQD/nXdUb9T/lWdRtzm8vHdFci+GvyWO9NZI
+7FUGAjhxLTWhhe+YV9Ost/a3hV5IRA==
+=zf8k
 -----END PGP SIGNATURE-----
 
---emHEtMTr6tstrbKS--
+--h5U0a7k1cl5Assmf--
