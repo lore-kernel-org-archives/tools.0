@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761466;
-	b=vxlX5D3bw5cm82gGPs1boCmIwNUeJ02EXLN3s+4AxbcDquvYyI5Wthld1QAkbTN3V7tC
-	 vR1zpQrzmr3KmDlT5RUa6M8XXwTBh8JvmjGHSiLwLiIBhTFp+3otFfaeC9eTjklzDea2E
-	 QjRl+CvwEu/QFX/N0Lt6rIMD6k6aGRUy4ipBqxj9YW9I6HbRnjIH3+qeb/oZloT68fLuL
-	 98Vt8RGMW921hta2WWV5E+mGRhS1nAq4ioxJHVIIqtE30yrqsozRfD0e3bAaSH7XomWKn
-	 SvrbUPYjPpTN6Pio/GgqG1dmsHqWG5u5uvsW7Ry/LQ+wRK69KUPDCcl9YX+aagAgUpg==
+	t=1796764627;
+	b=3XuzwknmKWus7l3deFrQpEbkoxPYpVHc9xkmqakit2dguStX/tmLeX8hTUgZy1euXMpt
+	 53jYnV20UJaJcMkop6l4XC1CTFF7bjRH6V404hhBSXgosO2iF23w6iwBQzDVXmpaeXAfG
+	 7JEH6+Mo7NG4o1FfXYd467fe4yYYhe4UZ7/hSUcWNswdMtgikFXoEn9qzvmwQIMacvEOD
+	 oR8asKtcu7iaBsRGxTX7DD5caSAqftvN75Knz2cAAC0T0PeXdfeImug6X6v5r/G56+RdQ
+	 cn8ikhPDTuiFAZtooS5r9ZXb1JPG89yzyX9q9SzUaNvJrMbfe8UkTyWd6D0C+EqRwbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764627;
 	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=B/liG7mwmcgOBfftjEpj5o0BOf6MT5JXyuM+yszyEFU=;
-	b=2yZTweKRrSKFRGXVXQoWj8VWzdBLpFJTpIXN+kEBUVqltyRTDVUUzQMgbLgslBqUwZbh
-	 Lk73A+CFM7Qa2Cv7zBwnN9o8XgFR6hM4yDeVTKZvZcUqXEkY6SVzOoGWjTrJAwHDZ7wdD
-	 gCEOoel4isb4hjpCiqIG3LD1ZaH8kXz4NoEp1sRMBgaY3palhQGP6R/U5Yzrpgpy+znsq
-	 3Ox/BzNlrl+QmcrZNZj/ETzOkdUYTm/Lghdz78TubNdqeYXAncR0wcIf6q584BWxfTVwF
-	 U+E4OBSu4+Rbs1Ee7VCYVNCoGaiyDbGEvYRCyhKgDPlHWVmjBkiLtQ2f9jZJZKMZojQ==
+	bh=CNKYXO3lSo2s1CYuAXZjltSpqIbF3Wg9UiVYpZ1BoJI=;
+	b=MYVAQ9SlZyRL3C6ahFnD3xWYfeFy4xy9gCj0NWzZQ2/2uQ6floODUv6+Yvt9yyXa/8Ts
+	 waR7Ka8GeTMs/Q05424AOSinNyqH3Gl5WCET02uq/tJ/8P3HiTf6EbIM+/Y9GFjb3m2gH
+	 mtMfspszkW9nfYKWm3jcmMRylG+3UqsxOOy+C5AQcR7lXc81C3A78uv4jyMqmyfnNZemX
+	 nY3ekUuxedNgw5GjqeaWVYfmaHHGhnTSfqMmUWioJpBKcfYqiUKQYP5vPLzrO0FHNWi/c
+	 5XjOJN/a3YzYm40d9jUga4JG/13MK5J7V7D3n76m/sD9CdNJDgxucTtS2o+Fc8v9hsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nqahwqwR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Q/I9Yq0J";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4306606A31D
-	for <tools@linux.kernel.org>; Tue,  8 Dec 2026 20:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57486606A31D
+	for <tools@linux.kernel.org>; Tue,  8 Dec 2026 21:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nqahwqwR
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q/I9Yq0J
 Received: by smtp.kernel.org (Postfix)
-	id 8D9E81F00936; Tue,  8 Dec 2026 20:24:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4625C1F00A04;
-	Tue,  8 Dec 2026 20:24:26 +0000 (UTC)
+	id 01F261F00936; Tue,  8 Dec 2026 21:17:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE6A01F0092B;
+	Tue,  8 Dec 2026 21:17:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796761466;
-	bh=B/liG7mwmcgOBfftjEpj5o0BOf6MT5JXyuM+yszyEFU=;
+	s=korg; t=1796764626;
+	bh=CNKYXO3lSo2s1CYuAXZjltSpqIbF3Wg9UiVYpZ1BoJI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nqahwqwR6EAGdgiq/8km52G3iD7K1PpQ40gtWzXba89MC1jLUA2zMNy2rzUWZ6IiD
-	 ssFgMARanck/DDmyoWW3gnyhPZo+bzHvAWo3yu7jqqsKPj4d9yUdFO+uyBQ3HzpQlh
-	 m2xrPVJ4mOu2QSQZGL/cwPdpkAGaFvss4Su0ulLw=
-Date: Tue, 8 Dec 2026 15:24:24 -0500
+	b=Q/I9Yq0J+AcBqfWU5kocqQAYaLvc9iJzN0pJnAb4dqWWthNr31CBgcO70jxmSPDSi
+	 NUim4EhBK7DMOamfkHYR32XlQ0AY6uAPAGa4Pk9/e5WNXF5UyT99ROXMA+mUcahK6D
+	 Z8aEGUSVtxf1nyKKGQe+a1ziSGdUKgk8FHDiaUKQ=
+Date: Tue, 8 Dec 2026 16:17:04 -0500
 From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
 To: Mark Brown <broonie@kernel.org>
 Cc: tools@kernel.org
 Subject: Re: b4 review confused by incremental serieses
-Message-ID: <20261208-gentle-winged-gorilla-f2c64c@toolbx>
+Message-ID: <20261208-industrious-skylark-of-will-e721ed@toolbx>
 References: <a5b4701a-e4c3-443c-a559-83ccfa919cb7@sirena.org.uk>
  <4016a8f7-a8e4-461a-ac9c-127de0f391b0@sirena.org.uk>
+ <20261208-gentle-winged-gorilla-f2c64c@toolbx>
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -58,22 +59,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <4016a8f7-a8e4-461a-ac9c-127de0f391b0@sirena.org.uk>
+In-Reply-To: <20261208-gentle-winged-gorilla-f2c64c@toolbx>
 
-On Tue, Dec 08, 2026 at 08:04:34PM +0000, Mark Brown wrote:
-> > b4 review track appears to be confused by:
+On Tue, Dec 08, 2026 at 03:24:24PM -0500, Konstantin Ryabitsev wrote:
+> > > which is a patch following on from an earlier series which it mentions,
+> > > b4 appears to think it's already got a v2 tracked when in fact this is a
+> > > separate thing.
 > > 
-> >    https://lore.kernel.org/r/daa7f93f-9ad2-4677-ad8e-0b48b2fbe7cd@foss.st.com
-> > 
-> > which is a patch following on from an earlier series which it mentions,
-> > b4 appears to think it's already got a v2 tracked when in fact this is a
-> > separate thing.
+> > *sigh* it turns out the reason it's confused is that the submitter sent
+> > it in reply to the old series which makes b4 think it's the same series.
 > 
-> *sigh* it turns out the reason it's confused is that the submitter sent
-> it in reply to the old series which makes b4 think it's the same series.
-
-Let me see if we can better recognize this situation, because it's definitely
-confusing. E.g. in this particular case v1 is arriving after v2, so is clearly
-not an upgrade to the previous series...
+> Let me see if we can better recognize this situation, because it's definitely
+> confusing. E.g. in this particular case v1 is arriving after v2, so is clearly
+> not an upgrade to the previous series...
+ 
+The latest master now tries a little harder to figure out if series sent
+in-thread are actually related series at all.
 
 -K
