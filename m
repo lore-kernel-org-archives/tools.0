@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842906;
-	b=uvqPsybHTFAJ1KcZByfcKUsY3N9vf6UUILxjWrL1nuNd3TONhwFF2DEW8BFL8UBlz3Js
-	 /j7YxHcbNYZ/387uXQmBwEtMqhqi2YFfLNmrOsV0I8D88EHZdHgIgnj8BuvCljPo1xHtN
-	 CMXnRMB9KIaMkFD8HZCuGbnc1NJAFDEAr7v81eyLIce4mzjp6aNVjSMXYA3u8hgrd95Fu
-	 KpCT3W49W5cphEWcaE031Rosmy5Lrl6ughA4xQcJWwc0hTWQ67PVyIxRH+scaGCu2YECN
-	 pKqe7CDkQCXn7Dgr2LWDMGbZEyekrpY22s+vlMOw+dTnp7VlOSuw1buBvnrfhkHbXQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842906;
-	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=MfjGWbCvC9N0oLRsxW5ePLT6MPboCZ2qbMcR2xomglk=;
-	b=wgyYD32XuZPbAdpZHsx+8ONHwiIpTLkJNlA9kzUEYH42Mionznc/2+vbwfXW/+K3TIJh
-	 zSqFRWpYoEapwQTnf3LxhYM5mjCejewkhutXrhWpocunjcffIP06LQYEgd4WVrZ/A0gdp
-	 ofdnBZXSDVFLjmlWvtDVLz3t/hiuqgrrfLiLEZfb5HO8YJW5KFLDNQNP++iarS4D3VNh8
-	 87NB2jqaVdxeCT8s9Toe/ywnTdYADnv5acoy3BrxB3pnop69PBuLElrhUwFg3iNgb4Mzy
-	 aaR/YZfU06iUOpRv3NlZT2/ottGYcnbH2/eof+lQwX6atFtSRp37W44QEl2V2ON5ixw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NV6/DcvJ";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796881371;
+	b=OJd/SW8h1kEuBC7D/Wf16W3DGy13BltXjLUdo0S8q/ZfkpgD4v2HyKjUFguBGV4mIV4r
+	 IJaPtYoDsQVoRb76smCqJUbAThXmhGF7xIiMiXIVNbXK20HROQT1LfA40wgbRWiS3qCqR
+	 lAsYayTO1liy3TUkZ8xUaaaHsHuBoW2K/qz2kuXjBnNEt8IVd2C3C0U/1K1iYrAaWlENo
+	 +hgmJWePbWvIT/65rXWaSF2gACkSjE1qua1FvhX+XOnqdxUExFHdWM97KGxk6HRfI8Dyu
+	 LFxpVLAFMwExSew8auA961m96khMH7h8NLBqTErvZ8Z4m+wo/BZWZx7GE7tsOpasZgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881371;
+	h=Received:Delivered-To:Received:DMARC-Filter:X-Envelope-To:
+	 DKIM-Signature:X-Envelope-To:Received:X-Mizu-Trace-ID:X-Migadu-Flow:
+	 MIME-Version:Date:Content-Type:Content-Transfer-Encoding:From:
+	 Message-ID:TLS-Required:Subject:To:Cc:In-Reply-To:References;
+	bh=0xx5fgg+E0fTEf2yiO44JeeuUJfSSQY/wOy7dUX5N00=;
+	b=zC0gxiLmkS/C8C/oNfBm3HT5oxdYbZ1WklNK4b7Y8rff8f7ymQsYWOaZsGy1nuoispp6
+	 O/SojHE4AKKjSghkhlGcNKj9JG9NVsOYtsa1f7gzylQQV6MNTWp02i9w3+gN2NwSfXnhZ
+	 TlWa+J3hbJm67lwTRCO/fN9xdHc/jKdtusXHnh7nvZrdgWj/KxQXYqSn1V0dU67lUBayj
+	 xkhY2KS058h6kqSmoVPQSw0fEraPb5yzcq+XtuU8bKpVfGt0K+s62cFzGx+cxl7ukW9kH
+	 3n/UsL+Z4SqJD22mQ+/EunSq+s7AoAHwZcmk9tunG+Z+Qe4y3qcFu1QLjChW4Ge9JQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BConGp0L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F192606A32D
-	for <tools@linux.kernel.org>; Wed,  9 Dec 2026 19:01:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8842B606A31A
+	for <tools@linux.kernel.org>; Thu, 10 Dec 2026 05:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NV6/DcvJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BConGp0L
 Received: by smtp.kernel.org (Postfix)
-	id AF1C61F00936; Wed,  9 Dec 2026 19:01:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689381F0092B;
-	Wed,  9 Dec 2026 19:01:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842905;
-	bh=MfjGWbCvC9N0oLRsxW5ePLT6MPboCZ2qbMcR2xomglk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NV6/DcvJEku2jHVarAwhW/oUU2T8vPO+GDRA3L0Zk086RjwIjMj9JYaQLZkZkYvjc
-	 B0lbx3PbWabxRpz0EQi7IKxKXl1NpItLSR6PyHXKjM7DpD1UAf95Me4y3fFLStXT0K
-	 P7xqQk4WYls10Z2Oabcew/VAGsutfZf/D7xvUP72uW4G1T/S+q1UzOEkLblo33F22U
-	 Ju6Vy0KsfsvN4mbGLnsnNQ3hjboG3RyhUmNU3UjaSB2KYhBCw5p+LeaziTMy+GveQC
-	 CMBNR/SgFd+2VnvIH/o18OWgGjSlhKX3WwEchCaMo6MzE5gvhJVrz9pu/9wLpDXn24
-	 FR8uFkzN3VCXg==
-Date: Wed, 9 Dec 2026 14:01:44 -0500
-From: Konstantin Ryabitsev <mricon@kernel.org>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: tools@kernel.org
-Subject: Re: [PATCH] prep: put reviewers in Cc
-Message-ID: <20261209-tidy-strategic-ammonite-7fd77d@toolbx>
-References: <20261209145557.32899-1-siratul.islam@linux.dev>
+	id 0EF761F00A06; Thu, 10 Dec 2026 05:42:51 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=91.218.175.114
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796881371;
+	b=YG1Gwd9djpDXftKHOJjKyaGkRCnDCfJSA1Hw5AaxUHTC+8rk8vQI592zpTuc+f2vClks
+	 as6GjRoCDO0jbIscSpRBcJq40vvJ3lLL/EHfFw2FHxw0F9Ri7L4tW+T3+i4q0xmFiIWqW
+	 PkEPvwSXq6b/VR+2JOZ1DQA+RYnMtWOREzfNQcj1SadwPx6iBQ96isqo3FIJuQTZ+YuD+
+	 naq+W7N/QbgVt/6hx2tKwkv/oyRyPTfyjoCxnzbOrTd8LaylYtWOST+Eaur8Y65mLfk02
+	 cHlXACnosyybK4D70C45aOrG+m+YbschyK7qg/8foF0rgDycbCDQ/QgShw9rYZ6mymg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796881371;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=0xx5fgg+E0fTEf2yiO44JeeuUJfSSQY/wOy7dUX5N00=;
+	b=LeoW8KeEZ/RmAvo6nCsbxDgQ9ArQOOQ6a3ne/QsVnLQN5dTIHHOjdgDCpPUzPSBYiGwk
+	 plIVAh/5JPiNU5d6jKyPuIfBGIof9eyRkpWEo2QR7m/NfXgymzewSW7ct6Etq6Zl1exK+
+	 gwb/KSYWCLz74Af0UcPJc1T11JQVWxLqjYIGQwjYr8O+0sLqIHqsn7vkCKcq5uT9jW5OM
+	 LaouujuFGAh4AEJXPqs0IRAaZA8Hd0gmpaGq9x1bTRxMoTmGfD1dH2Do2vTEJcmGemEOD
+	 O/0InS+igrM6Ogd8jS4L42/+sNW3cdOB+m1ZUoP6fzkVpVtUidbp+h/uALpewJvVpkQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BConGp0L;
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=91.218.175.114
+Received: from mta0.migadu.com (out-114.mta0.migadu.com [91.218.175.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A67831F00936
+	for <tools@kernel.org>; Thu, 10 Dec 2026 05:42:49 +0000 (UTC)
+Authentication-Results: smtp.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BConGp0L
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org A67831F00936
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: tools@kernel.org
+DKIM-Signature: a=rsa-sha256; bh=E22wTy6VQSUoqC67FpOyEqcfTo8ihB01B7NdEweoBo8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796881367; v=1; x=1797486167;
+ b=BConGp0LRBtAP5FZeLp0JWN+0dKYmccr3AxgPTNUVmow5anWnNFUqmNxidHl7qRhMNnaeQNe
+ y7hN0cI38M0/Yuvv0Sib2e1KFNL1VlOrg4BbPeVECtXhxKS4HcxdpjFOrP5V16Y6rlZMKNwlnBe
+ zXTAjS8Al0be3qJhe5W7uLLo=
+X-Envelope-To: tools@kernel.org
+Received: by smtp.migadu.com with ESMTPS id 63d2e842de8be0b1;
+	Thu, 10 Dec 2026 05:42:47 +0000
+X-Mizu-Trace-ID: 63d2e842de8be0b1
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -58,26 +89,52 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209145557.32899-1-siratul.islam@linux.dev>
+Date: Thu, 10 Dec 2026 05:42:44 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: "Siratul Islam" <siratul.islam@linux.dev>
+Message-ID: <b477bcc262397fbfab08456703dd7be5309ce5d5@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH] prep: put reviewers in Cc
+To: "Konstantin Ryabitsev" <mricon@kernel.org>
+Cc: tools@kernel.org
+In-Reply-To: <20261209-tidy-strategic-ammonite-7fd77d@toolbx>
+References: <20261209145557.32899-1-siratul.islam@linux.dev>
+ <20261209-tidy-strategic-ammonite-7fd77d@toolbx>
 
-On Wed, Dec 09, 2026 at 08:55:43PM +0600, Siratul Islam wrote:
-> Per https://docs.kernel.org/process/maintainers.html docs,
-> reviewers should be CCed on patches, but b4 puts them in To:.
-> So move them to the Cc list instead
+December 10, 2026 at 1:01 AM, "Konstantin Ryabitsev" <mricon@kernel.org> =
+wrote:
 
-Hi:
 
-Thank you for the patch.
+>=20
+>=20On Wed, Dec 09, 2026 at 08:55:43PM +0600, Siratul Islam wrote:
+>=20
+>=20>=20
+>=20> Per https://docs.kernel.org/process/maintainers.html docs,
+> >  reviewers should be CCed on patches, but b4 puts them in To:.
+> >  So move them to the Cc list instead
+> >=20
+>=20Hi:
+>=20
+>=20Thank you for the patch.
+>=20
+>=20What is the best thing to put in To: and Cc: on patches is debatable =
+and the
+> claim in the maintainers.html it's not necessarily correct.=20
+Thanks=20for the explanation. It was kind of an OCD thing for me. My thou=
+ght process was like M: is the person=20
+who=20is actually taking the PATCH and R: are the people looking and prov=
+iding feedback, but can't take the patch.
+But yeah feel free to ignore it, as the end result is the same anyway.=20
+>=20
+> Besides, To: and Cc: headers are pretty much cosmetic, so with all this=
+ in
+> mind, I'm going to leave it as-is.
+>=20
+> Best regards,
+> -K
+>
 
-What is the best thing to put in To: and Cc: on patches is debatable and the
-claim in the maintainers.html it's not necessarily correct. The current
-decision to put reviewers in To: and lists in Cc: has been carefully weighed
-and used now for many years.
-
-Besides, To: and Cc: headers are pretty much cosmetic, so with all this in
-mind, I'm going to leave it as-is.
-
+--
 Best regards,
--K
+Sirat
