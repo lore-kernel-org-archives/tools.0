@@ -1,121 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796913106;
-	b=c7BdEwLHHEmLP63d7NKdhb01lQ0NYV5B3XR/Qm942QLUnkvPouEU5+mD+Ygd4oKz9BnT
-	 oiJNfoV70Q8gQJo0TsJsW4ULO4roZbfDq9p0BdLfrDO5YvUmHlJ0FQopqfc7XK03tqr06
-	 QZwSt2U0XYCq1/AQMnWTb9H7xVWlXxpY+qI2EbzFBNA1c+yxcjgz2A5H1LEKRqLIvDAxQ
-	 fuFK8o5dlYregI32fK1B3XopK70GzQAgLeXkb/ZIhaO2bc/zLKUb4uEDkYbbuWkA2DuAQ
-	 xSgF7UEbH/jj+AXbOGfcydboJufmatFGhRLHAm1zV46tyZM3xn3pZi5lklvAh9kXRAg==
+	t=1796933161;
+	b=GIX2ikpKQ2EpA77P8KPvqRGICzrTXa8wr06reqEWv3Zz6gczHuMtT1hzSWYy/iO2TQFV
+	 8Sm9KgahuKsQlxnupKFl3bw39bSLZ6TgjarC8yYXVKOP9eaI5acnbyyPjcCj6iPQct7ln
+	 5v2KMzk5beX5GCSfqgvYMOjc6YK392jLQYdvWwgbKVjR195x3HW04oqUFWThMCRH+vWyF
+	 1oBOz+j1d1aAYlaJX67MBIyOQEELOgOK8SMOnKk5N9XnS3TEqGAABgWaVTyp47uOLQCzZ
+	 cG5oVqKSMl3Ygr7gQ0hDHzyY7cvovYFgdJgHf1Ohjjj0hA5V9+loBjnPpEj0OQ2CNjg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913106;
-	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=I8m7zEfpv4gzV5bFYubP9EvZ9Lz/vnkdc1cUHbq4Rfc=;
-	b=TT1/G4OEV/2L5or3flfoSTqIOsnQVEunBxquJPI1EqowBc6UG0eb5FoxtAv+bT+qxi7v
-	 Q6w9hOhxuUEkDg7JXoTNuNeqxa2aSkhZuFhdCQufj7AncITNbCY+Y4G4+LQQAMmFPJjvO
-	 F0URooF7nAajWlo1oJ2/e8naQxTVyieXUGP6Ql5nqkADsUCgw2g7EL+tHYOMIXFb9mNyH
-	 cupssx4iysHdx0ZnfFAh1bY30aRbgEKjNrINHtQRJ70j6uSJoC3YO2QByVf/ExvyVpL3O
-	 5MGqNy8gfVqxzqVmqjUiXTk1BFCDDcNgitV4gmNrz0xM6fRnIbwArbUdIBBS02rgNdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933161;
+	h=Received:Delivered-To:Received:DMARC-Filter:X-Envelope-To:
+	 DKIM-Signature:X-Envelope-To:Received:X-Mizu-Trace-ID:X-Migadu-Flow:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WsIgpYPKN0tWiFeMXemiw7fVL3AKe+GNSHjM3t0F6+w=;
+	b=faDR8HXadWBGiN+kTCa/U9Tm3wgFYtf7c5ID6bNbmov1Rn4D27oL9/koRzAtYqCk+jvf
+	 K1//eGQp34DKaVVSLgXZvS7oA7MB6VjIk/g4hrQhvF8jMKlHDa8sZaAt+YHFfm24GN8U1
+	 LZEqTMgW5MI0ZYIiQediFOT7saPeUAsrfIrbylaIDVNKIk1kqqd+HvnPG94O68O2lhb3E
+	 Uta4JR+bbTJT+EOLm1YH40m2LIMrbBW1XzWoXIfbxd0YmvP92ZYu7cVOfMzuTvsZeSHND
+	 Z79BPQ3j+49WYMc5DguYe0pOwFVF48cdDl6pNt3U6F077ZZDn7okJUuQnabjtH1zZCw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uC8bbcTt;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p3pjiXzf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A619606A31A
-	for <tools@linux.kernel.org>; Thu, 10 Dec 2026 14:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED36606A33A
+	for <tools@linux.kernel.org>; Thu, 10 Dec 2026 20:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uC8bbcTt
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p3pjiXzf
 Received: by smtp.kernel.org (Postfix)
-	id 07F001F0092B; Thu, 10 Dec 2026 14:31:46 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+	id 2CF951F00A04; Thu, 10 Dec 2026 20:06:00 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=95.215.58.115
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796913105;
-	b=uMtloMBj4N5/rtEuFliohWR3uHh3OBKQYyr3F/GDIf6aXKX+q9/kliqEBKjUn7ZtAPVc
-	 l2AzdFytCZyEYc4FsZpLcpFH15ixMmM9ET7w0QaVkaQC8zvlwg7ELWxRmHT+Gmj1IrpO+
-	 ManV4XsZUFinXeF1naO3YuTlZe+yEnFdIsg02NGFkdzMzuFXH3iXz7+97MYSmGnkXeLhP
-	 AhUs+dCeKCF4MpNgkk813xmfKMU6HvlWPdJosgsGgxDQu8L2FaVoK15CpKN3pdeleD1mI
-	 g6fICcDF3P/+don06YYMm8ytn4CfemHJXJWQAhXZfQgTvKnJ27vmr5Cbtqv49z6LVww==
+	t=1796933159;
+	b=NZ5Q5B+vBzEfHDZDOYHkFW+BcpcWQeOqs1Ix2zZ2L2QdKHpID6agGzoxZvuTtuEFubEJ
+	 8KNID60EuJntTrrUD6fiLJ/gogudGgN8RCejABKZuW0nQ5ZMGX+jC4rTNljY5IKz7piQH
+	 MuRv2LxnM0SjTBcNc2qZF7wdbD5kchkyP/of+G2fVjIeHOxWo/bbj5MiQTHtAncnORCPN
+	 evPriZoaSF1fdiC/fTM7W1n2vsXpTTnVFfFqAmNb13JU4hD7arL8xXcxuN/FIX61Qgq69
+	 LkU/ATnMOXU4DLRITnKThGiyU4QtylJR9kpv6PLcbiGxhnPK27kxwLmCblnOr+SRLYA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796913105;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=I8m7zEfpv4gzV5bFYubP9EvZ9Lz/vnkdc1cUHbq4Rfc=;
-	b=MxMuxju9Ta/2rro4roUSOF1an7GCfr2DP+ASE1xIH75KO2RBEH6rD83fmKJ6yVAeMG+t
-	 uW2qLhi1IIillUSCYgTTsOH3eBw/CE8nNMCDaq49WFEdVK3JWYH63tkJlJYNfQnP7kQg0
-	 To3fc90Z/gMAdRwsEjMh+H1nI1VrtZP01BWyu1v8TL1adwnzrwXs/SyrClzrNPkyg4+T+
-	 LRGbWHJ0CSJN+VRUKmMBBwbACSnUU9v3lKykAyqjnykxIjtisBObTUcdy0WMxWDkBXjfM
-	 9E6U1ZurlFLW8St+xIdzOUDAjivMtWhofeZLPiGWaQRjfhzaK7fF7nM1hZEQ2FkkECQ==
+	c=relaxed/relaxed; t=1796933159;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WsIgpYPKN0tWiFeMXemiw7fVL3AKe+GNSHjM3t0F6+w=;
+	b=rRIb6m5tbg8iYsk2HQTX0zTKLap7PnezOTIKNxRHgjNm3A9RpD0xn8WXdbMnFP0BT8vF
+	 Cft1YQ4GGLZIUxew23Oi+ytpFAGlQt91KukC86gRB/AZ+Wn1Ohq7eNHTPrEQDSm0g/ujS
+	 aDmAxUdJrQ4SCb+aUa9/S9jxlYxR1jreNBdsxd1uZw1IsCdNYU2nTgxeTf71N7zbjCxva
+	 lRe8k4hXvxMXM3aAhEQQ0Ha6b23N5JGla3Er6u6QPv1sHLeuq/7S17TjEYu+X64rDecEn
+	 mDZiiTof60newn88w1fKdlBRXruAzswybkp+zVIW8lRJxIXrTVrZXT8PACqyotgIKZg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uC8bbcTt;
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p3pjiXzf;
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=95.215.58.115
+Received: from mta1.migadu.com (out-115.mta1.migadu.com [95.215.58.115])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6AF361F00936
-	for <tools@kernel.org>; Thu, 10 Dec 2026 14:31:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 149641F00936
+	for <tools@kernel.org>; Thu, 10 Dec 2026 20:05:57 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uC8bbcTt
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 6AF361F00936
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so4285155e9.1
-        for <tools@kernel.org>; Thu, 10 Dec 2026 06:31:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796913104; x=1797517904; darn=kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=I8m7zEfpv4gzV5bFYubP9EvZ9Lz/vnkdc1cUHbq4Rfc=;
-        b=uC8bbcTtusXSDY0m82CWEsju0Vg4zP0uWKDPtX5gvOKkQwDWcwnyfmD3GyuLRPhR7g
-         W3VjJ1jBXB2W/qBcbkkdg01pbo33mWfYSPpb1iPH7PWXn5wbksOAfJ8Pjt9ajt1X0tBb
-         XJegoRJKk4bRRv27KWUrXGs9Gz4IBSaCpPLCJ5x+CytUVIVPCCBIJDAFbvIf9MhTpyvj
-         8EhiomFBTPmizbGNSAcrVSCmACs8I7LiQJ33mKV9U9umN4LMMTDeCr/3x8liI5W1+xuV
-         iQrPWv7/IkTD+x8uZqj78KnZiSby3yNvq4w0CiSjGQsEfsXdL0GKDRAzRB3wHyqRkt+C
-         CzsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796913104; x=1797517904;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=I8m7zEfpv4gzV5bFYubP9EvZ9Lz/vnkdc1cUHbq4Rfc=;
-        b=GPf1iZ/U/d8+z3qzuZWn5Q5DKOqA62cfwQL7mxPzr0KOfYMdWa7+r+7DdMtutQhqI1
-         tid5S907WFr4JVOpjNSWqnVh+K5GKFMHSvsNEJc+0jUhGquS8g0uBASyz5jitzeaEVvH
-         6CmI21nUAZfDPydjdmsBi67rMPWMBwoWoPvJUPJnFmaglEnAVS1YunYOXhut+/CdXE65
-         4GS6KLOapjAV1KHGhvOpSVZrnLw/MQnhSFyJssp5vk+g+TsEWOmnjExpWInROl9huW0/
-         aNH+meJMJ/GhG8TewHAeK7jCFPfdwbdLx5ugyp356e3v595j4lnkzOtEKIZotVw5bgy1
-         tneg==
-X-Gm-Message-State: APuU4Z/MXhov/ZT8fThu7r4CalAntwNiJuLdFb444aIF8s6g+5q2+GrQ
-	4U6JHWuXfNISk2VSlvRh74K5OuI56A7R6bPKeyuSpjIFUvedtti+Fspo/BZYIxhG
-X-Gm-Gg: AZFdTZekrLoLzSRq0Rhv6uL0V4o3hUhJOfetno9QCeCG/CJYW8eCW/NSpq2jrwlUdUY
-	Pq31FjTQ5Or6Fv3PMwrXdszjdTNIB6uYTN5oMr7FLWb1sJMwTET1NY2kucLZAKm1iYRGV4Pa6SB
-	bGf7iBz+oY44QW05B2Mzh7YwQDm7XAbqR0U0YB4aJmnq0rLC3cnlUR71mr/8xxWfZsVM2FZGIy7
-	p97eKDZLYjDGfQuDSoJAmYIxzroaT63xqNAjoU3ma5UZE2EvUzn/0/Tq1UISI7mjEBfJkC39H/F
-	197snpvUAa4ZN+IwHD52uxTyg8V6jGOopNOMdaByrQ43ho/Y3Z9HR2R9Z7f551m/tOtcbz+znYX
-	0jdQoj0LQ0mA8f0n3y5X9+8SqtkQmPWIkpBCUTimAM4Lj7vd/1804j61aFIdscM3x0Adfz9bs4Z
-	JGMpNbaQFIvilAzl7xxei8a5uQrdLJj6W8/QwiUCg1zudk1/hB32gN3crEZ7OoLO0axAEMFlphX
-	1sf8Aj4Bx+LZPsXqWDgduJKKFYYEfQxM19p70Z/Tnvhs3Xljdt2eHgVKWJPRgLD0dgYg8x7YKgr
-	EQUyjPLiYPrIzH7zcF8zpz7uyPIW70VzyGSw9jLdICi5vD6+Nf6Kw/L33wGdepRwESI3KlM3Ng5
-	DxdKHKCScqTbj/Xaa3LMf1rtWNY5efL2tcQ==
-X-Received: by 2002:a05:600c:670b:b0:4a1:dbdf:17a8 with SMTP id 5b1f17b1804b1-4bc0ece5b5emr110509895e9.2.1796913103832;
-        Thu, 10 Dec 2026 06:31:43 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4d4c7fsm66314725e9.12.2026.12.10.06.31.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:31:43 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-Date: Thu, 10 Dec 2026 15:31:27 +0100
-Subject: [PATCH b4] Include revision in exported patch filenames
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p3pjiXzf
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 149641F00936
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: tools@kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6UbPpszV9whJ2v3ik2ahYY0oghTPuMyHDV/dhK3OdEI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796933155; v=1; x=1797537955;
+ b=p3pjiXzfxDDEGoDEqN452Xg8Z/TC29Kh+pGdmKEIEORmG5YbZfXVGcIoNObMyJGGEzzB6muD
+ Zz3l68JMX5YmtRjA+p9bnv1ouYiZaLa3KVTLR4kt/g1HqV9dIerf9ysCvIxnnRSbDqLWcZmpMMv
+ WQTh92Lcl4B2d7Ns208lKAsM=
+X-Envelope-To: tools@kernel.org
+Received: by smtp.migadu.com with ESMTPS id c6c3521f06579eb0;
+	Thu, 10 Dec 2026 20:05:55 +0000
+X-Mizu-Trace-ID: c6c3521f06579eb0
+X-Migadu-Flow: FLOW_OUT
+From: Siratul Islam <siratul.islam@linux.dev>
+To: tools@kernel.org
+Cc: Siratul Islam <siratul.islam@linux.dev>
+Subject: [PATCH] review: show follow-up threads in the review sidebar
+Date: Fri, 11 Dec 2026 02:04:43 +0600
+Message-ID: <20261210200445.30346-1-siratul.islam@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -125,94 +95,220 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-master-v1-1-ca0e61e90f71@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBQFryJvbcAEK9ariIsYX/UL1ZJviyDev
- WldzjDMAWUUKprsQORHVNYlgc0zhMkvI40MieEKV1lnC/P0ujGaOtD5+42WQ40UvyIfsv9HLfo
- S3eX03c8M2++A8/wC4oOI0G4AAAA=
-X-Change-ID: 20261210-master-8ce2a95e1ed8
-To: "Kernel.org Tools" <tools@kernel.org>
-Cc: Konstantin Ryabitsev <konstantin@linuxfoundation.org>, 
- Christian Marangi <ansuelsmth@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2989; i=ansuelsmth@gmail.com;
- h=from:subject:message-id; bh=ohU/+vTjDEcsQWXC7nYXksT/VAPc98oN/yAFx1ADqeQ=;
- b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrGrfOMjywbkpfCsNy9ZYxvdFx+CJ5j2dBo6YKU
- tEdZcsA5viJATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCaxq3zgAKCRCsAB0Jrb/q
- 18i7B/9m68c0OxOmPZCXhie0zmRMEEU/rRk543T9oTxEvxDTXiJ1Ud24q1UvQY0OInP7Iwxusoj
- aLb7tgFrF488l3bESi3wJ2eVsguYGtRWTPxJ18Z8BV3Q8I/bdMxsf+1VpaB44m0aZ+qBCngyzAx
- rEYnXdpZKO05A6Y71h99DWkLcxogqqZlce8V93By3RpEDkY+C5t2b27NI+IeaneI2Jn1bCNvHSm
- X2XeJxzRDp2vQHopYZ1Vb02qHWLlmGCNJI8dGmSTQC2+IpsUrZYFET+35V2x6sdmBrrEtsm5yOA
- mNhaLLiPwMSNRFdU4OE1ac+WpReYUaYPxc/NujkVcsr1c9Cg
-X-Developer-Key: i=ansuelsmth@gmail.com; a=openpgp;
- fpr=45BADDEA9D7F5B5182BCB8B9AC001D09ADBFEAD7
+Content-Transfer-Encoding: 8bit
 
-Exporting different revisions of a series to the same directory can
-overwrite patches with identical subjects.
+The review sidebar showed all followups as siblings
+even followups to followups. This patch reuses the lite viewer's
+thread layout for the review sidebar.
 
-Include the revision in exported patch and email filenames when it is
-greater than one, matching the behaviour of git format-patch.
-
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Signed-off-by: Siratul Islam <siratul.islam@linux.dev>
 ---
- src/b4/__init__.py | 7 +++++--
- src/b4/ez.py       | 5 +++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ src/b4/review_tui/_common.py     | 19 +++++++++++++++++++
+ src/b4/review_tui/_lite_app.py   | 30 +++++-------------------------
+ src/b4/review_tui/_review_app.py | 26 ++++++++++++++++++++------
+ src/tests/test_tui_review.py     | 32 +++++++++++++++++++++++++++++++-
+ 4 files changed, 75 insertions(+), 32 deletions(-)
 
-diff --git a/src/b4/__init__.py b/src/b4/__init__.py
-index 03efe0f402a5..8696d05fc775 100644
---- a/src/b4/__init__.py
-+++ b/src/b4/__init__.py
-@@ -4065,10 +4065,13 @@ class LoreSubject:
+diff --git a/src/b4/review_tui/_common.py b/src/b4/review_tui/_common.py
+index c634d64..951f066 100644
+--- a/src/b4/review_tui/_common.py
++++ b/src/b4/review_tui/_common.py
+@@ -15,6 +15,7 @@ from typing import (
+     Any,
+     Callable,
+     Dict,
++    Iterator,
+     List,
+     Optional,
+     Protocol,
+@@ -137,6 +138,24 @@ if TYPE_CHECKING:
+     from b4.review_tui._modals import CheckLoadingScreen
  
-         return subject
+ _WorkerResult = TypeVar('_WorkerResult')
++_Node = TypeVar('_Node')
++
++
++def thread_tree_rows(
++    siblings: List[_Node],
++    children: Callable[[_Node], List[_Node]],
++    prefix: Optional[str] = None,
++) -> Iterator[Tuple[_Node, str]]:
++    """DFS-flatten the tree, yielding each node with its tree art."""
++    for i, node in enumerate(siblings):
++        is_last = i == len(siblings) - 1
++        if prefix is None:
++            branch = child_prefix = ''
++        else:
++            branch = prefix + ('\u2514\u2500>' if is_last else '\u251c\u2500>')
++            child_prefix = prefix + ('  ' if is_last else '\u2502 ')
++        yield node, branch
++        yield from thread_tree_rows(children(node), children, child_prefix)
  
--    def get_slug(self, sep: str = '_', with_counter: bool = True) -> str:
-+    def get_slug(self, sep: str = '_', with_counter: bool = True,
-+                 with_revision: bool = False) -> str:
-         unsafe = self.subject
-         if with_counter:
-             unsafe = '%04d%s%s' % (self.counter, sep, unsafe)
-+        if with_revision and self.revision != 1:
-+            unsafe = f'v{self.revision}{sep}{unsafe}'
-         return re.sub(r'\W+', sep, unsafe).strip(sep).lower()
  
-     def __repr__(self) -> str:
-@@ -7040,7 +7043,7 @@ def prepare_mail(
-                 ) from ex
-         if dryrun:
-             if output_dir:
--                filen = '%s.eml' % ls.get_slug(sep='-')
-+                filen = '%s.eml' % ls.get_slug(sep='-', with_revision=True)
-                 logger.info('  %s', filen)
-                 write_to = os.path.join(output_dir, filen)
-                 with open(write_to, 'wb') as fh:
-diff --git a/src/b4/ez.py b/src/b4/ez.py
-index a7093d4f4e0f..095f20207c26 100644
---- a/src/b4/ez.py
-+++ b/src/b4/ez.py
-@@ -3121,7 +3121,7 @@ def format_patch(output_dir: str) -> None:
-         msg.policy = email.policy.EmailPolicy(utf8=True, cte_type='8bit')
-         subject = msg.get('Subject', '')
-         ls = b4.LoreSubject(subject)
--        filen = '%s.patch' % ls.get_slug(sep='-')
-+        filen = '%s.patch' % ls.get_slug(sep='-', with_revision=True)
-         with open(os.path.join(output_dir, filen), 'wb') as fh:
-             fh.write(msg.as_bytes(unixfrom=True, policy=b4.emlpolicy))
-             logger.info('  %s', filen)
-@@ -3500,7 +3500,8 @@ def _resume_send(cmdargs: argparse.Namespace, session: SendSession) -> None:
-             if cmdargs.output_dir:
-                 dest = pathlib.Path(cmdargs.output_dir)
-                 dest.mkdir(parents=True, exist_ok=True)
--                slug = b4.LoreSubject(state.messages[index].subject).get_slug(sep='-')
-+                slug = b4.LoreSubject(state.messages[index].subject).get_slug(sep='-',
-+                                                                              with_revision=True)
-                 (dest / f'{slug}.eml').write_bytes(data)
-             else:
-                 logger.info(
-
----
-base-commit: a197217121f7bc3e4ea614d524eb741ab806dbd6
-change-id: 20261210-master-8ce2a95e1ed8
+ def mark_outgoing_seen(
+diff --git a/src/b4/review_tui/_lite_app.py b/src/b4/review_tui/_lite_app.py
+index 4460b4d..490ca89 100644
+--- a/src/b4/review_tui/_lite_app.py
++++ b/src/b4/review_tui/_lite_app.py
+@@ -33,6 +33,7 @@ from b4.review_tui._common import (
+     run_lore_worker,
+     send_suspended,
+     suspend_and_edit,
++    thread_tree_rows,
+ )
+ from b4.review_tui._modals import FollowupReplyPreviewScreen
+ 
+@@ -56,29 +57,6 @@ class ThreadNode:
+     is_answered: bool = False
+ 
+ 
+-def _flatten_tree(
+-    roots: List[ThreadNode],
+-    prefix: str = '',
+-    is_root: bool = True,
+-) -> List[ThreadNode]:
+-    """DFS-flatten a list of roots into a list with tree_art set."""
+-    result: List[ThreadNode] = []
+-    for i, node in enumerate(roots):
+-        is_last = i == len(roots) - 1
+-        if is_root:
+-            node.tree_art = ''
+-        else:
+-            node.tree_art = prefix + ('\u2514\u2500>' if is_last else '\u251c\u2500>')
+-        result.append(node)
+-        if node.children:
+-            if is_root:
+-                child_prefix = ''
+-            else:
+-                child_prefix = prefix + ('  ' if is_last else '\u2502 ')
+-            result.extend(_flatten_tree(node.children, child_prefix, is_root=False))
+-    return result
+-
+-
+ def build_thread_tree(lmbx: b4.LoreMailbox) -> List[ThreadNode]:
+     """Build a flat, DFS-ordered thread list from a LoreMailbox.
+ 
+@@ -111,9 +89,11 @@ def build_thread_tree(lmbx: b4.LoreMailbox) -> List[ThreadNode]:
+ 
+     _sort_recursive(roots)
+ 
+-    flat = _flatten_tree(roots)
+-    for i, node in enumerate(flat):
++    flat: List[ThreadNode] = []
++    for i, (node, branch) in enumerate(thread_tree_rows(roots, lambda n: n.children)):
+         node.depth = i  # store position for reference
++        node.tree_art = branch
++        flat.append(node)
+     return flat
+ 
+ 
+diff --git a/src/b4/review_tui/_review_app.py b/src/b4/review_tui/_review_app.py
+index 6172e4b..064fa7f 100644
+--- a/src/b4/review_tui/_review_app.py
++++ b/src/b4/review_tui/_review_app.py
+@@ -54,6 +54,7 @@ from b4.review_tui._common import (
+     send_suspended,
+     suspend_and_edit,
+     suspended,
++    thread_tree_rows,
+     worker_cancelled,
+ )
+ from b4.review_tui._modals import (
+@@ -110,14 +111,14 @@ class PatchListItem(ListItem):
+ class FollowupItem(ListItem):
+     """A follow-up entry in the patch list sidebar."""
+ 
+-    def __init__(self, name: str, display_idx: int, msgid: str) -> None:
++    def __init__(self, label: str, display_idx: int, msgid: str) -> None:
+         super().__init__()
+         self.display_idx = display_idx
+         self.msgid = msgid
+-        self._display_name = name
++        self._label_text = label
+ 
+     def compose(self) -> ComposeResult:
+-        st = Static(f'\u00a0\u00a0\u00a0\u00a0{self._display_name}', markup=False)
++        st = Static(self._label_text, markup=False)
+         st.styles.text_style = 'dim'
+         yield st
+ 
+@@ -483,10 +484,23 @@ class ReviewApp(LoreNodeShutdownMixin, CheckRunnerMixin, App[None]):
+         fc_list = self._followup_comments.get(display_idx, [])
+         if not fc_list:
+             return
+-        for e in fc_list:
++        # Entries arrive in date order, which is also the order of siblings.
++        visible = {e['msgid'] for e in fc_list}
++        roots: List[Dict[str, Any]] = []
++        children: Dict[str, List[Dict[str, Any]]] = {}
++        for entry in fc_list:
++            lmsg = entry.get('lmsg')
++            parent = lmsg.in_reply_to if lmsg else None
++            if parent and parent in visible:
++                children.setdefault(parent, []).append(entry)
++            else:
++                roots.append(entry)
++
++        for e, branch in thread_tree_rows(
++            roots, lambda entry: children.get(entry['msgid'], []), prefix='  '
++        ):
+             name = str(e.get('fromname') or e.get('fromemail') or '(unknown)')
+-            msgid = str(e.get('msgid', ''))
+-            lv.append(FollowupItem(name, display_idx, msgid))
++            lv.append(FollowupItem(f'{branch} {name}', display_idx, e['msgid']))
+ 
+     def _refresh_patch_item(self, display_idx: int) -> None:
+         """Refresh a single patch list item's label."""
+diff --git a/src/tests/test_tui_review.py b/src/tests/test_tui_review.py
+index dbe19ba..4cb352a 100644
+--- a/src/tests/test_tui_review.py
++++ b/src/tests/test_tui_review.py
+@@ -36,7 +36,7 @@ from b4.review_tui._common import filter_range_diff_for_commit
+ from b4.review_tui._modals import ConfirmScreen, NoteScreen, SendScreen
+ from b4.review_tui._review_app import FollowupItem, PatchListItem, ReviewApp
+ 
+-from .helpers.mail import followup_thread
++from .helpers.mail import followup_thread, make_msg
+ from .helpers.tracking import create_review_branch
+ from .helpers.tui import (
+     CUT_BUFFER,
+@@ -1752,6 +1752,36 @@ class TestPatchListItemPreMountStyling:
+ class TestLoadFollowupMsgs:
+     """What the follow-up pane gets from a thread."""
+ 
++    @pytest.mark.asyncio
++    async def test_sidebar_groups_replies_under_their_parent(self, gitdir: str) -> None:
++        branch, _shas = _create_review_branch_with_patches(
++            gitdir, 'sidebar-thread', ['patch 1']
++        )
++        app = ReviewApp(_build_session(gitdir, branch))
++        patch_id = app._patches[0]['header-info']['msgid']
++        replies = [('Alice', patch_id), ('Bob', patch_id), ('Carol', 'Alice@x')]
++        msgs = [
++            make_msg(
++                f'{name}@x',
++                'Re: [PATCH] patch 1',
++                from_addr=f'{name} <{name}@x>',
++                in_reply_to=parent,
++                date=f'Fri, 11 Dec 2026 12:0{minute}:00 +0000',
++            )
++            for minute, (name, parent) in enumerate(replies)
++        ]
++        async with app.run_test(size=(120, 30)) as pilot:
++            await pilot.pause()
++            app._load_followup_msgs(msgs)
++            await pilot.pause()
++            rows = app.query_one('#patch-list', ListView).query(FollowupItem)
++            labels = [(row.msgid, static_text(row.query_one(Static))) for row in rows]
++            assert labels == [
++                ('Alice@x', '  \u251c\u2500> Alice'),
++                ('Carol@x', '  \u2502 \u2514\u2500> Carol'),
++                ('Bob@x', '  \u2514\u2500> Bob'),
++            ]
++
+     @pytest.mark.asyncio
+     async def test_every_reply_loaded(self, gitdir: str) -> None:
+         """What each entry holds is covered by TestParseFollowupComments;
+-- 
+2.56.1
 
