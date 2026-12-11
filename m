@@ -1,91 +1,108 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796933161;
-	b=GIX2ikpKQ2EpA77P8KPvqRGICzrTXa8wr06reqEWv3Zz6gczHuMtT1hzSWYy/iO2TQFV
-	 8Sm9KgahuKsQlxnupKFl3bw39bSLZ6TgjarC8yYXVKOP9eaI5acnbyyPjcCj6iPQct7ln
-	 5v2KMzk5beX5GCSfqgvYMOjc6YK392jLQYdvWwgbKVjR195x3HW04oqUFWThMCRH+vWyF
-	 1oBOz+j1d1aAYlaJX67MBIyOQEELOgOK8SMOnKk5N9XnS3TEqGAABgWaVTyp47uOLQCzZ
-	 cG5oVqKSMl3Ygr7gQ0hDHzyY7cvovYFgdJgHf1Ohjjj0hA5V9+loBjnPpEj0OQ2CNjg==
+	t=1796982248;
+	b=fWFPoBtbVynm5F4u3+tY3G6r4oCAhGyjGvnk8oj4M1Fj7nEgRVAsADJ932rJYo8kXsof
+	 NnT0xYqbAjcswvaXUv9LQ6GwTUEmf3tfDd8BcxTw9fR+B5htQrmC62Uz9VpNRxlaygYLO
+	 6cU2uDhrvNJmIV/SDoQTFdqPQ37iRomcmE03uBG5FPEsVFv022qFSC9IINgRtr1MoTTuI
+	 x+qy4yAUTFP/PTwvY6puC7dhRJnmhSD3+hZBORCOzWYO0iTBOsBTGqnWG2TuFqVoxuK13
+	 t6uSHVtMVa00k8oNLj2vDf7W5/qcUGzdfRHL1XQL6Ylxdt2wEm+ajzn/cmKDaNhZhHQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933161;
-	h=Received:Delivered-To:Received:DMARC-Filter:X-Envelope-To:
-	 DKIM-Signature:X-Envelope-To:Received:X-Mizu-Trace-ID:X-Migadu-Flow:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WsIgpYPKN0tWiFeMXemiw7fVL3AKe+GNSHjM3t0F6+w=;
-	b=faDR8HXadWBGiN+kTCa/U9Tm3wgFYtf7c5ID6bNbmov1Rn4D27oL9/koRzAtYqCk+jvf
-	 K1//eGQp34DKaVVSLgXZvS7oA7MB6VjIk/g4hrQhvF8jMKlHDa8sZaAt+YHFfm24GN8U1
-	 LZEqTMgW5MI0ZYIiQediFOT7saPeUAsrfIrbylaIDVNKIk1kqqd+HvnPG94O68O2lhb3E
-	 Uta4JR+bbTJT+EOLm1YH40m2LIMrbBW1XzWoXIfbxd0YmvP92ZYu7cVOfMzuTvsZeSHND
-	 Z79BPQ3j+49WYMc5DguYe0pOwFVF48cdDl6pNt3U6F077ZZDn7okJUuQnabjtH1zZCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982248;
+	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:Received:
+	 X-Zone-Loop:x-campaign-type:x-transaction-id:x-swg-uid:X-Mailer:
+	 Message-ID:x-swg-bid:Feedback-ID:x-campaign-id:x-client-id:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:
+	 X-Bm-Milter-Handled:X-Bm-Transport-Timestamp;
+	bh=EGu9Nx1A8tQp68OCRHeMXOpQsVIs1oSBvmGciqOiRQ4=;
+	b=kpAaI+BrYnNz3Mg0/CaxuAa/8qj9i5AbjpD7pO+PzXtwsX09mbeRJkegZhl2asVDIgBi
+	 Px3ex+5EUrPWKAgip2w+pg1eLKzWWwYodmU0RJ9DtzZKCYQsx3YevI+7xR1y4e3aG1a0Z
+	 ytg09GWCsDFdLLuujMrkprMf5TD5kRTHkhs8hLFDH1H7ZGvDtCMBRxuvtqyR0lXjYM0ro
+	 xHYKCksilpyS+TY66f9Je8u6UTj1UadEZyISiGklvp8TL2y2b6/8zKOHHqLMZTtzzD8zW
+	 1XiXDINR2HSegoaOIDad1dugIckFszdg4cjqZM6OFSLRR2/xuQtwky74UyY4JJ8Qr1A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p3pjiXzf;
+	dkim=pass header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=kpsNidev;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED36606A33A
-	for <tools@linux.kernel.org>; Thu, 10 Dec 2026 20:06:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E66360A2607
+	for <tools@linux.kernel.org>; Fri, 11 Dec 2026 09:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p3pjiXzf
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=kpsNidev
 Received: by smtp.kernel.org (Postfix)
-	id 2CF951F00A04; Thu, 10 Dec 2026 20:06:00 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=95.215.58.115
+	id 3DEA41F0093B; Fri, 11 Dec 2026 09:44:08 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.255.28.18
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796933159;
-	b=NZ5Q5B+vBzEfHDZDOYHkFW+BcpcWQeOqs1Ix2zZ2L2QdKHpID6agGzoxZvuTtuEFubEJ
-	 8KNID60EuJntTrrUD6fiLJ/gogudGgN8RCejABKZuW0nQ5ZMGX+jC4rTNljY5IKz7piQH
-	 MuRv2LxnM0SjTBcNc2qZF7wdbD5kchkyP/of+G2fVjIeHOxWo/bbj5MiQTHtAncnORCPN
-	 evPriZoaSF1fdiC/fTM7W1n2vsXpTTnVFfFqAmNb13JU4hD7arL8xXcxuN/FIX61Qgq69
-	 LkU/ATnMOXU4DLRITnKThGiyU4QtylJR9kpv6PLcbiGxhnPK27kxwLmCblnOr+SRLYA==
+	t=1796982248;
+	b=pTLixg2AoI8pPD+5GI7Srg0ZFJXdyaQatNOACGC9cVILS/3fBYbG6bpq38REh2pnkyb6
+	 aYW3kE53qNEMPUf1iR1mWzbSZvlJKccKzh2x7odjm2ObW4g3/HyYzdHo4atYXRMz3iEJ+
+	 Dt8XHmf8WLsAf5q6lWghMsjozFqgk2B5ZAAakX8+PA0pt6HeIBNzdeUznV0fLZiIHrB2o
+	 XAxQwbPSI+4sZ8FEMeLT5HXjTTPkPUol0bl1XbQ9Mcpl8alG5uG/6cLxaDbI38cbqyrSb
+	 4XPibMqD4cihrP+zha72EUMDBgjv+/g3M9aH3A8m16was4H5SVOHRJjuFheJCBUMFgg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796933159;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WsIgpYPKN0tWiFeMXemiw7fVL3AKe+GNSHjM3t0F6+w=;
-	b=rRIb6m5tbg8iYsk2HQTX0zTKLap7PnezOTIKNxRHgjNm3A9RpD0xn8WXdbMnFP0BT8vF
-	 Cft1YQ4GGLZIUxew23Oi+ytpFAGlQt91KukC86gRB/AZ+Wn1Ohq7eNHTPrEQDSm0g/ujS
-	 aDmAxUdJrQ4SCb+aUa9/S9jxlYxR1jreNBdsxd1uZw1IsCdNYU2nTgxeTf71N7zbjCxva
-	 lRe8k4hXvxMXM3aAhEQQ0Ha6b23N5JGla3Er6u6QPv1sHLeuq/7S17TjEYu+X64rDecEn
-	 mDZiiTof60newn88w1fKdlBRXruAzswybkp+zVIW8lRJxIXrTVrZXT8PACqyotgIKZg==
+	c=relaxed/relaxed; t=1796982248;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Zone-Loop:x-campaign-type:
+	 x-transaction-id:x-swg-uid:X-Mailer:Message-ID:x-swg-bid:Feedback-ID:
+	 x-campaign-id:x-client-id:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Developer-Signature:X-Developer-Key:X-Bm-Milter-Handled:
+	 X-Bm-Transport-Timestamp;
+	bh=EGu9Nx1A8tQp68OCRHeMXOpQsVIs1oSBvmGciqOiRQ4=;
+	b=BvqJ4fpiOk+FY9cBnCeI4mp6giIV7bdqNcRy29FpBfSHhZNgqXqaDCG9w8Xwsb1oPzE/
+	 ptI8qTe2sPpxA3bT8YrfxYnts+pkw80ziTBrtlUA8gHX3mYxjVcLBYUFM6sQ/WZqJnYef
+	 yZuRGPMfsklEUDWH/t/DFiQp9DQTBaO2L2cwGfy9oyZfg7k2z2/bcmWLTC6bvsMkZbGKA
+	 TA3H0UH4c0aF8Lk0RViM2wy/5rQ196+Mmf4C1WuelIAGztA6r+Z3BbXMc2+3e9BIzAexI
+	 Ra/ng1WUOd4X0uwZ68KN3oVKKai3bigTS+X2vS2pGOfvw8L4qJf0AwcGC33mCDgGBFA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p3pjiXzf;
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	arc=none smtp.remote-ip=95.215.58.115
-Received: from mta1.migadu.com (out-115.mta1.migadu.com [95.215.58.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=kpsNidev;
+	dmarc=pass header.from=vates.tech;
+	spf=pass smtp.mailfrom=swg.vates.tech;
+	arc=none smtp.remote-ip=185.255.28.18
+Received: from prod-mta-13.swg-srv.net (prod-mta-13.swg-srv.net [185.255.28.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 149641F00936
-	for <tools@kernel.org>; Thu, 10 Dec 2026 20:05:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id ED9181F00A1A
+	for <tools@kernel.org>; Fri, 11 Dec 2026 09:44:06 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p3pjiXzf
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 149641F00936
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=linux.dev
-X-Envelope-To: tools@kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6UbPpszV9whJ2v3ik2ahYY0oghTPuMyHDV/dhK3OdEI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796933155; v=1; x=1797537955;
- b=p3pjiXzfxDDEGoDEqN452Xg8Z/TC29Kh+pGdmKEIEORmG5YbZfXVGcIoNObMyJGGEzzB6muD
- Zz3l68JMX5YmtRjA+p9bnv1ouYiZaLa3KVTLR4kt/g1HqV9dIerf9ysCvIxnnRSbDqLWcZmpMMv
- WQTh92Lcl4B2d7Ns208lKAsM=
-X-Envelope-To: tools@kernel.org
-Received: by smtp.migadu.com with ESMTPS id c6c3521f06579eb0;
-	Thu, 10 Dec 2026 20:05:55 +0000
-X-Mizu-Trace-ID: c6c3521f06579eb0
-X-Migadu-Flow: FLOW_OUT
-From: Siratul Islam <siratul.islam@linux.dev>
-To: tools@kernel.org
-Cc: Siratul Islam <siratul.islam@linux.dev>
-Subject: [PATCH] review: show follow-up threads in the review sidebar
-Date: Fri, 11 Dec 2026 02:04:43 +0600
-Message-ID: <20261210200445.30346-1-siratul.islam@linux.dev>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=kpsNidev
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org ED9181F00A1A
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=vates.tech
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=swg.vates.tech
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=EGu9Nx1A8tQp68OCRHeMXOpQsVIs1oSBvmGciqOiRQ4=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:feedback-id;
+ b=kpsNidev/u/NoAIpbcW3NeL60NT141IGkXd6QkBrsMcud+WOOP9gwSYJtuDdR6/ZFBSb1ZW0J
+ rg9MPhiyUDLRnrpg+XWPJ6o5gQ5gZrcJwzPEMhqrHiqvgSc3kfvmnMhOgVxa3uFjTf8dfB5g/SI
+ ZEGVUPUNOlf2/78GM2wxQlBWal3xEmXx3GQa1OgY6CAH4xHW9LQ8OIFRjWj+iZul1zjuZhJCDxX
+ FkinRIVPEhBMERytwYnF9DZg1iJFNPS8EJRQahBWoJ3cRo8rc3QwYtZZALymvrvo32vfq+gY+NZ
+ JKm0MBik1A+UU8T6CQkRtgZIozyHosLFvZFNPF1E52cA==
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id 1a2647cf639000607d.001
+ for <tools@kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Fri, 11 Dec 2026 09:44:00 +0000
+X-Zone-Loop: 3e2e16ded6e776a78828baf7742116fada4b2874b130
+x-campaign-type: default
+x-transaction-id: a358d8a5-510d-4de2-b1e8-4176d3e48222
+x-swg-uid: 01-3437851d-4cd9-45fd-ad2d-6edfdb947411
+X-Mailer: Sweego
+Message-ID:
+ <1796982240.8631fc262581453bbf619ec5b2062170.1a2647cf639000607d@vates.tech>
+x-swg-bid: 1796982240.8631fc262581453bbf619ec5b2062170.1a2647cf639000607d
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+Received: from [100.68.94.6] (lfbn-lyo-1-344-32.w2-7.abo.wanadoo.fr [2.7.177.32])
+	(Authenticated sender: baptiste.le-duc)
+	by mail2.vates.fr (Postfix) with ESMTPSA id 08FBE81EAA;
+	Fri, 11 Dec 2026 10:44:00 +0100 (CET)
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+Date: Fri, 11 Dec 2026 10:43:55 +0100
+Subject: [PATCH b4] ez: drop recipients below the changelog from the sent
+ cover
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -95,220 +112,133 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNywrCMBBFf6XM2kETS0F/RVzkMWlHbFpmYhFL/
+ 91Gl+dwOXcFJWFSuDYrCC2sPOUdzKGBMLjcE3LcGezJdsYag/RBLcIzjqzz0wWKGKaFBCNpUYw
+ X64xNbTp3CfbILJT4/Tu4gW/h/nf68g8KpZbryjsl9OJyGKqahHvOx9FpIYFt+wLhG+WMpgAAA
+ A==
+X-Change-ID: 20261211-ez-strip-misplaced-cover-dests-d92a12f4f36f
+To: tools@kernel.org
+Cc: Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+ Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796982234; l=4624;
+ i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
+ bh=MlNs8t5TY+nU166C1QseN2lK7seOdEKKTi1hNbh3Rik=;
+ b=iY4XFaJgB6oTNnL7FqPsCnwuovD4Qlq7ORgGPyErf0L800r/A8YEoOUDceSTCENhuyPKgCrQX
+ saK9O730mmqDx9Nq+XjRb2OzEe9+5pBAy3IK6uDKnfOR8IPr2do/XC/
+X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
+ pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1796982240100
 
-The review sidebar showed all followups as siblings
-even followups to followups. This patch reuses the lite viewer's
-thread layout for the review sidebar.
+Older b4 versions appended the To/Cc trailers of --auto-to-cc at the end
+of the cover, below the changelog. Since commit 3d1b88fd2103 ("prep:
+preserve recipients above cover changelogs"), get_cover_dests() finds
+those addresses and sends the series to them, but removes To/Cc only
+from the trailer block above the "---" line. The ones below it stay in
+the cover letter and are sent as text, after the changelog.
 
-Signed-off-by: Siratul Islam <siratul.islam@linux.dev>
+Remove those To/Cc lines from the notes as well, together with the
+paragraph that held them when nothing else is left in it. Every other
+line of the notes is kept as it is.
+
+Signed-off-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
 ---
- src/b4/review_tui/_common.py     | 19 +++++++++++++++++++
- src/b4/review_tui/_lite_app.py   | 30 +++++-------------------------
- src/b4/review_tui/_review_app.py | 26 ++++++++++++++++++++------
- src/tests/test_tui_review.py     | 32 +++++++++++++++++++++++++++++++-
- 4 files changed, 75 insertions(+), 32 deletions(-)
+ src/b4/ez.py         | 22 ++++++++++++++++++++--
+ src/tests/test_ez.py | 33 +++++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+), 2 deletions(-)
 
-diff --git a/src/b4/review_tui/_common.py b/src/b4/review_tui/_common.py
-index c634d64..951f066 100644
---- a/src/b4/review_tui/_common.py
-+++ b/src/b4/review_tui/_common.py
-@@ -15,6 +15,7 @@ from typing import (
-     Any,
-     Callable,
-     Dict,
-+    Iterator,
-     List,
-     Optional,
-     Protocol,
-@@ -137,6 +138,24 @@ if TYPE_CHECKING:
-     from b4.review_tui._modals import CheckLoadingScreen
+diff --git a/src/b4/ez.py b/src/b4/ez.py
+index a7093d4..ed56886 100644
+--- a/src/b4/ez.py
++++ b/src/b4/ez.py
+@@ -2637,8 +2637,7 @@ def get_cover_dests(
+         cbody, force_patch_separator=True
+     )
+     # Earlier b4 versions could put recipients below the changelog. Find
+-    # those addresses too, but remove To/Cc only from the main trailer
+-    # block so the changelog stays intact.
++    # those addresses too.
+     all_trailers, _others = b4.LoreMessage.find_trailers(cbody)
+     tos = list()
+     ccs = list()
+@@ -2661,6 +2660,25 @@ def get_cover_dests(
+         for trailer in main_trailers
+         if trailer.lname not in ('to', 'cc') or trailer.addr is None
+     ]
++    # Drop the To/Cc lines below the changelog as well, or they are sent
++    # as text in the cover letter. Leave the rest of the notes intact.
++    paras = list()
++    for para in basement.split('\n\n'):
++        lines = list()
++        for line in para.split('\n'):
++            ltrs, _others = b4.LoreMessage.find_trailers(line)
++            if (
++                len(ltrs) == 1
++                and ltrs[0].lname in ('to', 'cc')
++                and ltrs[0].addr is not None
++            ):
++                continue
++            lines.append(line)
++        # Drop a paragraph that held only recipients
++        if para.strip() and not any(line.strip() for line in lines):
++            continue
++        paras.append('\n'.join(lines))
++    basement = '\n\n'.join(paras)
+     cbody = b4.LoreMessage.rebuild_message(htrs, cmsg, main_trailers, basement, sig)
+     return tos, ccs, cbody
  
- _WorkerResult = TypeVar('_WorkerResult')
-+_Node = TypeVar('_Node')
+diff --git a/src/tests/test_ez.py b/src/tests/test_ez.py
+index 4b265eb..58ac8ee 100644
+--- a/src/tests/test_ez.py
++++ b/src/tests/test_ez.py
+@@ -483,6 +483,39 @@ def test_get_cover_dests_without_diffstat() -> None:
+     )
+ 
+ 
++@pytest.mark.parametrize('separator', ['\n\n---\n', '\n---\n'])
++def test_get_cover_dests_strips_recipients_below_changelog(separator: str) -> None:
++    # Covers written by older b4 versions keep their recipients below the
++    # changelog, followed by what the cover template appends
++    cbody = (
++        'Describe the series.\n\n'
++        'Signed-off-by: Test Override <test-override@example.com>\n'
++        '---\nChanges in v2:\n- Update the implementation.\n'
++        '- Cc: no longer needed, kept as notes.\n\n'
++        'To: Project List <list@example.com>\n'
++        f'Cc: Maintainer <maintainer@example.com>{separator}'
++        'Test Override (1):\n      Add a file\n\n'
++        ' feature.txt | 1 +\n 1 file changed, 1 insertion(+)\n'
++        '---\nbase-commit: 1234abcd5678\n'
++    )
++
++    tos, ccs, body = b4.ez.get_cover_dests(cbody)
++
++    assert tos == [('Project List', 'list@example.com')]
++    assert ccs == [('Maintainer', 'maintainer@example.com')]
++    assert 'list@example.com' not in body
++    assert 'maintainer@example.com' not in body
++    assert body == (
++        'Describe the series.\n\n'
++        'Signed-off-by: Test Override <test-override@example.com>\n'
++        '---\nChanges in v2:\n- Update the implementation.\n'
++        '- Cc: no longer needed, kept as notes.\n\n---\n'
++        'Test Override (1):\n      Add a file\n\n'
++        ' feature.txt | 1 +\n 1 file changed, 1 insertion(+)\n'
++        '---\nbase-commit: 1234abcd5678\n'
++    )
 +
 +
-+def thread_tree_rows(
-+    siblings: List[_Node],
-+    children: Callable[[_Node], List[_Node]],
-+    prefix: Optional[str] = None,
-+) -> Iterator[Tuple[_Node, str]]:
-+    """DFS-flatten the tree, yielding each node with its tree art."""
-+    for i, node in enumerate(siblings):
-+        is_last = i == len(siblings) - 1
-+        if prefix is None:
-+            branch = child_prefix = ''
-+        else:
-+            branch = prefix + ('\u2514\u2500>' if is_last else '\u251c\u2500>')
-+            child_prefix = prefix + ('  ' if is_last else '\u2502 ')
-+        yield node, branch
-+        yield from thread_tree_rows(children(node), children, child_prefix)
- 
- 
- def mark_outgoing_seen(
-diff --git a/src/b4/review_tui/_lite_app.py b/src/b4/review_tui/_lite_app.py
-index 4460b4d..490ca89 100644
---- a/src/b4/review_tui/_lite_app.py
-+++ b/src/b4/review_tui/_lite_app.py
-@@ -33,6 +33,7 @@ from b4.review_tui._common import (
-     run_lore_worker,
-     send_suspended,
-     suspend_and_edit,
-+    thread_tree_rows,
- )
- from b4.review_tui._modals import FollowupReplyPreviewScreen
- 
-@@ -56,29 +57,6 @@ class ThreadNode:
-     is_answered: bool = False
- 
- 
--def _flatten_tree(
--    roots: List[ThreadNode],
--    prefix: str = '',
--    is_root: bool = True,
--) -> List[ThreadNode]:
--    """DFS-flatten a list of roots into a list with tree_art set."""
--    result: List[ThreadNode] = []
--    for i, node in enumerate(roots):
--        is_last = i == len(roots) - 1
--        if is_root:
--            node.tree_art = ''
--        else:
--            node.tree_art = prefix + ('\u2514\u2500>' if is_last else '\u251c\u2500>')
--        result.append(node)
--        if node.children:
--            if is_root:
--                child_prefix = ''
--            else:
--                child_prefix = prefix + ('  ' if is_last else '\u2502 ')
--            result.extend(_flatten_tree(node.children, child_prefix, is_root=False))
--    return result
--
--
- def build_thread_tree(lmbx: b4.LoreMailbox) -> List[ThreadNode]:
-     """Build a flat, DFS-ordered thread list from a LoreMailbox.
- 
-@@ -111,9 +89,11 @@ def build_thread_tree(lmbx: b4.LoreMailbox) -> List[ThreadNode]:
- 
-     _sort_recursive(roots)
- 
--    flat = _flatten_tree(roots)
--    for i, node in enumerate(flat):
-+    flat: List[ThreadNode] = []
-+    for i, (node, branch) in enumerate(thread_tree_rows(roots, lambda n: n.children)):
-         node.depth = i  # store position for reference
-+        node.tree_art = branch
-+        flat.append(node)
-     return flat
- 
- 
-diff --git a/src/b4/review_tui/_review_app.py b/src/b4/review_tui/_review_app.py
-index 6172e4b..064fa7f 100644
---- a/src/b4/review_tui/_review_app.py
-+++ b/src/b4/review_tui/_review_app.py
-@@ -54,6 +54,7 @@ from b4.review_tui._common import (
-     send_suspended,
-     suspend_and_edit,
-     suspended,
-+    thread_tree_rows,
-     worker_cancelled,
- )
- from b4.review_tui._modals import (
-@@ -110,14 +111,14 @@ class PatchListItem(ListItem):
- class FollowupItem(ListItem):
-     """A follow-up entry in the patch list sidebar."""
- 
--    def __init__(self, name: str, display_idx: int, msgid: str) -> None:
-+    def __init__(self, label: str, display_idx: int, msgid: str) -> None:
-         super().__init__()
-         self.display_idx = display_idx
-         self.msgid = msgid
--        self._display_name = name
-+        self._label_text = label
- 
-     def compose(self) -> ComposeResult:
--        st = Static(f'\u00a0\u00a0\u00a0\u00a0{self._display_name}', markup=False)
-+        st = Static(self._label_text, markup=False)
-         st.styles.text_style = 'dim'
-         yield st
- 
-@@ -483,10 +484,23 @@ class ReviewApp(LoreNodeShutdownMixin, CheckRunnerMixin, App[None]):
-         fc_list = self._followup_comments.get(display_idx, [])
-         if not fc_list:
-             return
--        for e in fc_list:
-+        # Entries arrive in date order, which is also the order of siblings.
-+        visible = {e['msgid'] for e in fc_list}
-+        roots: List[Dict[str, Any]] = []
-+        children: Dict[str, List[Dict[str, Any]]] = {}
-+        for entry in fc_list:
-+            lmsg = entry.get('lmsg')
-+            parent = lmsg.in_reply_to if lmsg else None
-+            if parent and parent in visible:
-+                children.setdefault(parent, []).append(entry)
-+            else:
-+                roots.append(entry)
-+
-+        for e, branch in thread_tree_rows(
-+            roots, lambda entry: children.get(entry['msgid'], []), prefix='  '
-+        ):
-             name = str(e.get('fromname') or e.get('fromemail') or '(unknown)')
--            msgid = str(e.get('msgid', ''))
--            lv.append(FollowupItem(name, display_idx, msgid))
-+            lv.append(FollowupItem(f'{branch} {name}', display_idx, e['msgid']))
- 
-     def _refresh_patch_item(self, display_idx: int) -> None:
-         """Refresh a single patch list item's label."""
-diff --git a/src/tests/test_tui_review.py b/src/tests/test_tui_review.py
-index dbe19ba..4cb352a 100644
---- a/src/tests/test_tui_review.py
-+++ b/src/tests/test_tui_review.py
-@@ -36,7 +36,7 @@ from b4.review_tui._common import filter_range_diff_for_commit
- from b4.review_tui._modals import ConfirmScreen, NoteScreen, SendScreen
- from b4.review_tui._review_app import FollowupItem, PatchListItem, ReviewApp
- 
--from .helpers.mail import followup_thread
-+from .helpers.mail import followup_thread, make_msg
- from .helpers.tracking import create_review_branch
- from .helpers.tui import (
-     CUT_BUFFER,
-@@ -1752,6 +1752,36 @@ class TestPatchListItemPreMountStyling:
- class TestLoadFollowupMsgs:
-     """What the follow-up pane gets from a thread."""
- 
-+    @pytest.mark.asyncio
-+    async def test_sidebar_groups_replies_under_their_parent(self, gitdir: str) -> None:
-+        branch, _shas = _create_review_branch_with_patches(
-+            gitdir, 'sidebar-thread', ['patch 1']
-+        )
-+        app = ReviewApp(_build_session(gitdir, branch))
-+        patch_id = app._patches[0]['header-info']['msgid']
-+        replies = [('Alice', patch_id), ('Bob', patch_id), ('Carol', 'Alice@x')]
-+        msgs = [
-+            make_msg(
-+                f'{name}@x',
-+                'Re: [PATCH] patch 1',
-+                from_addr=f'{name} <{name}@x>',
-+                in_reply_to=parent,
-+                date=f'Fri, 11 Dec 2026 12:0{minute}:00 +0000',
-+            )
-+            for minute, (name, parent) in enumerate(replies)
-+        ]
-+        async with app.run_test(size=(120, 30)) as pilot:
-+            await pilot.pause()
-+            app._load_followup_msgs(msgs)
-+            await pilot.pause()
-+            rows = app.query_one('#patch-list', ListView).query(FollowupItem)
-+            labels = [(row.msgid, static_text(row.query_one(Static))) for row in rows]
-+            assert labels == [
-+                ('Alice@x', '  \u251c\u2500> Alice'),
-+                ('Carol@x', '  \u2502 \u2514\u2500> Carol'),
-+                ('Bob@x', '  \u2514\u2500> Bob'),
-+            ]
-+
-     @pytest.mark.asyncio
-     async def test_every_reply_loaded(self, gitdir: str) -> None:
-         """What each entry holds is covered by TestParseFollowupComments;
--- 
-2.56.1
+ @pytest.mark.parametrize('with_diffstat', [False, True])
+ def test_mixin_cover_relocates_basement_without_change_id(with_diffstat: bool) -> None:
+     """A cover whose basement omits `change-id:` must still relocate the
+
+---
+base-commit: a197217121f7bc3e4ea614d524eb741ab806dbd6
+change-id: 20261211-ez-strip-misplaced-cover-dests-d92a12f4f36f
+
+Best regards,
+--  
+Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
