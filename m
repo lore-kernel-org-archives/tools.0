@@ -1,108 +1,107 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796982248;
-	b=fWFPoBtbVynm5F4u3+tY3G6r4oCAhGyjGvnk8oj4M1Fj7nEgRVAsADJ932rJYo8kXsof
-	 NnT0xYqbAjcswvaXUv9LQ6GwTUEmf3tfDd8BcxTw9fR+B5htQrmC62Uz9VpNRxlaygYLO
-	 6cU2uDhrvNJmIV/SDoQTFdqPQ37iRomcmE03uBG5FPEsVFv022qFSC9IINgRtr1MoTTuI
-	 x+qy4yAUTFP/PTwvY6puC7dhRJnmhSD3+hZBORCOzWYO0iTBOsBTGqnWG2TuFqVoxuK13
-	 t6uSHVtMVa00k8oNLj2vDf7W5/qcUGzdfRHL1XQL6Ylxdt2wEm+ajzn/cmKDaNhZhHQ==
+	t=1797075251;
+	b=TlGiV+Zf4h/QhZytU/EGek5IV49Eq3vN56VgdQpj0x3j02i17apCM7bl0BbN7CSkgXHx
+	 mosX8RnEH+eQG6N/LaEB1C5Pv8ll1bTTly3grxeiHYNIx4PmG8gKflx/AsRoiiPE/yXZ+
+	 zzOlbqM6P9AQOLyYwhlD8Wh/EB5sNcm3JEUpj8IeYK8siPZCIhGDWeVX48uMU5zHolETT
+	 3Gq+TsueaDsjxYYTHtlEDRxCaLvse6l4kCUtnr5JVDxw2x/19ZWoqqXOzDPOoTIJwQfpI
+	 9I4v7waweCeC7+fvKnPAZjBEce2X9MOPXcyuFZ6FJXO47ahi7uW4c3vYQ0u5+kptrrQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982248;
-	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:Received:
-	 X-Zone-Loop:x-campaign-type:x-transaction-id:x-swg-uid:X-Mailer:
-	 Message-ID:x-swg-bid:Feedback-ID:x-campaign-id:x-client-id:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:
-	 X-Bm-Milter-Handled:X-Bm-Transport-Timestamp;
-	bh=EGu9Nx1A8tQp68OCRHeMXOpQsVIs1oSBvmGciqOiRQ4=;
-	b=kpAaI+BrYnNz3Mg0/CaxuAa/8qj9i5AbjpD7pO+PzXtwsX09mbeRJkegZhl2asVDIgBi
-	 Px3ex+5EUrPWKAgip2w+pg1eLKzWWwYodmU0RJ9DtzZKCYQsx3YevI+7xR1y4e3aG1a0Z
-	 ytg09GWCsDFdLLuujMrkprMf5TD5kRTHkhs8hLFDH1H7ZGvDtCMBRxuvtqyR0lXjYM0ro
-	 xHYKCksilpyS+TY66f9Je8u6UTj1UadEZyISiGklvp8TL2y2b6/8zKOHHqLMZTtzzD8zW
-	 1XiXDINR2HSegoaOIDad1dugIckFszdg4cjqZM6OFSLRR2/xuQtwky74UyY4JJ8Qr1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075251;
+	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Received:Date:Mime-Version:X-B4-Tracking:X-Change-Id:X-Mailer:
+	 Message-ID:Subject:From:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
+	b=fMfGN57oV1W7581Jxf961WnG/zf7PikuXG+eTyIMao+lqt0oCMY8WP0mu05V0LYFNHmR
+	 oXuwtl4Yy//w+/5MBC16kL+OlK2dXQzGmU3e4lbBJ3jPAjavNiW+FxQ//qT3I2+rsbxTB
+	 O6Y6jw3uy4lybgpimMYT4uUaqO6T38qkZf6PUwI5PyPT7j0JQnTUMdclDoR1PXqHs7nnh
+	 YNUPyNL0NMv679Yd7MdmdpCXBb2HQWmKm3Sj4fHu/vSaZHa2gxL+mz6PccHcjTPxd8RED
+	 SE778ltXd4sA9HPbxa+fXk7ekJNrYHsYoXD9bhfm9mPGyVkCGvQWX7B7U/7lZCTXVcQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=kpsNidev;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=prXtwxGc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E66360A2607
-	for <tools@linux.kernel.org>; Fri, 11 Dec 2026 09:44:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BF2606A32F
+	for <tools@linux.kernel.org>; Sat, 12 Dec 2026 11:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=kpsNidev
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=prXtwxGc
 Received: by smtp.kernel.org (Postfix)
-	id 3DEA41F0093B; Fri, 11 Dec 2026 09:44:08 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.255.28.18
+	id DA96C1F01566; Sat, 12 Dec 2026 11:34:10 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796982248;
-	b=pTLixg2AoI8pPD+5GI7Srg0ZFJXdyaQatNOACGC9cVILS/3fBYbG6bpq38REh2pnkyb6
-	 aYW3kE53qNEMPUf1iR1mWzbSZvlJKccKzh2x7odjm2ObW4g3/HyYzdHo4atYXRMz3iEJ+
-	 Dt8XHmf8WLsAf5q6lWghMsjozFqgk2B5ZAAakX8+PA0pt6HeIBNzdeUznV0fLZiIHrB2o
-	 XAxQwbPSI+4sZ8FEMeLT5HXjTTPkPUol0bl1XbQ9Mcpl8alG5uG/6cLxaDbI38cbqyrSb
-	 4XPibMqD4cihrP+zha72EUMDBgjv+/g3M9aH3A8m16was4H5SVOHRJjuFheJCBUMFgg==
+	t=1797075250;
+	b=bUfes78a7uMpxqGq22PBzYMHfjsUZ8y7DXIEDYdYTfgPqGBUP4yDPIvcsuqbwTdv/Oyk
+	 TeX5OZpbhwKHZcYSbWmZg0T6Q0nBwu7FCliMaORaAghaG7IeIQGRmuk+euYb8Yyb55+Ki
+	 arnBHAU+rH6JKLRFD59AuAWEfJn4Ib751WxXmkpt28iMszvFjOduqACJsLjLVDFmYLEyH
+	 B78rulduETRy9ac/ODuvUEgxL4MC0yH7JxiUXVwLIlBQCWVNv8RzQ2crSG0UMJEhCUkZI
+	 5KMTfKNoPMWIFijAtUICLVUg+6VHvsMyVWJ5hDaeVeXSycKer7nkRj5qwxjRiGuHrWQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796982248;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Zone-Loop:x-campaign-type:
-	 x-transaction-id:x-swg-uid:X-Mailer:Message-ID:x-swg-bid:Feedback-ID:
-	 x-campaign-id:x-client-id:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Developer-Signature:X-Developer-Key:X-Bm-Milter-Handled:
-	 X-Bm-Transport-Timestamp;
-	bh=EGu9Nx1A8tQp68OCRHeMXOpQsVIs1oSBvmGciqOiRQ4=;
-	b=BvqJ4fpiOk+FY9cBnCeI4mp6giIV7bdqNcRy29FpBfSHhZNgqXqaDCG9w8Xwsb1oPzE/
-	 ptI8qTe2sPpxA3bT8YrfxYnts+pkw80ziTBrtlUA8gHX3mYxjVcLBYUFM6sQ/WZqJnYef
-	 yZuRGPMfsklEUDWH/t/DFiQp9DQTBaO2L2cwGfy9oyZfg7k2z2/bcmWLTC6bvsMkZbGKA
-	 TA3H0UH4c0aF8Lk0RViM2wy/5rQ196+Mmf4C1WuelIAGztA6r+Z3BbXMc2+3e9BIzAexI
-	 Ra/ng1WUOd4X0uwZ68KN3oVKKai3bigTS+X2vS2pGOfvw8L4qJf0AwcGC33mCDgGBFA==
+	c=relaxed/relaxed; t=1797075250;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
+	b=FrGXuOwc7oMggWcRaw0e92o4IflZVe4YjKPXvSrTSR2Jt4uuI+euMiUM47gjTTjrO1hD
+	 WZ8mMMmMWB1n9ldN9RT8OCun4xMa+8mfY0EdLTWR0OOpavFjvoHSziIKfVFrutYtOTN7J
+	 thSfDKbDkWvziyhv3xZY80rGy/1kS0QXrLOJhn8B74nZfc/FJfLsB+YAlHVKrLczwN5Pe
+	 EGXrGYKd7/n4ZgJMMGkH3iEwaMe5NDaxdiv+tTtfb7ZnLQaubpPXbWjUEraLyKQ5r+OXP
+	 EJrZtpBi8OdnTLIY8A/qSnXrlHr7BT8qffQ2uBmmdDo8nwej2ENFXPCMAnbNr1KUPlQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=kpsNidev;
-	dmarc=pass header.from=vates.tech;
-	spf=pass smtp.mailfrom=swg.vates.tech;
-	arc=none smtp.remote-ip=185.255.28.18
-Received: from prod-mta-13.swg-srv.net (prod-mta-13.swg-srv.net [185.255.28.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=prXtwxGc;
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ED9181F00A1A
-	for <tools@kernel.org>; Fri, 11 Dec 2026 09:44:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id ED59E1F01564
+	for <tools@kernel.org>; Sat, 12 Dec 2026 11:34:09 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=kpsNidev
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org ED9181F00A1A
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=vates.tech
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=swg.vates.tech
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=EGu9Nx1A8tQp68OCRHeMXOpQsVIs1oSBvmGciqOiRQ4=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:feedback-id;
- b=kpsNidev/u/NoAIpbcW3NeL60NT141IGkXd6QkBrsMcud+WOOP9gwSYJtuDdR6/ZFBSb1ZW0J
- rg9MPhiyUDLRnrpg+XWPJ6o5gQ5gZrcJwzPEMhqrHiqvgSc3kfvmnMhOgVxa3uFjTf8dfB5g/SI
- ZEGVUPUNOlf2/78GM2wxQlBWal3xEmXx3GQa1OgY6CAH4xHW9LQ8OIFRjWj+iZul1zjuZhJCDxX
- FkinRIVPEhBMERytwYnF9DZg1iJFNPS8EJRQahBWoJ3cRo8rc3QwYtZZALymvrvo32vfq+gY+NZ
- JKm0MBik1A+UU8T6CQkRtgZIozyHosLFvZFNPF1E52cA==
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id 1a2647cf639000607d.001
- for <tools@kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 11 Dec 2026 09:44:00 +0000
-X-Zone-Loop: 3e2e16ded6e776a78828baf7742116fada4b2874b130
-x-campaign-type: default
-x-transaction-id: a358d8a5-510d-4de2-b1e8-4176d3e48222
-x-swg-uid: 01-3437851d-4cd9-45fd-ad2d-6edfdb947411
-X-Mailer: Sweego
-Message-ID:
- <1796982240.8631fc262581453bbf619ec5b2062170.1a2647cf639000607d@vates.tech>
-x-swg-bid: 1796982240.8631fc262581453bbf619ec5b2062170.1a2647cf639000607d
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Received: from [100.68.94.6] (lfbn-lyo-1-344-32.w2-7.abo.wanadoo.fr [2.7.177.32])
-	(Authenticated sender: baptiste.le-duc)
-	by mail2.vates.fr (Postfix) with ESMTPSA id 08FBE81EAA;
-	Fri, 11 Dec 2026 10:44:00 +0100 (CET)
-From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Date: Fri, 11 Dec 2026 10:43:55 +0100
-Subject: [PATCH b4] ez: drop recipients below the changelog from the sent
- cover
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=prXtwxGc
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org ED59E1F01564
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c55f07466aaso25509366b.1
+        for <tools@kernel.org>; Sat, 12 Dec 2026 03:34:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797075248; x=1797680048; darn=kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
+        b=prXtwxGcp4W8XkoI4YdQkkIyoNqx8tDAvhlOrOhIsK2Z2T3dsrkKwGaarmIbt1oHZG
+         VDdua9eBA/RQZR4ROjNKLFKmZj7K/vC3xaUm5gAlBnY37aHQ5WftHCT69/knxcuAWJHK
+         S8PLhD7Wo3/pmejCpibDQ1zfiHGVVjfdQrGsazsI8nA5McK9Owo/Xjoo5akNr8b7HuhP
+         pVpH5ZghfYQIlZRGq4rKFZcPY8YKjlCAURcTb/NKl0KuBhJIawahRYK/6GKdY6ZpOYMh
+         FsMmUdwrojU33rGm4Xnhfb1G2XB9DtdVCRJcYBwGeB5NFLhq5tRxpG4QBXqyPi3c8cjN
+         ynbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797075248; x=1797680048;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
+        b=0REuoKFBvZeuI+gfJ7wbOggPmGRIbC9IAQTWGc1M15iTuomcnYjJHIlozpOQKOWYMv
+         edc5OAmhUpb/z1QVErQ0Uv1DHu1R3iH2s4qrtSAACcOAwjWLRSZe4THex7npz81X65v1
+         c2NbqqYpdp5jHueS+pB+y2F1HZOFUYU6Gk9mpwXIA37rEMF1yseYqwSg0Zu3uAXKLICV
+         RnQf4nEIx1V1CqbVVImmAGznmbSc8O1v9TyKF+5QNDbQR+NtSkfTsTpJr1KWaNhYdYOq
+         7gcqPmJlJgS6uPLMZg/chcXat/oqv4mvABMdGV9yJ7Vq3IBXZ39Noo08U5o3ezNN4IfQ
+         6eMQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrk2NNzDIpzWnH3jZqGsmWoSywOIbRzbq0UNJFXYch1PpmUgobDFqGV7GmRTp1l69jIx2Ung==@kernel.org
+X-Gm-Message-State: AB4q+uF9wvwU+wynKm/dh7qihrEHNg5BOPQsPuOa6ljqPXfSNgtbO7/f
+	V8TcN/SNNNuvt4lluz0H3NxPmpSr2eV09bW7TR5x2HtJ8AqGVJ0KTtnCicCtZg45nLSki1OQ5PL
+	G8A==
+X-Received: from ejdf4.prod.google.com ([2002:a17:906:844:b0:c32:b659:5925])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:4fc9:b0:c49:bc1f:fe2d
+ with SMTP id a640c23a62f3a-c55eddc23d8mr73665366b.28.1797075248089; Sat, 12
+ Dec 2026 03:34:08 -0800 (PST)
+Date: Sat, 12 Dec 2026 12:33:38 +0100
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -111,134 +110,85 @@ List-Subscribe: <mailto:tools+subscribe@linux.kernel.org>
 List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIABExHWsC/x2MSQqAMAwAvyI5G7DBBf2KeKgx2uBKKyKIf7d4H
+ IaZB4J4lQBN8oCXS4PuWwSTJsDObpOgDpGBMioNGUJ2wvNhT3Y46o2r1aW3PCP3lRR5XdBQE8T 68BL9f2679/0A9uL4v2kAAAA=
+X-Change-Id: 20261212-checkpatch-fix-mailback-cb7e54952d92
+X-Mailer: b4 0.14.3
+Message-ID: <20261212-checkpatch-fix-mailback-v1-1-f66fcddc7622@google.com>
+Subject: [PATCH] checkpatch: fix --mailback missing SoB/Fixes check
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Andy Whitcroft <apw@canonical.com>, Ingo Molnar <mingo@kernel.org>, linux-kernel@vger.kernel.org, 
+	tools@kernel.org, "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNywrCMBBFf6XM2kETS0F/RVzkMWlHbFpmYhFL/
- 91Gl+dwOXcFJWFSuDYrCC2sPOUdzKGBMLjcE3LcGezJdsYag/RBLcIzjqzz0wWKGKaFBCNpUYw
- X64xNbTp3CfbILJT4/Tu4gW/h/nf68g8KpZbryjsl9OJyGKqahHvOx9FpIYFt+wLhG+WMpgAAA
- A==
-X-Change-ID: 20261211-ez-strip-misplaced-cover-dests-d92a12f4f36f
-To: tools@kernel.org
-Cc: Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
- Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796982234; l=4624;
- i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
- bh=MlNs8t5TY+nU166C1QseN2lK7seOdEKKTi1hNbh3Rik=;
- b=iY4XFaJgB6oTNnL7FqPsCnwuovD4Qlq7ORgGPyErf0L800r/A8YEoOUDceSTCENhuyPKgCrQX
- saK9O730mmqDx9Nq+XjRb2OzEe9+5pBAy3IK6uDKnfOR8IPr2do/XC/
-X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
- pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1796982240100
+Content-Transfer-Encoding: quoted-printable
 
-Older b4 versions appended the To/Cc trailers of --auto-to-cc at the end
-of the cover, below the changelog. Since commit 3d1b88fd2103 ("prep:
-preserve recipients above cover changelogs"), get_cover_dests() finds
-those addresses and sends the series to them, but removes To/Cc only
-from the trailer block above the "---" line. The ones below it stay in
-the cover letter and are sent as text, after the changelog.
+In --mailback mode, checkpatch currently exits early on clean patches
+before checking for missing Fixes: and Signed-off-by: trailers (as well
+as author sign-off mismatches).
 
-Remove those To/Cc lines from the notes as well, together with the
-paragraph that held them when nothing else is left in it. Every other
-line of the notes is kept as it is.
+Notably, `b4 prep --check` enables --mailback by default, so the trailer
+checks go silently unreported whenever they are the only issue.
 
-Signed-off-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+Since those diagnostics were already emitted whenever any unrelated
+warning or error was present, existing users were not able to rely on
+--mailback to suppress them, but could already do so if desired through
+`--no-signoff --no-fixes-tag`.
+
+Therefore, defer --mailback early exit until after the trailer checks
+unless the input is not a patch. In that case, reuse the pre-existing
+--no-patch infrastructure.
+
+Fixes: 8905a67c63ff ("update checkpatch.pl to version 0.12")
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- src/b4/ez.py         | 22 ++++++++++++++++++++--
- src/tests/test_ez.py | 33 +++++++++++++++++++++++++++++++++
- 2 files changed, 53 insertions(+), 2 deletions(-)
+ scripts/checkpatch.pl | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/src/b4/ez.py b/src/b4/ez.py
-index a7093d4..ed56886 100644
---- a/src/b4/ez.py
-+++ b/src/b4/ez.py
-@@ -2637,8 +2637,7 @@ def get_cover_dests(
-         cbody, force_patch_separator=True
-     )
-     # Earlier b4 versions could put recipients below the changelog. Find
--    # those addresses too, but remove To/Cc only from the main trailer
--    # block so the changelog stays intact.
-+    # those addresses too.
-     all_trailers, _others = b4.LoreMessage.find_trailers(cbody)
-     tos = list()
-     ccs = list()
-@@ -2661,6 +2660,25 @@ def get_cover_dests(
-         for trailer in main_trailers
-         if trailer.lname not in ('to', 'cc') or trailer.addr is None
-     ]
-+    # Drop the To/Cc lines below the changelog as well, or they are sent
-+    # as text in the cover letter. Leave the rest of the notes intact.
-+    paras = list()
-+    for para in basement.split('\n\n'):
-+        lines = list()
-+        for line in para.split('\n'):
-+            ltrs, _others = b4.LoreMessage.find_trailers(line)
-+            if (
-+                len(ltrs) == 1
-+                and ltrs[0].lname in ('to', 'cc')
-+                and ltrs[0].addr is not None
-+            ):
-+                continue
-+            lines.append(line)
-+        # Drop a paragraph that held only recipients
-+        if para.strip() and not any(line.strip() for line in lines):
-+            continue
-+        paras.append('\n'.join(lines))
-+    basement = '\n\n'.join(paras)
-     cbody = b4.LoreMessage.rebuild_message(htrs, cmsg, main_trailers, basement, sig)
-     return tos, ccs, cbody
- 
-diff --git a/src/tests/test_ez.py b/src/tests/test_ez.py
-index 4b265eb..58ac8ee 100644
---- a/src/tests/test_ez.py
-+++ b/src/tests/test_ez.py
-@@ -483,6 +483,39 @@ def test_get_cover_dests_without_diffstat() -> None:
-     )
- 
- 
-+@pytest.mark.parametrize('separator', ['\n\n---\n', '\n---\n'])
-+def test_get_cover_dests_strips_recipients_below_changelog(separator: str) -> None:
-+    # Covers written by older b4 versions keep their recipients below the
-+    # changelog, followed by what the cover template appends
-+    cbody = (
-+        'Describe the series.\n\n'
-+        'Signed-off-by: Test Override <test-override@example.com>\n'
-+        '---\nChanges in v2:\n- Update the implementation.\n'
-+        '- Cc: no longer needed, kept as notes.\n\n'
-+        'To: Project List <list@example.com>\n'
-+        f'Cc: Maintainer <maintainer@example.com>{separator}'
-+        'Test Override (1):\n      Add a file\n\n'
-+        ' feature.txt | 1 +\n 1 file changed, 1 insertion(+)\n'
-+        '---\nbase-commit: 1234abcd5678\n'
-+    )
+diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
+index b8b64f720191..3bdd19d39b4a 100755
+--- a/scripts/checkpatch.pl
++++ b/scripts/checkpatch.pl
+@@ -1298,6 +1298,7 @@ sub git_commit_info {
+=20
+ $chk_signoff =3D 0 if ($file);
+ $chk_fixes_tag =3D 0 if ($file);
++$chk_patch =3D 0 if ($mailback);
+=20
+ my @rawlines =3D ();
+ my @lines =3D ();
+@@ -7867,12 +7868,6 @@ sub process {
+ 		exit(0);
+ 	}
+=20
+-	# In mailback mode only produce a report in the negative, for
+-	# things that appear to be patches.
+-	if ($mailback && ($clean =3D=3D 1 || !$is_patch)) {
+-		exit(0);
+-	}
+-
+ 	# This is not a patch, and we are in 'no-patch' mode so
+ 	# just keep quiet.
+ 	if (!$chk_patch && !$is_patch) {
+@@ -7923,6 +7918,11 @@ sub process {
+ 		}
+ 	}
+=20
++	# In mailback mode only produce a report in the negative.
++	if ($mailback && $clean =3D=3D 1) {
++		exit(0);
++	}
 +
-+    tos, ccs, body = b4.ez.get_cover_dests(cbody)
-+
-+    assert tos == [('Project List', 'list@example.com')]
-+    assert ccs == [('Maintainer', 'maintainer@example.com')]
-+    assert 'list@example.com' not in body
-+    assert 'maintainer@example.com' not in body
-+    assert body == (
-+        'Describe the series.\n\n'
-+        'Signed-off-by: Test Override <test-override@example.com>\n'
-+        '---\nChanges in v2:\n- Update the implementation.\n'
-+        '- Cc: no longer needed, kept as notes.\n\n---\n'
-+        'Test Override (1):\n      Add a file\n\n'
-+        ' feature.txt | 1 +\n 1 file changed, 1 insertion(+)\n'
-+        '---\nbase-commit: 1234abcd5678\n'
-+    )
-+
-+
- @pytest.mark.parametrize('with_diffstat', [False, True])
- def test_mixin_cover_relocates_basement_without_change_id(with_diffstat: bool) -> None:
-     """A cover whose basement omits `change-id:` must still relocate the
+ 	print report_dump();
+ 	if ($summary && !($clean =3D=3D 1 && $quiet =3D=3D 1)) {
+ 		print "$filename " if ($summary_file);
 
 ---
-base-commit: a197217121f7bc3e4ea614d524eb741ab806dbd6
-change-id: 20261211-ez-strip-misplaced-cover-dests-d92a12f4f36f
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-checkpatch-fix-mailback-cb7e54952d92
 
 Best regards,
---  
-Baptiste Le Duc <baptiste.le-duc@vates.tech>
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 
