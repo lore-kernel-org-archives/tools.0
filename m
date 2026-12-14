@@ -1,107 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797075251;
-	b=TlGiV+Zf4h/QhZytU/EGek5IV49Eq3vN56VgdQpj0x3j02i17apCM7bl0BbN7CSkgXHx
-	 mosX8RnEH+eQG6N/LaEB1C5Pv8ll1bTTly3grxeiHYNIx4PmG8gKflx/AsRoiiPE/yXZ+
-	 zzOlbqM6P9AQOLyYwhlD8Wh/EB5sNcm3JEUpj8IeYK8siPZCIhGDWeVX48uMU5zHolETT
-	 3Gq+TsueaDsjxYYTHtlEDRxCaLvse6l4kCUtnr5JVDxw2x/19ZWoqqXOzDPOoTIJwQfpI
-	 9I4v7waweCeC7+fvKnPAZjBEce2X9MOPXcyuFZ6FJXO47ahi7uW4c3vYQ0u5+kptrrQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075251;
-	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Received:Date:Mime-Version:X-B4-Tracking:X-Change-Id:X-Mailer:
-	 Message-ID:Subject:From:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
-	b=fMfGN57oV1W7581Jxf961WnG/zf7PikuXG+eTyIMao+lqt0oCMY8WP0mu05V0LYFNHmR
-	 oXuwtl4Yy//w+/5MBC16kL+OlK2dXQzGmU3e4lbBJ3jPAjavNiW+FxQ//qT3I2+rsbxTB
-	 O6Y6jw3uy4lybgpimMYT4uUaqO6T38qkZf6PUwI5PyPT7j0JQnTUMdclDoR1PXqHs7nnh
-	 YNUPyNL0NMv679Yd7MdmdpCXBb2HQWmKm3Sj4fHu/vSaZHa2gxL+mz6PccHcjTPxd8RED
-	 SE778ltXd4sA9HPbxa+fXk7ekJNrYHsYoXD9bhfm9mPGyVkCGvQWX7B7U/7lZCTXVcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=prXtwxGc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797238149;
+	b=AD6gqsz7LfPvfBr0ap6Oi9tgD4hTwavtAIM3hu/j3mTm9PVU4gZ0vVP3X7UfsBdSJSrg
+	 ssEdBrUA5YXAi+0qXSGYYL1TFNh1ylllEKho7svSS/Hen869KTzAnkJ0X5qyS6wkhsIQY
+	 IH7njodjipTsA7lBP+v+d2/liVvdK6yQbzo1xU553RktVa93+hIFFk3daujWqkWmKNIw4
+	 VG7AtowcR3Jo+U2mpJHR7pbak3cXaFU9d6/jwe2wW//Wi5jr4yPcTqolgdJTScyrL6foy
+	 XSGKuV0QcCyhQ4mpY0dJ1jNzPdsqM/GP1nHZeWKvvwyPEdeJzQ58d5A0sqTXSLCoDWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238149;
+	h=Received:Delivered-To:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=MOem8VzU0bSKQy6mvNSuzVr4PSiBFECFOjfLfgCq250=;
+	b=WhusZPW2xn6V4k0dJsgD/3rjwnGZn6suXEelQpKP5E43Cl9F+aoLSvTB8dDuRjJ7Fv7n
+	 6TbCAQPgr867Nokg6V2zanmAmUV+hecqwZM+y9QHyZ5W6Mj2EO3LLb30HF4yCWbTl+VHQ
+	 aMRlgz+UvPZU4c+r9Th+9IwDlSmsso6e8E8QPmHR8Q+1t4SHs9TqR9VbJuvv4pyglXdMt
+	 sh2tsiTVrhLFuSSnkQJFvIrOHIxxdDCeIS9K44eLOM3kid9uXEssA0TOolDMV8xZD6ERq
+	 PONW7uE0awmmwUdEZdtns+YgC5Rl8ayU8nuvDrN2E3zttAp/V6XWFSo9zRSYq2c4Hrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2gDH20Y;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BF2606A32F
-	for <tools@linux.kernel.org>; Sat, 12 Dec 2026 11:34:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366E3606A31D
+	for <tools@linux.kernel.org>; Mon, 14 Dec 2026 08:49:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=prXtwxGc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2gDH20Y
 Received: by smtp.kernel.org (Postfix)
-	id DA96C1F01566; Sat, 12 Dec 2026 11:34:10 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.218.72
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797075250;
-	b=bUfes78a7uMpxqGq22PBzYMHfjsUZ8y7DXIEDYdYTfgPqGBUP4yDPIvcsuqbwTdv/Oyk
-	 TeX5OZpbhwKHZcYSbWmZg0T6Q0nBwu7FCliMaORaAghaG7IeIQGRmuk+euYb8Yyb55+Ki
-	 arnBHAU+rH6JKLRFD59AuAWEfJn4Ib751WxXmkpt28iMszvFjOduqACJsLjLVDFmYLEyH
-	 B78rulduETRy9ac/ODuvUEgxL4MC0yH7JxiUXVwLIlBQCWVNv8RzQ2crSG0UMJEhCUkZI
-	 5KMTfKNoPMWIFijAtUICLVUg+6VHvsMyVWJ5hDaeVeXSycKer7nkRj5qwxjRiGuHrWQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797075250;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
-	b=FrGXuOwc7oMggWcRaw0e92o4IflZVe4YjKPXvSrTSR2Jt4uuI+euMiUM47gjTTjrO1hD
-	 WZ8mMMmMWB1n9ldN9RT8OCun4xMa+8mfY0EdLTWR0OOpavFjvoHSziIKfVFrutYtOTN7J
-	 thSfDKbDkWvziyhv3xZY80rGy/1kS0QXrLOJhn8B74nZfc/FJfLsB+YAlHVKrLczwN5Pe
-	 EGXrGYKd7/n4ZgJMMGkH3iEwaMe5NDaxdiv+tTtfb7ZnLQaubpPXbWjUEraLyKQ5r+OXP
-	 EJrZtpBi8OdnTLIY8A/qSnXrlHr7BT8qffQ2uBmmdDo8nwej2ENFXPCMAnbNr1KUPlQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=prXtwxGc;
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ED59E1F01564
-	for <tools@kernel.org>; Sat, 12 Dec 2026 11:34:09 +0000 (UTC)
-Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=prXtwxGc
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org ED59E1F01564
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c55f07466aaso25509366b.1
-        for <tools@kernel.org>; Sat, 12 Dec 2026 03:34:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797075248; x=1797680048; darn=kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
-        b=prXtwxGcp4W8XkoI4YdQkkIyoNqx8tDAvhlOrOhIsK2Z2T3dsrkKwGaarmIbt1oHZG
-         VDdua9eBA/RQZR4ROjNKLFKmZj7K/vC3xaUm5gAlBnY37aHQ5WftHCT69/knxcuAWJHK
-         S8PLhD7Wo3/pmejCpibDQ1zfiHGVVjfdQrGsazsI8nA5McK9Owo/Xjoo5akNr8b7HuhP
-         pVpH5ZghfYQIlZRGq4rKFZcPY8YKjlCAURcTb/NKl0KuBhJIawahRYK/6GKdY6ZpOYMh
-         FsMmUdwrojU33rGm4Xnhfb1G2XB9DtdVCRJcYBwGeB5NFLhq5tRxpG4QBXqyPi3c8cjN
-         ynbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797075248; x=1797680048;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qA0e35EMfOCgnIl43rHwnMQqWm0kPwmE3Z9hp9rj/R0=;
-        b=0REuoKFBvZeuI+gfJ7wbOggPmGRIbC9IAQTWGc1M15iTuomcnYjJHIlozpOQKOWYMv
-         edc5OAmhUpb/z1QVErQ0Uv1DHu1R3iH2s4qrtSAACcOAwjWLRSZe4THex7npz81X65v1
-         c2NbqqYpdp5jHueS+pB+y2F1HZOFUYU6Gk9mpwXIA37rEMF1yseYqwSg0Zu3uAXKLICV
-         RnQf4nEIx1V1CqbVVImmAGznmbSc8O1v9TyKF+5QNDbQR+NtSkfTsTpJr1KWaNhYdYOq
-         7gcqPmJlJgS6uPLMZg/chcXat/oqv4mvABMdGV9yJ7Vq3IBXZ39Noo08U5o3ezNN4IfQ
-         6eMQ==
-X-Forwarded-Encrypted: i=1; AL+hErFrk2NNzDIpzWnH3jZqGsmWoSywOIbRzbq0UNJFXYch1PpmUgobDFqGV7GmRTp1l69jIx2Ung==@kernel.org
-X-Gm-Message-State: AB4q+uF9wvwU+wynKm/dh7qihrEHNg5BOPQsPuOa6ljqPXfSNgtbO7/f
-	V8TcN/SNNNuvt4lluz0H3NxPmpSr2eV09bW7TR5x2HtJ8AqGVJ0KTtnCicCtZg45nLSki1OQ5PL
-	G8A==
-X-Received: from ejdf4.prod.google.com ([2002:a17:906:844:b0:c32:b659:5925])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:4fc9:b0:c49:bc1f:fe2d
- with SMTP id a640c23a62f3a-c55eddc23d8mr73665366b.28.1797075248089; Sat, 12
- Dec 2026 03:34:08 -0800 (PST)
-Date: Sat, 12 Dec 2026 12:33:38 +0100
+	id F177F1F0156B; Mon, 14 Dec 2026 08:49:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365011F01569;
+	Mon, 14 Dec 2026 08:49:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797238148;
+	bh=MOem8VzU0bSKQy6mvNSuzVr4PSiBFECFOjfLfgCq250=;
+	h=From:Date:Subject:To:Cc;
+	b=a2gDH20YKW+fyf8EZBAzchJ3AKG3fEUjUC8g9b1MQ9Mg7Jwi/Tc3c36J6GY2pFLau
+	 BmJ6Xtc6mjetlLoHDYbxpn/ZNmOodq6PHWDx3YSbfkQa0i8utogrscwL8IEv/Td6RY
+	 SrYGNFltfaeas0fSCWBlTSoOstX7bpaikJ6oVfDYL0OvLg2qKzj+f6LLJc/s9HlxNY
+	 Oz2WXOUYwQwpypBxjz2sfungPgufwX3U7DIL6kZ8UFnzILM8xhkhcK04cpVQvXgaHC
+	 gQ+emOwMqbkn7XzVgaOPnNOho6xS5+Tr4Obug2JswtTII0psAK7+KubSEQdXeBXsil
+	 XqYi5pvc1Wmmw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Mon, 14 Dec 2026 09:48:21 +0100
+Subject: [PATCH b4 v3] ez: add subject prefix flag
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -110,85 +54,187 @@ List-Subscribe: <mailto:tools+subscribe@linux.kernel.org>
 List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIABExHWsC/x2MSQqAMAwAvyI5G7DBBf2KeKgx2uBKKyKIf7d4H
- IaZB4J4lQBN8oCXS4PuWwSTJsDObpOgDpGBMioNGUJ2wvNhT3Y46o2r1aW3PCP3lRR5XdBQE8T 68BL9f2679/0A9uL4v2kAAAA=
-X-Change-Id: 20261212-checkpatch-fix-mailback-cb7e54952d92
-X-Mailer: b4 0.14.3
-Message-ID: <20261212-checkpatch-fix-mailback-v1-1-f66fcddc7622@google.com>
-Subject: [PATCH] checkpatch: fix --mailback missing SoB/Fixes check
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Andy Whitcroft <apw@canonical.com>, Ingo Molnar <mingo@kernel.org>, linux-kernel@vger.kernel.org, 
-	tools@kernel.org, "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-prefix-v3-1-47ea362a219d@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAFStH2sC/12MywrCMBBFf6XM2kgyzaO68j/ERWKnbVAaSSQop
+ f9uiCjo8j7OWSBR9JRg3ywQKfvkw1xCu2ngPNl5JOb7kgE5SoHI2S3S4B+sM71QRhiSVkI5v+s
+ qOoKTcCrd5NM9xGd1Z1GXf00WTDCO2hpH3LXKHi4UZ7puQxyrI+OHUxy5/HJYOKm7QWhNbterH
+ 25d1xeg6gA22QAAAA==
+X-Change-ID: 20241220-prefix-87d15717e4a4
+To: "Kernel.org Tools" <tools@kernel.org>
+Cc: Konstantin Ryabitsev <konstantin@linuxfoundation.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6045; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=5fUUJ5kFDX2FuM1Ce7NkrK2a7ZqNZbaJgtzKjpboUqU=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrH61baU+ncVsU0r7MwwSCs8HsC2bki/MCcA/mR
+ t4J3dshWJyJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCax+tWwAKCRD6UCkIqsW9
+ 0FXAD/9H1J2P+4LFchLJ7FkfdBnKPQzunqynPMNp2PSFS2uSG2we6oLkbmGASrbE1lWyDmGIevZ
+ NWS1qiAYu+rfcDBzTIvB+xPer8Tl8YZsVttUmIDahRwbvMXJK/YKDN7wJn4z85jPBFYz6t3Emnp
+ OmaPrsOQG5bgrqedeyLjyVx1SaAb2Hcbypj9ApBj7ypDnjxbfc+Em7jk9ErEPAZS7BMwXKwiSNb
+ YoBKLtV6Z+nW1BAkStGxAvmedESk1qbqji6qUijZnxxka7xNHsF7WFi5WEy0WunpxPULLYsJpYr
+ YtcYR0eWS0UwHQXS/ypJ6fqm6+vHsJXz9M9gXcoPZikXqHwgr72WGW6eueKDpVlC1nySI9ypY6M
+ arVPiys+cRiZuCMEG9Dsgbj23EbxkwmqtN5qw7QXsCJBQ743TFmSJyih62y4qxWfmRjSul8KWvd
+ 2E5yS4T45zTwQOZTHecgTrqh/qhvWVjrGzLPaitlO76ilZbk9O4HUqBQXcwIuFtYQROR4ISPF0q
+ j4Gz0j3RrS89IDXk+kNdAAfg1+XVhgsnNSmASHkJ8kts7qJwWRvpJhekzY0TBBZY0Sl8YOEMIsP
+ DH7hl6zm20d/k16AWhqc2wwdLR+iGr0+QvBBYv8cRpJYGBcDI+t5bk1be7TbiU1yUTmGZF0hlQg
+ mp/MSJhdCh2h/Aw==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-In --mailback mode, checkpatch currently exits early on clean patches
-before checking for missing Fixes: and Signed-off-by: trailers (as well
-as author sign-off mismatches).
+Add a flag `-p PREFIX`/`--add-subject-prefix=PREFIX` to `am` and `shazam`
+commands. This flag will add PREFIX to the subject line of each patch before
+applying the patch.
 
-Notably, `b4 prep --check` enables --mailback by default, so the trailer
-checks go silently unreported whenever they are the only issue.
+One use case for this is when composing trees that consist of patches from many
+different sources. Adding a prefix to the subject of each series makes it easy
+to see the origin when scanning the commit log.
 
-Since those diagnostics were already emitted whenever any unrelated
-warning or error was present, existing users were not able to rely on
---mailback to suppress them, but could already do so if desired through
-`--no-signoff --no-fixes-tag`.
+Another side effect is that git will not remove the `PREFIX: [PATCH vX x/y]`
+prefix from the patch when applying it. This might similarly be desirable in
+some situations.
 
-Therefore, defer --mailback early exit until after the trailer checks
-unless the input is not a patch. In that case, reuse the pre-existing
---no-patch infrastructure.
-
-Fixes: 8905a67c63ff ("update checkpatch.pl to version 0.12")
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
- scripts/checkpatch.pl | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Sending this again, because I think it is very useful. I have been using
+this feature extensively for two now. It is helpful when building series
+that has dependencies applied before the cover letter. In the git history
+blow, the two dependencies has been applied with `b4 shazam -lsp LIST
+<id>`, resulting in the clearly legible log:
 
-diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
-index b8b64f720191..3bdd19d39b4a 100755
---- a/scripts/checkpatch.pl
-+++ b/scripts/checkpatch.pl
-@@ -1298,6 +1298,7 @@ sub git_commit_info {
-=20
- $chk_signoff =3D 0 if ($file);
- $chk_fixes_tag =3D 0 if ($file);
-+$chk_patch =3D 0 if ($mailback);
-=20
- my @rawlines =3D ();
- my @lines =3D ();
-@@ -7867,12 +7868,6 @@ sub process {
- 		exit(0);
- 	}
-=20
--	# In mailback mode only produce a report in the negative, for
--	# things that appear to be patches.
--	if ($mailback && ($clean =3D=3D 1 || !$is_patch)) {
--		exit(0);
--	}
--
- 	# This is not a patch, and we are in 'no-patch' mode so
- 	# just keep quiet.
- 	if (!$chk_patch && !$is_patch) {
-@@ -7923,6 +7918,11 @@ sub process {
- 		}
- 	}
-=20
-+	# In mailback mode only produce a report in the negative.
-+	if ($mailback && $clean =3D=3D 1) {
-+		exit(0);
-+	}
+ed8f512dcf1e * block: rnull: add module parameters
+a50ae7b9a21d * block: rust: rename `SECTOR_MASK` to `PAGE_SECTOR_MASK`
+815ae1d70c30 * block: rnull: complete the rust null block driver
+f2956cca3cbf * LIST: [PATCH 11/11] rust: page: remove `Page::copy_from_user_slice_raw`
+9d0a21b5ecc5 * LIST: [PATCH 10/11] rust_binder: access page data through `SysMemLocal`
+
+Changes in v3:
+- Rebase on master (2026-12-14).
+- Link to v2: https://patch.msgid.link/20250204-prefix-v2-1-468f166eb9d5@kernel.org
+
+Changes in v2:
+- Add prefix to dependencies when using `b4 shazam`
+- Link to v1: https://patch.msgid.link/20241220-prefix-v1-1-026a7be0b35a@kernel.org
+---
+ src/b4/__init__.py | 18 +++++++++++++++---
+ src/b4/command.py  |  7 +++++++
+ src/b4/mbox.py     |  5 ++++-
+ 3 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/src/b4/__init__.py b/src/b4/__init__.py
+index 03efe0f..45e8981 100644
+--- a/src/b4/__init__.py
++++ b/src/b4/__init__.py
+@@ -1260,6 +1260,7 @@ class LoreSeries:
+         copyccs: bool = False,
+         allowbadchars: bool = False,
+         showchecks: bool = False,
++        addprefix: Optional[str] = None,
+     ) -> List[EmailMessage]:
+ 
+         usercfg = get_user_config()
+@@ -1435,6 +1436,7 @@ class LoreSeries:
+                     copyccs=copyccs,
+                     addmysob=addmysob,
+                     allowbadchars=allowbadchars,
++                    addprefix=addprefix,
+                 )
+                 if local_check_cmds:
+                     lmsg.load_local_ci_status(local_check_cmds)
+@@ -3845,7 +3847,10 @@ class LoreMessage:
+         )
+ 
+     def get_am_subject(
+-        self, indicate_reroll: bool = True, use_subject: Optional[str] = None
++        self,
++        indicate_reroll: bool = True,
++        use_subject: Optional[str] = None,
++        prefix: Optional[str] = None,
+     ) -> str:
+         # Return a clean patch subject
+         parts = ['PATCH']
+@@ -3872,7 +3877,9 @@ class LoreMessage:
+         if not use_subject:
+             use_subject = self.lsubject.subject
+ 
+-        return '[%s] %s' % (' '.join(parts), use_subject)
++        prefix = "" if prefix is None else prefix
 +
- 	print report_dump();
- 	if ($summary && !($clean =3D=3D 1 && $quiet =3D=3D 1)) {
- 		print "$filename " if ($summary_file);
++        return '%s: [%s] %s' % (prefix, ' '.join(parts), use_subject)
+ 
+     def get_am_message(
+         self,
+@@ -3881,6 +3888,7 @@ class LoreMessage:
+         extras: Optional[List['LoreTrailer']] = None,
+         copyccs: bool = False,
+         allowbadchars: bool = False,
++        addprefix: Optional[str] = None,
+     ) -> EmailMessage:
+         # Look through the body to make sure there aren't any suspicious unicode control flow chars
+         # First, encode into ascii and compare for a quick utf8 presence test
+@@ -3927,7 +3935,11 @@ class LoreMessage:
+         hfrom = format_addrs([(str(i.get('Author', '')), str(i.get('Email')))])
+         am_msg.add_header(
+             'Subject',
+-            self.get_am_subject(indicate_reroll=False, use_subject=i.get('Subject')),
++            self.get_am_subject(
++                indicate_reroll=False,
++                use_subject=i.get('Subject'),
++                prefix=addprefix,
++            ),
+         )
+         am_msg.add_header('From', hfrom)
+         am_msg.add_header('Date', str(i.get('Date')))
+diff --git a/src/b4/command.py b/src/b4/command.py
+index ad7dea7..2d97fe2 100644
+--- a/src/b4/command.py
++++ b/src/b4/command.py
+@@ -173,6 +173,13 @@ def cmd_am_common_opts(sp: argparse.ArgumentParser) -> None:
+         default=None,
+         help='Record (or do not record) this series for future "thanks" generation',
+     )
++    sp.add_argument(
++        '-p',
++        '--add-subject-prefix',
++        dest='addprefix',
++        default=None,
++        help='Add a PREFIX: to every patch subject line',
++    )
+     sa_g = sp.add_mutually_exclusive_group()
+     sa_g.add_argument(
+         '-l',
+diff --git a/src/b4/mbox.py b/src/b4/mbox.py
+index 05ca145..77f6d75 100644
+--- a/src/b4/mbox.py
++++ b/src/b4/mbox.py
+@@ -357,6 +357,7 @@ def make_am(msgs: List[EmailMessage], cmdargs: argparse.Namespace, msgid: str) -
+         copyccs=cmdargs.copyccs,
+         allowbadchars=cmdargs.allowbadchars,
+         showchecks=cmdargs.check,
++        addprefix=cmdargs.addprefix,
+     )
+     logger.info('---')
+ 
+@@ -506,7 +507,9 @@ def make_am(msgs: List[EmailMessage], cmdargs: argparse.Namespace, msgid: str) -
+                         ' Deps: Applying prerequisite patch: %s',
+                         pmap[ppid].full_subject,
+                     )
+-                    pam_msg = pmap[ppid].get_am_message(add_trailers=False)
++                    pam_msg = pmap[ppid].get_am_message(
++                        add_trailers=False, addprefix=cmdargs.addprefix
++                    )
+                     b4.save_mboxrd_mbox([pam_msg], ifh)
+ 
+         b4.save_git_am_mbox(am_msgs, ifh)
 
 ---
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-checkpatch-fix-mailback-cb7e54952d92
+base-commit: a197217121f7bc3e4ea614d524eb741ab806dbd6
+change-id: 20241220-prefix-87d15717e4a4
 
 Best regards,
---=20
-Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
+
 
