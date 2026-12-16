@@ -1,63 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413117;
-	b=XjwE68VtS5X5zJzITehEOACXFMtyQ9ftSF1jWJ4jyHHrrwy5o12E/Sl4ACGUYSKcKMlb
-	 Sn8CxdyIoGwIGGRy8xviXZ2zeK0u/p/nXj6Np1ok3ycCKABhjivOpN56VBx1FTR3CdRy6
-	 hIewx/LvR3rdZEnTiEoDCuAMK6GGhuQtYX87nE0q3yB83lnkBip3xVaEUbhrULiB8R+OE
-	 fHjIVBLJk/teHeIKqk1+GUkSDbHekIOJnYhgtgLQmko6R1ucoWa/p1BNy0lAXlZJd19tG
-	 ebxKwpS7Cfm5ZlI6ahHWHKTZ82RY8s5WBO/tETv0hB5Jyb7r9dPfmLwb1JqeXLEO7Qg==
+	t=1797452732;
+	b=TfxwB/n3ALWqy7Rfjkra6xR4+Wi/3t7paPRFri0WGjRTP/xeUrCJtUaD3mAh7T+y/b8g
+	 3h6gKlMW2oVMkSIEcdnWf1a7KWERXntO0AcDrEGvWu9e6XszaQ7sz3vZfyGgpCxep88yn
+	 QPEbIfIF9QyK8wSYjSKUMbPiCMWyM0ijYSfRyaqdA2+mGGvrFShsuqUpRSWXpHcFcOOni
+	 x2WWRInxF9mf8GsC7TjXc47M+eQUDetyqPW/vzgN2CZbIZ4BhEcd+VgrlZAsrs2vuw/wb
+	 lGQpK1yZG1EWImzNny8fHuSn8mQ1m4V89yfyk33TRD8E0uXmjpGYQMCpG2y6TpYfhEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413117;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=J4hJzcI3SGefYMQJtQTrFCntCw0zjLxU7O+gyPTJOjA=;
-	b=crSaJxhNY8zdDHAimEojJmeTzJZbrdxTGqHZSne8B8UW9PNSAwDRLmuCgZZMblBl+J5K
-	 TMbJhmdCZWSljSAIma/bpSjbmRoQYvdKWNufgzdVPFNihM3rGHDEyhEJ559PlUQvlMeJI
-	 hVAKBW+8/FAo7jqhdLn0/OJo9jn2dTNCvRWSWnZSdyon63yfzNhzMMlXhlgkSXMldH0lO
-	 Z1R68wOtdSWouQCg54b5lkSNGTyucFimk2uptV07JyicwqexDh/rSyingBVp5GdVTNZC2
-	 9hZWaJfKedw4eFjJuKwDsQTys1syqwuru7ZIecfLEgaGlHzkld8YpJFJlJmKFztefYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452732;
+	h=Received:Delivered-To:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=X6jKTB1r8/ph3op4/o4Q3u/B59TsqnuI+xWSldcQUZg=;
+	b=4JS4uvBlEDHmNHsO7+7upe/P8WhSIDX6FMBQ2nPBZcSjYuedgg6t0aWYGuKBH1V+Aoqk
+	 rARHHVuI0pa/DEBjuY/jaewYAUmJezcTbm2nDGo58Xr77XW4+AoI8Lw/HyNgpBj5xyn/i
+	 sFdkJxcDXi0/SXqeJQXFzZMHd1B5NANqTTSCEGBCVWFpd7kl3JC83Ww3RWen6kddpzwH5
+	 0sW5U1GzjS5TI/GOzTIPz7tnkgaogIzdDCDpnd790eEzAuIGHqqlSHljH/P0aXvPBcbWo
+	 frOqpCe9+jiQyjXV7i0Ugrg8kjGfCPxVlhAnrKJfY7zAEgqbV9LzqleT1YgFupOghEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0d+LjBkF;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aerN8tUy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C826F606A327
-	for <tools@linux.kernel.org>; Wed, 16 Dec 2026 09:25:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C826F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE503606A333
+	for <tools@linux.kernel.org>; Wed, 16 Dec 2026 20:25:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0d+LjBkF
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id CD4C71A1AD3;
-	Wed, 16 Dec 2026 09:25:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9A0AF60887;
-	Wed, 16 Dec 2026 09:25:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9B87C103C1EC7;
-	Wed, 16 Dec 2026 10:25:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797413114; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=J4hJzcI3SGefYMQJtQTrFCntCw0zjLxU7O+gyPTJOjA=;
-	b=0d+LjBkFCRQX7E4bkAeI/rNvk7NIsfN2RBlnvqE2RG/p+NWfgsvCmFspU0DtNlLoJ+hV3Z
-	76hHEABQisQ/GvooBwIB1HRZpvZ/LJFEhLJGOZexSm3AEJSquKQi8+RkVx4fgLG28TkGbF
-	hlmd1kcsktmdv2bJaS+BjPvkFfjh8m2e3XJdnPLbs5Z3m3oMIbI8EUc5h9Ei5GvTmb80dM
-	D1BsJYthOXmFgyB3AtBH242cCI74Z9QXFMgBScGPZBt/m292EjYPwNxnfj6f+gEHolNns3
-	/BRqF78HeLSlnKNhnz7T94VoOXeS0WYl3MV6vhh4R/pmWiah2aMs5SsXDNSsMA==
-From: =?UTF-8?q?Alexis=20Lothor=C3=A9?= <alexis.lothore@bootlin.com>
-To: tools@linux.kernel.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	=?UTF-8?q?Alexis=20Lothor=C3=A9?= <alexis.lothore@bootlin.com>,
-	Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-Subject: [RESEND] git-patchwork-bot: prevent wrong encoded split in To: field
-Date: Wed, 16 Dec 2026 10:25:01 +0100
-Message-ID: <20261216092501.31258-1-alexis.lothore@bootlin.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aerN8tUy
+Received: by smtp.kernel.org (Postfix)
+	id 8E42C1F01562; Wed, 16 Dec 2026 20:25:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 368751F00936;
+	Wed, 16 Dec 2026 20:25:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797452732;
+	bh=X6jKTB1r8/ph3op4/o4Q3u/B59TsqnuI+xWSldcQUZg=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=aerN8tUyVMfuDGTrf9XYtgBImCvSFPlhuaQTjTiMc++s6AjWKmT/Lmy71BMww3J60
+	 nCLnoWEmU/cXnqGHUwslCE8PDHznbD+psjKDpKuMuj9yiaTEEAkcM4/UV04igmFe2a
+	 +kTQbBH2podI2VR8XMpCCP6p5Soz0vPpXJXxUvcc=
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -67,115 +49,40 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH b4] review: Add --force-new to track a posting as a
+ separate series
+From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Konstantin Ryabitsev <konstantin@linuxfoundation.org>, tools@kernel.org
+In-Reply-To: <20261214-force-new-v1-1-5de403af2def@kernel.org>
+References: <20261214-force-new-v1-1-5de403af2def@kernel.org>
+Date: Wed, 16 Dec 2026 20:25:28 +0000
+Message-Id: <179745272892.1384495.9219777992391508697.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=559;
+ i=konstantin@linuxfoundation.org; h=from:subject:message-id;
+ bh=4KOdGGHqVX9UhpDI0UT3vQeWCEs3gFo7jsxj3omlOGY=;
+ b=owGbwMvMwCW27YjM47CUmTmMp9WSGLKVPu9i1/233r19w+R/J7XW7K2W0Dn/crqBv/v0nxE+3
+ F2cvCd7OkpZGMS4GGTFFFnK9sVuCip86CGX3mMKM4eVCWQIAxenAExk7U6G/2k6Ez4dnRrjntDI
+ vrNuc4PGp8M5e78sOX5V/MQiB4OHm8QZ/gf+iFn69NSxp5OMfrO6rpRUO9e2LO2o8HP53fqLE91
+ 2yXEBAA==
+X-Developer-Key: i=konstantin@linuxfoundation.org; a=openpgp;
+ fpr=DE0E66E32F1FDD0902666B96E63EDCA9329DD07E
 
-notify_submitters() build the submitter To: header by RFC 2047-encoding
-the entire 'Name <addr>' string through email.header.Header(). For long
-non-ASCII display names the encoded-word exceeds the 75-character
-folding limit and is split mid-token, shredding the adjacent address;
-MTAs may then interpret the leftover fragments as bare local-parts and
-append a hostname, producing a mangled and undeliverable To: header
-(e.g.  '...@aws-us-west-2-korg-oddjob- rhel9-1.codeaurora.org').
+> Revision matching can mistake an unrelated posting for an update to a
+> tracked series.  While we should improve the duplicate detection to
+> avoid this situation where possible this isn't immediately helpful to
+> users so provide a --force-new option which lets them force tracking of
+> a series separately.
 
-Add the _format_recipient() helper which uses email.utils.formataddr()
-to encode only the display name while keeping the bare <addr> literal
-and intact.  While at it, make sure to use the same logic for both
-branches generating the 'To' field. Add a small test validating that the
-address part remains untouched.
+It needed a bit more care to make sure we properly handle upgrades to
+forced series, but I think what landed in master covers all cases.
 
-Signed-off-by: Alexis Lothoré <alexis.lothore@bootlin.com>
----
-An example of the issue in the wild can be found in [1], resulting in
-the submitter never receiving the merge confirmation mail.  I've sent
-this patch in August (see [2]) and got no feedback on it since then,
-hence this resend (rebased on current master). I would love to see this
-fix integrated in the bot scripts, as I keep missing merge
-notifications.
+Merged with some changes.
 
-[1] https://lore.kernel.org/bpf/178734001048.1447337.676425481174448454.git-patchwork-notify@kernel.org/
-[2] https://lore.kernel.org/tools/20260824133456.23805-1-alexis.lothore@bootlin.com/
----
- git-patchwork-bot.py        | 12 +++++++++---
- tests/test_patchwork_bot.py | 25 +++++++++++++++++++++++++
- 2 files changed, 34 insertions(+), 3 deletions(-)
+Thanks!
 
-diff --git a/git-patchwork-bot.py b/git-patchwork-bot.py
-index 38cb76d479ee..964fc37ab733 100755
---- a/git-patchwork-bot.py
-+++ b/git-patchwork-bot.py
-@@ -32,7 +32,7 @@ import time
- from email import charset
- from email.header import Header
- from email.mime.text import MIMEText
--from email.utils import formatdate, getaddresses, make_msgid
-+from email.utils import formataddr, formatdate, getaddresses, make_msgid
- from fcntl import LOCK_EX, LOCK_NB, lockf
- from string import Template
- from typing import Any, Dict, List, Optional, Set, Tuple, Union
-@@ -997,6 +997,12 @@ def send_summary(serieslist: List[Dict[str, Any]],
-     return str(msg['Message-Id'])
- 
- 
-+def _format_recipient(name: Optional[str], addr: str) -> str:
-+    """Build a 'Name <addr>' header value, encoding only the display name."""
-+
-+    return formataddr((name or '', addr))
-+
-+
- def get_tweaks(pconfig: Dict[str, str], hconfig: Dict[str, Any]) -> Dict[str, str]:
-     fields = ['from', 'summaryto', 'onlyto', 'neverto', 'onlyifcc', 'neverifcc',
-               'alwayscc', 'alwaysbcc', 'cclist', 'ccall']
-@@ -1154,10 +1160,10 @@ def notify_submitters(serieslist: List[Dict[str, Any]],
- 
-         if 'onlyto' in tweaks:
-             targets = listify(tweaks['onlyto'])
--            msg['To'] = '%s <%s>' % (submitter.get('name'), targets[0])
-+            msg['To'] = _format_recipient(submitter.get('name'), targets[0])
-         else:
-             targets = [submitter.get('email')]
--            msg['To'] = Header('%s <%s>' % (submitter.get('name'), submitter.get('email'))).encode()
-+            msg['To'] = _format_recipient(submitter.get('name'), submitter.get('email'))
- 
-             ccaddrs: List[str] = list()
-             if tweaks.get('alwayscc'):
-diff --git a/tests/test_patchwork_bot.py b/tests/test_patchwork_bot.py
-index 220f42ed87c4..3debcfbb6d6f 100644
---- a/tests/test_patchwork_bot.py
-+++ b/tests/test_patchwork_bot.py
-@@ -488,6 +488,31 @@ class TestGetTweaks:
-             assert result[f] == f'p-{f}'
- 
- 
-+class TestFormatRecipient:
-+    """Tests for _format_recipient() header construction."""
-+
-+    def test_ascii_name_and_addr(self):
-+        value = pwbot._format_recipient('Alexis Lothe', 'alexis.lothore@bootlin.com')
-+        assert value == 'Alexis Lothe <alexis.lothore@bootlin.com>'
-+
-+    def test_name_without_addr_falls_back(self):
-+        value = pwbot._format_recipient(None, 'alexis.lothore@bootlin.com')
-+        assert value == 'alexis.lothore@bootlin.com'
-+
-+        value = pwbot._format_recipient('', 'alexis.lothore@bootlin.com')
-+        assert value == 'alexis.lothore@bootlin.com'
-+
-+    def test_nonascii_name_keeps_addr_intact(self):
-+        name = 'Alexis Lothoré (eBPF Foundation)'
-+        addr = 'alexis.lothore@bootlin.com'
-+        value = pwbot._format_recipient(name, addr)
-+        from email.utils import getaddresses
-+        (parsed_name, parsed_addr), = getaddresses([value])
-+        assert parsed_addr == addr
-+        assert addr in value
-+        assert '<%s>' % addr in value
-+
-+
- class TestGitGetNewRevs:
-     """Tests for git_get_new_revs() with mocked git output."""
- 
 -- 
-2.56.1
-
+Konstantin Ryabitsev <konstantin@linuxfoundation.org>
