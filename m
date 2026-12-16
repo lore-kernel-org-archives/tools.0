@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457776;
-	b=BBzRHfu6VuUEB5RsQ+DsCZHuYOfYGGhfXmhMiOosxYZzkGYMGPes6S1Mk8bjzhy0QmO6
-	 s2LNNqnUnd8Xz4UT9Z8hABQs9HBgWxNlYNrph2rayYn9+2nsldDrBASEIlTkHCXYuz/Vp
-	 hC5ykBUpH/jxZUe3OFOUJPxH6ML+PyM6LZXQvRQ5wifbJAH2eVgBeHy1UYLXCxxNBAHDX
-	 Xw/vTEu+zkjgtQD0kdAxy9QLJNVt/D8HKljz072Ve9gDNmKuixYrthMsPycDSd/k5Mz01
-	 49P0Kt1XXzmm0zjnGv8Iq0QMQPEmQNh4pKMnF1xXx5O/3V42FjUL76rUiNDpz2t0SnA==
+	t=1797460329;
+	b=wFv/T3qUR1+doQBPsFGeI+dlGH205tD0o22JT5aAMXShzbO703QPoJkGKE8/HxEsctnY
+	 TqLP78h8uvxOHvlCH2W3zL6y7+9iXs9OMgwGUj5KlARd3mLPIssUhsKTHFpcOfTUZ75X4
+	 YaI+MRjMGxxZKBUrfND8xw5WmMoffD2/UZYxc3hBbgDTgGF6BshZRJYkb2FwrbRkWY9jH
+	 /S7NNhrrwxYcqisT1AFbVY9XtmzuKsrbJiRshDIvMedz+g7qitfID8IBac0zF1FBeGHuV
+	 RSwvuNxv64nuVzbVCB3F+gzaB7fNpCUGJDpT1icL3XwKGZVYBvizuH3bMUwZ9xumcGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460329;
 	h=Received:Delivered-To:Received:DKIM-Signature:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
 	 References:Date:Message-Id:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=MrWAaN6WzUkRy4UoKWyu//ei6s0h4XqZ3FTDBDIm98M=;
-	b=5BbeurqdZP3hqN12Cc2T0jWuvBNYGHjmnHpgy9w6IGZAu7fJULiE8PDyyZGKNWCwnLc1
-	 oSe4rHDeVJrGZewPg5kJ1sqT2t/YZqSknRQYT1OjhDhKOnDpdgnM4ztX8L7EL2EUS97+A
-	 jNdR2I0efwjV8TUcMIVkw3iq7zx8ux5Nau8PvLYnX2w7Fbl17xp4yI2ID8oz89rYE6R1O
-	 9/539XlneSvCciuPlKWtskFz+c8vdgJS7MxPl9GJjDvvqhTadazPTWqJyFSaErh5imdM+
-	 JLLJw0N1b1jJW38ydVMVnV+t9Uet/kIZlmfPUcGGHNvN1QRzqOXLOWTfYcZFnXmWu8g==
+	bh=fzHXzmNcYgitggUI6G4xY6i7WBvfgOcTQAwAfapQBDY=;
+	b=JWVpieLducCrZ+UQg6HbB8kAucARdBGPGMm23R+2x1VkHbRRvTlncCoNB1DnQwRomSNG
+	 AXx3a/8YQgIcBHV/EI810ty/h4JZPKpdQW9zJXTjiPSbbEEmKWttwZ0mVnrckutcJmWDG
+	 PYt5Jo+kQeYZ+hh2YK29gdS+Pa4Ta10FgG3yfDPRlht6z8qOMPC3z4jss/4f7Q7D02D6X
+	 BQkSyWusqb8OamoJJZC6SYVi1cas6WWNUfnZ7Z2WKGKM6laTP32bLYo2hdNh5JmdM29xk
+	 nQIldC5QwDK4dN5M+Adc0zC//wVsa+2C+xhIC9y5sJs8xdEtOYKQFK4Au/Vofl0GF4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t6Qcg+2K;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2wIyJfiM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DDA0606A337
-	for <tools@linux.kernel.org>; Wed, 16 Dec 2026 21:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F1C606A31D
+	for <tools@linux.kernel.org>; Wed, 16 Dec 2026 22:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t6Qcg+2K
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2wIyJfiM
 Received: by smtp.kernel.org (Postfix)
-	id 97D941F01562; Wed, 16 Dec 2026 21:49:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FC0C1F00936;
-	Wed, 16 Dec 2026 21:49:35 +0000 (UTC)
+	id B67291F01562; Wed, 16 Dec 2026 22:32:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 497F41F00936;
+	Wed, 16 Dec 2026 22:32:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797457775;
-	bh=MrWAaN6WzUkRy4UoKWyu//ei6s0h4XqZ3FTDBDIm98M=;
+	s=korg; t=1797460328;
+	bh=fzHXzmNcYgitggUI6G4xY6i7WBvfgOcTQAwAfapQBDY=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=t6Qcg+2K2Omj+Xw8R0JMvTakilAxU5b+Sit7QP0cyoPbsBKsO7MivKTj+Xb/f9Ltc
-	 4AyQoZv9bk45VlrtPqp76NwJv2L6jT0Xufg3KL1tzqzKsU96z1LF9b25mNDQT7C1QI
-	 zS/tAlAaL8+UueCrVGlgbvaFehB4Xq3LxhY/BLnA=
+	b=2wIyJfiMHex6OD5Y81KI+gG36KI713TB7XDySqAtUXS0dWhbhlJkaEXxIUar2MMZ1
+	 2k0xQlxiNY+61T96q2FWXe1oBrVcoZjg5rnxQ/36L/xbGP6pPjTFTCZXPCkDpdIG56
+	 wHKirYBZmyhRUXCE71c8w97L/HEm//tcTIl8lNS4=
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -51,38 +51,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH b4] ez: drop recipients below the changelog from the
- sent cover
+Subject: Re: [PATCH] ty: say in the body when only part of a series was
+ applied
 From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Cc: tools@kernel.org, Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-In-Reply-To: <1796982240.8631fc262581453bbf619ec5b2062170.1a2647cf639000607d@vates.tech>
-References: <1796982240.8631fc262581453bbf619ec5b2062170.1a2647cf639000607d@vates.tech>
-Date: Wed, 16 Dec 2026 21:49:33 +0000
-Message-Id: <179745777320.2946995.9888659605728954658.b4-review@b4>
+To: Keith Busch <kbusch@meta.com>
+Cc: tools@kernel.org, konstantin@linuxfoundation.org, 
+ Keith Busch <kbusch@kernel.org>
+In-Reply-To: <20261128203718.662862-1-kbusch@meta.com>
+References: <20261128203718.662862-1-kbusch@meta.com>
+Date: Wed, 16 Dec 2026 22:32:06 +0000
+Message-Id: <179746032625.2946995.17627173877570906197.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=736;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=492;
  i=konstantin@linuxfoundation.org; h=from:subject:message-id;
- bh=zZb2Wlb9O9IOrbFNGD1EDb3zB1EwkuZMLyF4prvmo6M=;
- b=owGbwMvMwCW27YjM47CUmTmMp9WSGLKV2XODL3hM+xxV8pYtL0U1auMCP5beVSx6y664Jlkst
- +oI37+ho5SFQYyLQVZMkaVsX+ymoMKHHnLpPaYwc1iZQIYwcHEKwES2FTEyLIjf1S/8aeLH7/Nj
- 7zxNOJoTu9sgKElwbXu9Vf1FS6MwZUaGfx9+daspxyzgLhewT8lZpZf+37PH7/fV5qtKivrPzx5
- gBwA=
+ bh=QLcuEj2+gNALzIRw0VmfaUtZ6Xq4+QYl87fAQy9XraQ=;
+ b=owGbwMvMwCW27YjM47CUmTmMp9WSGLKVBdP+9L6cVFNl6Dbx6aJww9ffzs5N3fTXbusR7saeZ
+ 4tXCmw/3FHKwiDGxSArpshSti92U1DhQw+59B5TmDmsTCBDGLg4BWAiB04wMkxSSt4U59OxdcmV
+ 61zzS1puGJ+cYn+yPXrCpLsfRQt07q9mZDjC9HdXKnuWsPLdFu+Uat1kH6ugifN/PX6llPD4ypV
+ pc3kB
 X-Developer-Key: i=konstantin@linuxfoundation.org; a=openpgp;
  fpr=DE0E66E32F1FDD0902666B96E63EDCA9329DD07E
 
-> Older b4 versions appended the To/Cc trailers of --auto-to-cc at the end
-> of the cover, below the changelog. Since commit 3d1b88fd2103 ("prep:
-> preserve recipients above cover changelogs"), get_cover_dests() finds
-> those addresses and sends the series to them, but removes To/Cc only
-> from the trailer block above the "---" line. The ones below it stay in
-> the cover letter and are sent as text, after the changelog.
+> A partial pickup only marks its thank-you with "(subset)" in the
+> subject. Threaded mail views often show just the first subject of a
+> thread, so the contributor can miss that the other patches were not
+> taken.
 > 
-> Remove those To/Cc lines from the notes as well, together with the
-> paragraph that held them when nothing else is left in it. Every other
-> line of the notes is kept as it is.
+> Add a ${subset} template variable that holds a line saying so for a
+> partial pickup and is empty otherwise, and use it in the default and
+> example templates.
 
-Merged with small tweaks for a corner-case.
+Applied with small tweaks.
 
 Thanks!
 
