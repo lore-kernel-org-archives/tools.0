@@ -1,81 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798457866;
-	b=gSKbdk2HajWFAirgxTHfrOkmTV8YqerKOd1YKAwcuczKDuYWclbq898n8AmxqV4aazqV
-	 y4wioGSpNsXBi32glATnAIXyGzSLbigC9C2W+MuLBSdciE3ShFjR2t4AYcrOrITCwYOPp
-	 pJkjRkAIujb8UvfuJGLzIXWeDKhScanx89EZeYGJ6O4S8NvZklX3zE1Jiwk/WRDtnlDqC
-	 ORpdZR//pruAyddmC5StbHDrc5sUFIZySzqZfuDVv/W7q0z7FcnWXk1QdrIiTphU9yZ12
-	 vq2pqfGrPRUY5XmMbKEtvYephtDn1MDOyWD/9kNJpLYfVZn6g/rk/uCNZ/+EzyPM9+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457866;
-	h=Received:Delivered-To:Received:DKIM-Signature:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=2wP+pyqqi6FbKcehSy1LbrftJy32mmvTvFuFqo3DN8c=;
-	b=4/PTB5uHSePwsZVIm9zuznt1HsCdnPftTTnEZY7jCJ5JHovf0xdVDGVc19iHIAVO7NM0
-	 n0x91NfcwF+wFXNG2ldKFdqs1Qk7FlRAUOtosRw8+bWww8IZtG74mNXSIFIGuxPh4tT6o
-	 t/w1RkSrydYyNSa3Ooq7jolElBx7CdJBGazbht0i4YMXM85BZEYXPwWX76rLyeGft3tpK
-	 MyfzcxTCV0lm6RUmo0bwWnQe7KfZmR5Eam12PAz5hR+3X3gXIo746BXsxVEFqvVnPLGXa
-	 5ANHnj5i+3zGtYe3VgZGltVoODimtOTaAobedzuun0DGlFbJ7oxH9ieM+QDkDUQBk5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMEHTlyh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798541576;
+	b=JRRKoi2iFqKvN5NMy29gqfp75wrtxxNqFKL19cIfkLIG/AiBEvmyXUWXo+si3mrwDxkl
+	 Ba226fC1dPJdoU0YlboV+shxzk7/ljxNXARzkF56df8/hSVbR+7sgg4RFTPvcUaAH5Ws/
+	 3Q+BE40aWe2JsAgW321bvt9lO3xSFACryquemTzvlsZO25ZVA+8oN4NoIhHrGE3uyi38n
+	 l4Nf3tSv0edPHIKwzu6iBLOTgbXCavR6pGiY1ggNFSrrj+bzBO9MbEbf4BCcPj81SZL9N
+	 fOznLuLW+sGqJ0MAKw+9BZzmL92TQUMQ5I5zEvEnI+0Yrtj8iPgHlgFrLl0eqHyjB7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798541576;
+	h=Received:Delivered-To:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=sXtfmXwre4ZgusG0ERCzQgEZoVq3H3GiOpjASRwQVOo=;
+	b=d8OyoA3wQLeeulyAFOFENjptKobwvG+jTwDxb+OqmmCcmnjDBWj4nGGYmcaPnFz3CkF/
+	 Pw4ThfprgSgSyfEEW7hV92dozneh/AjWn0lPMRJUqt6Mp9KvbUue0lk3Fbpr3VzW05au4
+	 riRft6DBkcY18FRRZdYPGMXT1ZzKkY0Ali+oDz/jOoOXN0db+xF5u88I0DAYx8RwDyLUi
+	 rhnNtnABbvQpSamnPJsau2jX2MyyDL2FaN6C1lZ2KTp2BzAZHbMEc2wo86brvNenQ3vmb
+	 qoBrEQqX+0XKpXd+2xPe3A7E5uGoLzqY9aNcPSa9eIlR4+5d3v1GgIc3rlWzG+8sQ6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InPuqplg;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE75606A31F
-	for <tools@linux.kernel.org>; Mon, 28 Dec 2026 11:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD97F606A31F
+	for <tools@linux.kernel.org>; Tue, 29 Dec 2026 10:52:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMEHTlyh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InPuqplg
 Received: by smtp.kernel.org (Postfix)
-	id 71F0E1F000DB; Mon, 28 Dec 2026 11:37:46 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798457866;
-	b=Goc+fJI/si+r3ULJY1SVasXVN4zGkIxPkDkMV7gPkvjWYNUv9ivfJspRQ88GLlNt0Tk9
-	 IjSciGTeFlM4ljFMO2EF+ukP3Z65PDnGgXBchZQoPkqIcjzsd7bJl0Kri7p2zPvc1KqMb
-	 8lNz4PvyaVFXADy+30TxbN7KnXB7i5Jzj2VXlz0s3+u0OpWzaDAlgVDz/A4mtBWgh8ipO
-	 FeAUGa7UAsHn37v0kxi8r1fCnutJjuFc+C/RlHbCjoO9FZsR460WCvCH6bkzhnqBokGaK
-	 lzOpC825GEoAp3KTNiRQ/9ihhodiXokK4QjkAoYv/m6xYeFVg64p4Izv6DzkisSiXDQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798457866;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2wP+pyqqi6FbKcehSy1LbrftJy32mmvTvFuFqo3DN8c=;
-	b=HOEP3PsPQEwp6T78MzPeNF0QEYpxwRZIqZ6k+tzJqZdmCjJEBUHQzRZ17C0wipc16hEp
-	 8yfxx9qQSpU7zCuma+7JqtEogk6PSk4TdK9X56TLD9BRgsfmnhA+fLqYyrDLeQ2b1b2q/
-	 HIv1N0LOoMalm2hJW1N4Ux+zNzG9SNo6t+eqp+2vOXLJ+Mma1TbsEAD51aHZpuiHUY37O
-	 zy8X1A3HyvABkBYT/8vehb5376mGMTup7sCNuPNuID8QQkU3fEQYWAJWiDS9AvvPRrWxG
-	 GBGsVKFMn7YeXNXCDrNmJIu8Pd/QCn6vu7hqepE6J79QILOkuS+HohHSh1L9/eMs+/Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C33951F000D9;
-	Mon, 28 Dec 2026 11:37:45 +0000 (UTC)
+	id 9A2121F000DA; Tue, 29 Dec 2026 10:52:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1A91F000D9;
+	Tue, 29 Dec 2026 10:52:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457866;
-	bh=2wP+pyqqi6FbKcehSy1LbrftJy32mmvTvFuFqo3DN8c=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kMEHTlyh7fGdTiYLYP2Nadv6QiiQbc7G09KRt9MddDS311ICQPlUGlVLxD9TmKMju
-	 UQGpclHOyc+aiRamVcjftfyn/lM746JvXGBAunCZ50k6H4ydxJAtBKe6eYhTwsreuV
-	 803B1DpBd5zj9Zt3u3KpTZtaO6GKnYFcKb8mnTeSCggsz1tFXOeywT806h1fWR4Ouc
-	 0E1BWdVUsdb2F5jyCe0fUURJBDp+ZGIzwyJPRRjkvESeOh8u/DtLWi0wOpWvCshOKn
-	 Go34daIJRSBhLaTwWv22NSf/bYuwdw/A5ubJ0W0lrVkpGNQva8bTRsB8h59U27vASh
-	 Use2qsiTfn5Wg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 16CA25831C;
-	Mon, 28 Dec 2026 11:37:45 +0000 (UTC)
-From: Tom Fitzhenry via B4 Relay <devnull+tom.tom-fitzhenry.me.uk@kernel.org>
-Date: Mon, 28 Dec 2026 22:37:30 +1100
-Subject: [PATCH b4] ez: support openssh keys in auth_new()
+	s=k20260515; t=1798541576;
+	bh=sXtfmXwre4ZgusG0ERCzQgEZoVq3H3GiOpjASRwQVOo=;
+	h=From:Date:Subject:To:Cc;
+	b=InPuqplgLPsm66Q9Uu68JB9zd9Il3iRilPBm6nti+Oo4Oha4eTrcYdfy40kj8WjAq
+	 8mZsWdHYJISs0/mhc8/bxcuqVIuRg/Sso2hghjO3wk5trmfWxg6uF/BQACd0+sjmgn
+	 p4CQs0ufY26S/D7xCGokmzYjZLMsGLsa3MC0kR3EOsl2DUoVOmobByjVytH6AP9FqM
+	 KibJZX7ovs0+uQlsZnBU/k9fIoPQLc/i5vDlkdQl9m3T1WS4JpfoBlhBVo2Qex1q1b
+	 MWKkodWdmx05zrcWmO40lqjtP94rC/e6URmUKYMGwtcfinidPa5PUCAchXq3k9Ah99
+	 nIJujFtyu2DuA==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Date: Tue, 29 Dec 2026 11:52:26 +0100
+Subject: [PATCH b4] ez: skip the base tree lookup for --show-info
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -86,137 +56,111 @@ List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-openssh-web-auth-v1-1-d4217d65ea7b@tom-fitzhenry.me.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMzQqDMBAGX0X23AUNGqSvUnpw9avZHqJk/QPx3
- Zu2xxmYOcmQFEb34qSETU2nmKG6FdSHLo5gHTKTK52vnGt5mhHNAu8Q7tYlsAiGxpdeGl9Tzua
- Elx6/5YOkpuff2Spv9Mv3Rdf1AcesOb94AAAA
-X-Change-ID: 20261228-openssh-web-auth-bbed5606b564
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-show-info-skip-base-tree-v1-1-5ebc666600be@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAOmQM2sC/yWMwQ6CMBAFf4Xs2U2kwSL+iuHQ4qusJi3popAQ/
+ t2qx5lkZiNFFihdqo0y3qKSYoH6UNEwungHy60wmaOxtTEd65gWlhgS61Mm9k7BcwbYNtZ3Z4T
+ WtScq+ZQRZP2tr+Qb6v9OX/6BYf4+ad8/nqfVOIAAAAA=
+X-Change-ID: 20261229-show-info-skip-base-tree-646b98ef7a75
 To: "Kernel.org Tools" <tools@kernel.org>
 Cc: Konstantin Ryabitsev <konstantin@linuxfoundation.org>, 
- Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798457863; l=3944;
- i=tom@tom-fitzhenry.me.uk; h=from:subject:message-id;
- bh=SCC3REPgnPOFpSB2z4mLQOCs4xTv7ISJwaMZrgXizN8=;
- b=U1NIU0lHAAAAAQAAAEoAAAAac2stc3NoLWVkMjU1MTlAb3BlbnNzaC5jb20AAAAgDXehCuTKA
- LHgb0dV4iN0i0u2llSZLYgKMx+YPQY94aMAAAAEc3NoOgAAAAZwYXRhdHQAAAAAAAAABnNoYTUx
- MgAAAGcAAAAac2stc3NoLWVkMjU1MTlAb3BlbnNzaC5jb20AAABAiLMfPf0FGXqWCGRfMzi6WO5
- 6T70+nJJlbEHLl6a07aixkFgCe++UwDmY4zm/wEyBl3ckTBzM8SEkQJCcyS3lCQEAAPL3
-X-Developer-Key: i=tom@tom-fitzhenry.me.uk; a=openssh;
- fpr=SHA256:iW7ZhkItpYkdkVqq2vhEns5lEAcinyFe0f7Wyyt9NdA
-X-Endpoint-Received: by B4 Relay for tom@tom-fitzhenry.me.uk/default with
- auth_id=2025
-X-Original-From: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
-Reply-To: tom@tom-fitzhenry.me.uk
-Content-Transfer-Encoding: 7bit
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3805; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=aHQq8lw4vZWsP9OllvFUUkCqd93RxDPhlwo8d3emmR0=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNJ7I2PZxuW75F/8ud3R8/zY25EDazvDhL93b27SOz2
+ QKigkL1O0pZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACbSvpfhn+29ELmoSeosbpOn
+ 1fmv/qH6L9bdX3+eXHg5v/mZnta3/Az/M+/ujrwt25s1oadhwp7/7B/UgqzeL/e7K1l9QHTHjEO
+ 6HAA=
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-From: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
+'b4 prep --show-info' is slow in a repository with many remote branches,
+e.g. on a busy server, it takes around 7 seconds in a Linux kernel tree
+with 2400 of them, instead of just over one second before.
 
-The web submission endpoint (misc/send-receive.py) already delegates
-signature verification to patatt.PatattMessage.validate(), which
-supports openssh keys, including FIDO2 (ed25519-sk) keys.
+To find the tree for the 'base-tree:' footer, git has to check which
+remote branches contain the base commit. This was done twice: for the
+info, then for the preflight hash. Neither of them needs this footer in
+fact: it is already part of the cover letter, which is not used there.
+With a single patch, it is added below the diff, where 'git patch-id'
+ignores it: the hash is then the same, and the checks already stored
+remain valid.
 
-Read the OpenSSH public key in auth_new() and send its '<type> <key>'
-representation so contributors using openssh signing keys can register
-with a web submission endpoint.
+Note that these slow lookups are still done, e.g.
 
-Signed-off-by: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
+- 'b4 send' does it twice: for the footer, then for the base-not-in-tree
+
+- 'b4 prep' does it with --check-deps, --check, --auto-to-cc and
+  --format-patch
+
+A workaround is to set b4.prep-base-tree to avoid these lookups, but it
+is not convenient when working with multiple upstream trees: there is
+one value for all the series. Removing old remote-tracking branches also
+helps, but they might still be needed.
+
+Another workaround could be to only look at branches of the remotes
+listed in MAINTAINERS, but only after having been checked by git. It
+might help a bit, but will still be longer than before.
+
+Fixes: a345d5d9b30c ("Work out the base tree of a prep branch")
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- src/b4/ez.py                   | 16 ++++++++++++++++
- src/tests/test_send_receive.py | 39 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 55 insertions(+)
+ src/b4/ez.py | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/src/b4/ez.py b/src/b4/ez.py
-index 20278bc..009b8fb 100644
+index 20278bc..a5f6684 100644
 --- a/src/b4/ez.py
 +++ b/src/b4/ez.py
-@@ -222,6 +222,22 @@ def auth_new() -> None:
+@@ -2870,6 +2870,7 @@ def get_prep_branch_as_patches(
+     usebranch: Optional[str] = None,
+     expandprereqs: bool = True,
+     force_cover: bool = False,
++    findbasetree: bool = True,
+ ) -> Tuple[
+     List[Tuple[str, str]], List[Tuple[str, str]], str, List[Tuple[str, EmailMessage]]
+ ]:
+@@ -3020,10 +3021,13 @@ def get_prep_branch_as_patches(
+     base_commit = get_stated_base_commit(usebranch=usebranch)
  
-         sk = SigningKey(keydata.encode(), encoder=Base64Encoder)
-         pubkey = base64.b64encode(sk.verify_key.encode()).decode()
-+    elif algo == 'openssh':
-+        keypath = pathlib.Path(os.path.expanduser(os.path.expandvars(keydata)))
-+        if keypath.suffix != '.pub':
-+            pubpath = keypath.with_name(f'{keypath.name}.pub')
-+            if pubpath.exists():
-+                keypath = pubpath
-+        try:
-+            parts = keypath.read_text().split()
-+            if len(parts) < 2 or not parts[0].startswith(('ssh-', 'ecdsa-', 'sk-')):
-+                raise ValueError('not a valid OpenSSH public key')
-+            pubkey = f'{parts[0]} {parts[1]}'
-+        except (OSError, ValueError) as ex:
-+            logger.critical(
-+                'CRITICAL: unable to read OpenSSH public key %s: %s', keypath, ex
-+            )
-+            sys.exit(1)
-     else:
-         logger.critical(
-             'CRITICAL: algorithm %s not currently supported for web endpoint submission',
-diff --git a/src/tests/test_send_receive.py b/src/tests/test_send_receive.py
-index 8178c08..9af8992 100644
---- a/src/tests/test_send_receive.py
-+++ b/src/tests/test_send_receive.py
-@@ -13,6 +13,7 @@ import importlib.util
- import logging
- import pathlib
- import re
-+import shutil
- import smtplib
- import sqlite3
- import subprocess
-@@ -267,6 +268,44 @@ def test_auth_lifecycle(endpoint: Endpoint, tmp_path: pathlib.Path) -> None:
-     assert endpoint.rows()[0][0] > 1
+     # Like ${prerequisites}, ${base_tree} is a whole line or nothing, so a
+-    # series without a known tree doesn't get an empty footer
++    # series without a known tree doesn't get an empty footer. Finding the
++    # tree can take seconds: callers not using the cover letter can skip it
+     base_tree = ''
+-    if (found_tree := get_base_tree(base_commit, usebranch=usebranch)) is not None:
+-        base_tree = ' '.join(['base-tree:', *filter(None, found_tree)]) + '\n'
++    if findbasetree:
++        found_tree = get_base_tree(base_commit, usebranch=usebranch)
++        if found_tree is not None:
++            base_tree = ' '.join(['base-tree:', *filter(None, found_tree)]) + '\n'
  
- 
-+def test_auth_lifecycle_openssh(endpoint: Endpoint, tmp_path: pathlib.Path) -> None:
-+    if not shutil.which('ssh-keygen'):
-+        pytest.skip('ssh-keygen not available')
-+
-+    keyfile = tmp_path / 'id_ed25519'
-+    subprocess.run(
-+        ['ssh-keygen', '-t', 'ed25519', '-N', '', '-f', str(keyfile), '-q'],
-+        check=True,
-+    )
-+    parts = keyfile.with_name('id_ed25519.pub').read_text().split()
-+    pubkey = f'{parts[0]} {parts[1]}'
-+
-+    res = endpoint.post(
-+        action='auth-new', identity=IDENTITY, selector='ssh', pubkey=pubkey
-+    )
-+    assert res['result'] == 'success', res
-+    challenge = endpoint.last_challenge()
-+
-+    patatt.KEYCACHE.pop(IDENTITY, None)
-+    msg = email.message.EmailMessage()
-+    msg.add_header('From', IDENTITY)
-+    msg.add_header('Subject', 'b4-send-verify')
-+    msg.add_header('Message-ID', b4.make_msgid())
-+    msg.set_payload(f'verify:{challenge}\n', charset='utf-8')
-+    signed = patatt.rfc2822_sign(
-+        msg.as_bytes(policy=b4.emlpolicy),
-+        config={
-+            'identity': IDENTITY,
-+            'selector': 'ssh',
-+            'signingkey': f'openssh:{keyfile}',
-+        },
-+    ).decode()
-+
-+    res = endpoint.post(action='auth-verify', msg=signed)
-+    assert res['result'] == 'success', res
-+    assert endpoint.rows() == [(1, pubkey, None, 1)]
-+
-+
- def test_auth_new_replaces_pending_challenge(
-     endpoint: Endpoint, tmp_path: pathlib.Path
- ) -> None:
+     # Put together the cover letter
+     tptvals = {
+@@ -4638,7 +4642,7 @@ def get_info(usebranch: str) -> Dict[str, Union[str, bool, None]]:
+         get_series_details(usebranch=usebranch)
+     )
+     todests, ccdests, _, patches = get_prep_branch_as_patches(
+-        usebranch=usebranch, expandprereqs=False
++        usebranch=usebranch, expandprereqs=False, findbasetree=False
+     )
+     prereqs = get_dependencies(tracking['series'].get('prerequisites', list()))
+     tocmd, cccmd = get_auto_to_cc_cmds()
+@@ -4905,6 +4909,7 @@ def get_preflight_hash(usebranch: Optional[str] = None) -> str:
+             addtracking=False,
+             usebranch=usebranch,
+             expandprereqs=False,
++            findbasetree=False,
+         )
+         hashed = hashlib.sha1()
+         for _commit, msg in patches:
 
 ---
 base-commit: 106ec9d7f7a8d9da96812dbd76b66e936cb35ece
-change-id: 20261228-openssh-web-auth-bbed5606b564
+change-id: 20261229-show-info-skip-base-tree-646b98ef7a75
 
 Best regards,
 --  
-Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
-
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
