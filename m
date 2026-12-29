@@ -1,51 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798541576;
-	b=JRRKoi2iFqKvN5NMy29gqfp75wrtxxNqFKL19cIfkLIG/AiBEvmyXUWXo+si3mrwDxkl
-	 Ba226fC1dPJdoU0YlboV+shxzk7/ljxNXARzkF56df8/hSVbR+7sgg4RFTPvcUaAH5Ws/
-	 3Q+BE40aWe2JsAgW321bvt9lO3xSFACryquemTzvlsZO25ZVA+8oN4NoIhHrGE3uyi38n
-	 l4Nf3tSv0edPHIKwzu6iBLOTgbXCavR6pGiY1ggNFSrrj+bzBO9MbEbf4BCcPj81SZL9N
-	 fOznLuLW+sGqJ0MAKw+9BZzmL92TQUMQ5I5zEvEnI+0Yrtj8iPgHlgFrLl0eqHyjB7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798541576;
-	h=Received:Delivered-To:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=sXtfmXwre4ZgusG0ERCzQgEZoVq3H3GiOpjASRwQVOo=;
-	b=d8OyoA3wQLeeulyAFOFENjptKobwvG+jTwDxb+OqmmCcmnjDBWj4nGGYmcaPnFz3CkF/
-	 Pw4ThfprgSgSyfEEW7hV92dozneh/AjWn0lPMRJUqt6Mp9KvbUue0lk3Fbpr3VzW05au4
-	 riRft6DBkcY18FRRZdYPGMXT1ZzKkY0Ali+oDz/jOoOXN0db+xF5u88I0DAYx8RwDyLUi
-	 rhnNtnABbvQpSamnPJsau2jX2MyyDL2FaN6C1lZ2KTp2BzAZHbMEc2wo86brvNenQ3vmb
-	 qoBrEQqX+0XKpXd+2xPe3A7E5uGoLzqY9aNcPSa9eIlR4+5d3v1GgIc3rlWzG+8sQ6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InPuqplg;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798559674;
+	b=euyKWwpFLU035XuttvQpuCzlJIbW8iIx0ao8O63PBnHnQYDPaIkTN3fZ7MyTJPbIkKnI
+	 dXx/H7wRAE0wUcaA5+K5NAYIxnliSzcjT/HG7+JD/5R9NdTyetI4gctQa1mU8CMjkvY5S
+	 +mJUWYQDLz/S3llBT5+GMgygpNqZSTutJt+AFuw/8Fv4lgUfRHvRmElDfAmKucsG1HAm1
+	 CMd+uYJYQqzw0zR97kAK9UsTCBYiRud7q8yn9/YYEalZDOMd66UJxQsfvEJIb9VmtDZnW
+	 sMkRZkBYBZqESu/7apOMvnbHX8NtscCiwCbMvQbur83o+pPHXWSALr+y+bzv6M69qRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559674;
+	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:Received:
+	 X-Zone-Loop:x-campaign-type:x-transaction-id:x-swg-uid:X-Mailer:
+	 Message-ID:x-swg-bid:Feedback-ID:x-campaign-id:x-client-id:Received:
+	 From:To:Cc:Subject:Date:MIME-Version:Content-Transfer-Encoding:
+	 X-Bm-Milter-Handled:X-Bm-Transport-Timestamp;
+	bh=YkZa0GlLT5Xvr8Jfg+TlzXZll67n2HSnzudFcmyCQx0=;
+	b=VQjlZkb7p4bW0aiXtg6+99P3joTaL/ahfegzR+mi8Z/ZjAwLZStO822E8HV8CSM8eq3V
+	 JbmvUqBd3Bh5n2AyTTYi8t4tNFIiAmgozUnMPxOVaEg9q+kxSMl3iOuA55VMq9mjV36lz
+	 EjT1KD8ZqUXN3sJJgroBwJMabRHKS0cECMfnkZBXLjYvRgZQY8LT4KaT99mKhzraqb/cQ
+	 CdEb5dg9+t56ssV9VWFaarOkbBDkkvkGNVtAySXHejS4pHMcunrM035fNrJpoAeTrDdvU
+	 vetOPXT5Vmpz4y8ioxt3kNv+g+F975gy0ZTNTTwPNBE1LT008PO3wTVOavoC6OXBNzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=oXv5w4cY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD97F606A31F
-	for <tools@linux.kernel.org>; Tue, 29 Dec 2026 10:52:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E688606A31F
+	for <tools@linux.kernel.org>; Tue, 29 Dec 2026 15:54:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InPuqplg
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=oXv5w4cY
 Received: by smtp.kernel.org (Postfix)
-	id 9A2121F000DA; Tue, 29 Dec 2026 10:52:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1A91F000D9;
-	Tue, 29 Dec 2026 10:52:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798541576;
-	bh=sXtfmXwre4ZgusG0ERCzQgEZoVq3H3GiOpjASRwQVOo=;
-	h=From:Date:Subject:To:Cc;
-	b=InPuqplgLPsm66Q9Uu68JB9zd9Il3iRilPBm6nti+Oo4Oha4eTrcYdfy40kj8WjAq
-	 8mZsWdHYJISs0/mhc8/bxcuqVIuRg/Sso2hghjO3wk5trmfWxg6uF/BQACd0+sjmgn
-	 p4CQs0ufY26S/D7xCGokmzYjZLMsGLsa3MC0kR3EOsl2DUoVOmobByjVytH6AP9FqM
-	 KibJZX7ovs0+uQlsZnBU/k9fIoPQLc/i5vDlkdQl9m3T1WS4JpfoBlhBVo2Qex1q1b
-	 MWKkodWdmx05zrcWmO40lqjtP94rC/e6URmUKYMGwtcfinidPa5PUCAchXq3k9Ah99
-	 nIJujFtyu2DuA==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 29 Dec 2026 11:52:26 +0100
-Subject: [PATCH b4] ez: skip the base tree lookup for --show-info
+	id D3EFD1F000DA; Tue, 29 Dec 2026 15:54:33 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.255.28.35
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798559673;
+	b=kNNMpoz2OYkiEA+506bjhmNc5QYiVb/OGQKKhZEPZkeriDHi8GzaJYysfslLRPAQfiWj
+	 Eo7QCBYA9LwN9fp2aydCBJ18FtGQGwuQQVL8KrnBAH9emTwTiyxAEJfukBPB6sNXYwaQI
+	 2wecVzHsmn6+b1uPSvqf1D5KdR5LHbiCwEfoowGdBJQRTKYG/V25/Lss0TLO/eSK6W/hH
+	 eQiiShh9z0Umi15pw/5GKES9/XHhZOOyMnQ2AdwlpSoSx60BtYfAhKR5zOKtN6jE7OpiT
+	 OmkxiVjQ9nXyk7SJaUEodkaDYqnrpe/5a8iVYqs/EHT+Emq4tfKu7LHlvtOPP7jerIQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798559673;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Zone-Loop:x-campaign-type:
+	 x-transaction-id:x-swg-uid:X-Mailer:Message-ID:x-swg-bid:Feedback-ID:
+	 x-campaign-id:x-client-id:Received:From:To:Cc:Subject:Date:
+	 MIME-Version:Content-Transfer-Encoding:X-Bm-Milter-Handled:
+	 X-Bm-Transport-Timestamp;
+	bh=YkZa0GlLT5Xvr8Jfg+TlzXZll67n2HSnzudFcmyCQx0=;
+	b=nu7Kfs+fHzQ0GBFbknFWRUTHiMZ7ei1zVhVBsF/8TAta40DuDXCzmOfYp7A+QKlZ0Pat
+	 Wvz/3vrKw0gmPSgbXXL6Ybca/VtRc2lYLRCh6WGO3bMNYj4fW37x6Zd99Ryd5zoMrZAh2
+	 4my432wLF/x0VgPKVEHYpoZNmhymVc79Wc/jHAkky4oauD0hgp78knTQgGWUN8xOhPkTl
+	 IHcGDBgVbjW47Uory/IGBPdvmSt8+Msx9UYvUU6X5kBTpC1rIMEUQSbGhH79Jh6mhsXfS
+	 GMVncYDkhHuT4TxoWy08s6KoAj3Gq2hiamtjOjAImqK8K+H9qTt8+1xWk1Co8AlaSWw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	dkim=pass header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=oXv5w4cY;
+	dmarc=pass header.from=vates.tech;
+	spf=pass smtp.mailfrom=swg.vates.tech;
+	arc=none smtp.remote-ip=185.255.28.35
+Received: from prod-mta-13-02.swg-srv.net (prod-mta-13-02.swg-srv.net [185.255.28.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AE6D31F000D9
+	for <tools@kernel.org>; Tue, 29 Dec 2026 15:54:32 +0000 (UTC)
+Authentication-Results: smtp.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=oXv5w4cY
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org AE6D31F000D9
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=vates.tech
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=swg.vates.tech
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=YkZa0GlLT5Xvr8Jfg+TlzXZll67n2HSnzudFcmyCQx0=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-transfer-encoding:feedback-id;
+ b=oXv5w4cY6FUI/DuUpm0hZuTSM8+s5zEvZzfL03WBG/mTvkmnts+o1FBK9IPYxECxlaziK7W8Z
+ rncCQl1HVZ5LBkRJWorH3wWYjjWdiKPV2v/VDMVIix6HGawT9W6kO1dpXm4yz/J1XFf5KcnsLI6
+ taidtaMpiDSmDhpr9Jv/GOJiCJxJ+4dJ+BfLnR8E9GtYBiVs6Rv3jF21fry6xtF0O2SyZsZRdJV
+ K7EOh0ZkzeiM1Xle1Juxwi10PpLILgUECI2yQ7H8abSSpJ2C8suM5sLzDHigRd9ViRVu2193O4F
+ DxzAwXfKUJqbuc3b/yU30lSrRd6prpp9whCApLgJf18Q==
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id 1a2c28280b4000ce5a.001
+ for <tools@kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Tue, 29 Dec 2026 15:54:22 +0000
+X-Zone-Loop: 11267a873f9baf7de06795d5167a245ceefe1c0ae38f
+x-campaign-type: default
+x-transaction-id: 5799afcc-687d-4688-9700-d393dba21b20
+x-swg-uid: 01-25dffa7a-672e-4e19-abef-a53cd301a9c5
+X-Mailer: Sweego
+Message-ID:
+ <1798559662.8631fc262581453bbf619ec5b2062170.1a2c28280b4000ce5a@vates.tech>
+x-swg-bid: 1798559662.8631fc262581453bbf619ec5b2062170.1a2c28280b4000ce5a
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+Received: from leducb.tail4c4a28.ts.net (areims-651-1-80-194.w90-18.abo.wanadoo.fr [90.18.187.194])
+	(Authenticated sender: baptiste.le-duc)
+	by mail2.vates.fr (Postfix) with ESMTPSA id 55F3B92003E;
+	Tue, 29 Dec 2026 15:54:21 +0000 (UTC)
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+To: "Kernel.org Tools" <tools@kernel.org>
+Cc: Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+	Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+Subject: [PATCH b4] review: do not carry follow-up comments over a revision upgrade
+Date: Tue, 29 Dec 2026 16:54:20 +0100
 X-Mailing-List: tools@linux.kernel.org
 List-Id: <tools.linux.kernel.org>
 List-Post: <mailto:tools@linux.kernel.org>
@@ -55,112 +112,76 @@ List-Unsubscribe: <mailto:tools+unsubscribe@linux.kernel.org>
 List-Owner: <mailto:tools+owner@linux.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-show-info-skip-base-tree-v1-1-5ebc666600be@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAOmQM2sC/yWMwQ6CMBAFf4Xs2U2kwSL+iuHQ4qusJi3popAQ/
- t2qx5lkZiNFFihdqo0y3qKSYoH6UNEwungHy60wmaOxtTEd65gWlhgS61Mm9k7BcwbYNtZ3Z4T
- WtScq+ZQRZP2tr+Qb6v9OX/6BYf4+ad8/nqfVOIAAAAA=
-X-Change-ID: 20261229-show-info-skip-base-tree-646b98ef7a75
-To: "Kernel.org Tools" <tools@kernel.org>
-Cc: Konstantin Ryabitsev <konstantin@linuxfoundation.org>, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3805; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=aHQq8lw4vZWsP9OllvFUUkCqd93RxDPhlwo8d3emmR0=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNJ7I2PZxuW75F/8ud3R8/zY25EDazvDhL93b27SOz2
- QKigkL1O0pZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACbSvpfhn+29ELmoSeosbpOn
- 1fmv/qH6L9bdX3+eXHg5v/mZnta3/Az/M+/ujrwt25s1oadhwp7/7B/UgqzeL/e7K1l9QHTHjEO
- 6HAA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Content-Transfer-Encoding: 8bit
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1798559661446
 
-'b4 prep --show-info' is slow in a repository with many remote branches,
-e.g. on a busy server, it takes around 7 seconds in a Linux kernel tree
-with 2400 of them, instead of just over one second before.
+On a revision upgrade, the reviews of patches whose patch-id did not
+change are carried over to the new revision. Since commit 340504277b53
+("review: do not carry sent reviews over a revision upgrade"), the
+maintainer's own review is left out once it was sent, as it is stale
+against the new revision, but the reviews of everyone else are kept.
 
-To find the tree for the 'base-tree:' footer, git has to check which
-remote branches contain the base commit. This was done twice: for the
-info, then for the preflight hash. Neither of them needs this footer in
-fact: it is already part of the cover letter, which is not used there.
-With a single patch, it is added below the diff, where 'git patch-id'
-ignores it: the hash is then the same, and the checks already stored
-remain valid.
+These include the inline comments b4 took from follow-ups to the old
+posting, typically the author's answers to the maintainer's review. They
+come back in the reply buffer of the new revision without the remarks
+they answer, and look like comments on the new posting. As they quote
+text which isn't in the patch, they may also be shown next to unrelated
+lines.
 
-Note that these slow lookups are still done, e.g.
+Drop the reviews that come from a follow-up, which have followup-msgid
+set. The messages stay available in the thread context saved from the
+prior revision. Notes from agents and unsent drafts are still carried
+over.
 
-- 'b4 send' does it twice: for the footer, then for the base-not-in-tree
-
-- 'b4 prep' does it with --check-deps, --check, --auto-to-cc and
-  --format-patch
-
-A workaround is to set b4.prep-base-tree to avoid these lookups, but it
-is not convenient when working with multiple upstream trees: there is
-one value for all the series. Removing old remote-tracking branches also
-helps, but they might still be needed.
-
-Another workaround could be to only look at branches of the remotes
-listed in MAINTAINERS, but only after having been checked by git. It
-might help a bit, but will still be longer than before.
-
-Fixes: a345d5d9b30c ("Work out the base tree of a prep branch")
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Signed-off-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
 ---
- src/b4/ez.py | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ src/b4/review_tui/_tracking_app.py |  3 +++
+ src/tests/test_tui_tracking.py     | 17 +++++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/src/b4/ez.py b/src/b4/ez.py
-index 20278bc..a5f6684 100644
---- a/src/b4/ez.py
-+++ b/src/b4/ez.py
-@@ -2870,6 +2870,7 @@ def get_prep_branch_as_patches(
-     usebranch: Optional[str] = None,
-     expandprereqs: bool = True,
-     force_cover: bool = False,
-+    findbasetree: bool = True,
- ) -> Tuple[
-     List[Tuple[str, str]], List[Tuple[str, str]], str, List[Tuple[str, EmailMessage]]
- ]:
-@@ -3020,10 +3021,13 @@ def get_prep_branch_as_patches(
-     base_commit = get_stated_base_commit(usebranch=usebranch)
+diff --git a/src/b4/review_tui/_tracking_app.py b/src/b4/review_tui/_tracking_app.py
+index 18b70fc..c3d79a4 100644
+--- a/src/b4/review_tui/_tracking_app.py
++++ b/src/b4/review_tui/_tracking_app.py
+@@ -5316,6 +5316,9 @@ class TrackingApp(LoreNodeShutdownMixin, CheckRunnerMixin, App[Optional[str]]):
+                     # and is not review work: a patch holding nothing else
+                     # must not count as restored.
+                     reviews.pop('b4-upgrade@internal', None)
++                    # Comments taken from follow-ups answer the old posting.
++                    for addr in [a for a in reviews if 'followup-msgid' in reviews[a]]:
++                        del reviews[addr]
+                     mine = reviews.get(my_email, {})
+                     has_content = bool(set(mine) - {'name', 'patch-state'})
+                     if mine.get('sent-revision') is not None or not has_content:
+diff --git a/src/tests/test_tui_tracking.py b/src/tests/test_tui_tracking.py
+index 7c65cf6..4fffc1f 100644
+--- a/src/tests/test_tui_tracking.py
++++ b/src/tests/test_tui_tracking.py
+@@ -4466,6 +4466,23 @@ class TestUpdateRevisionWorkflow:
+         assert restored == 0
+         assert reviews[my_email]['patch-state'] == 'unchanged'
  
-     # Like ${prerequisites}, ${base_tree} is a whole line or nothing, so a
--    # series without a known tree doesn't get an empty footer
-+    # series without a known tree doesn't get an empty footer. Finding the
-+    # tree can take seconds: callers not using the cover letter can skip it
-     base_tree = ''
--    if (found_tree := get_base_tree(base_commit, usebranch=usebranch)) is not None:
--        base_tree = ' '.join(['base-tree:', *filter(None, found_tree)]) + '\n'
-+    if findbasetree:
-+        found_tree = get_base_tree(base_commit, usebranch=usebranch)
-+        if found_tree is not None:
-+            base_tree = ' '.join(['base-tree:', *filter(None, found_tree)]) + '\n'
- 
-     # Put together the cover letter
-     tptvals = {
-@@ -4638,7 +4642,7 @@ def get_info(usebranch: str) -> Dict[str, Union[str, bool, None]]:
-         get_series_details(usebranch=usebranch)
-     )
-     todests, ccdests, _, patches = get_prep_branch_as_patches(
--        usebranch=usebranch, expandprereqs=False
-+        usebranch=usebranch, expandprereqs=False, findbasetree=False
-     )
-     prereqs = get_dependencies(tracking['series'].get('prerequisites', list()))
-     tocmd, cccmd = get_auto_to_cc_cmds()
-@@ -4905,6 +4909,7 @@ def get_preflight_hash(usebranch: Optional[str] = None) -> str:
-             addtracking=False,
-             usebranch=usebranch,
-             expandprereqs=False,
-+            findbasetree=False,
-         )
-         hashed = hashlib.sha1()
-         for _commit, msg in patches:
-
----
-base-commit: 106ec9d7f7a8d9da96812dbd76b66e936cb35ece
-change-id: 20261229-show-info-skip-base-tree-646b98ef7a75
-
-Best regards,
---  
-Matthieu Baerts (NGI0) <matttbe@kernel.org>
++    @pytest.mark.asyncio
++    async def test_upgrade_drops_comments_from_followups(self, gitdir: str) -> None:
++        """Comments taken from mails sent to the old thread are not carried."""
++        my_email = str(b4.get_user_config().get('email'))
++        followup = {
++            'name': 'Author',
++            'comments': [{'path': ':message', 'line': 1, 'text': 'Agreed.'}],
++            'followup-msgid': 'reply-v1@example.com',
++        }
++
++        reviews, restored = await self._upgrade_unchanged_patch(
++            gitdir, 'replied', {'author@example.com': followup}
++        )
++
++        assert restored == 0
++        assert set(reviews) == {my_email, 'b4-upgrade@internal'}
++
+     @pytest.mark.asyncio
+     async def test_apply_failure_restores_original_branch(self, gitdir: str) -> None:
+         """A create that moves HEAD and then fails leaves nothing behind.
+-- 
+2.56.1
 
